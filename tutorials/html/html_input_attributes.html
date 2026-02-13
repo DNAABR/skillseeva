@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Input Attributes - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e1f5fe;
+            padding: 15px;
+            border-left: 5px solid #03a9f4;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .live-demo {
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Input Attributes</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Input Attributes?</strong></p>
+        <p>Attributes modify the behavior and appearance of <code>&lt;input&gt;</code> elements.</p>
+        <p>They control things like validation, hints, default values, and restrictions!</p>
+    </div>
+
+    <!-- Example 1: Basic Input Attributes -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Common Input Attributes</div>
+        <div class="explanation">
+            <p>These are the most frequently used input attributes:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- value - sets default text --&gt;
+  &lt;label&gt;Name:&lt;/label&gt;
+  &lt;input type="text" name="name" value="Ali Ahmed"&gt;
+  &lt;!-- Field starts with "Ali Ahmed" already filled in --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- placeholder - shows hint text (disappears when typing) --&gt;
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type="email" name="email" placeholder="you@example.com"&gt;
+  &lt;!-- Gray hint text disappears when user types --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- required - field must be filled before submit --&gt;
+  &lt;label&gt;Username:&lt;/label&gt;
+  &lt;input type="text" name="username" required&gt;
+  &lt;!-- Browser won't submit form if this is empty --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- readonly - user can see but not edit --&gt;
+  &lt;label&gt;User ID:&lt;/label&gt;
+  &lt;input type="text" name="userId" value="12345" readonly&gt;
+  &lt;!-- Cannot be changed, but is sent with form --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- disabled - grayed out, not sent with form --&gt;
+  &lt;label&gt;Disabled Field:&lt;/label&gt;
+  &lt;input type="text" name="disabled" value="Can't use this" disabled&gt;
+  &lt;!-- Grayed out, value not submitted --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <form>
+                <label>Name (with value):</label>
+                <input type="text" value="Ali Ahmed" style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>Email (with placeholder):</label>
+                <input type="email" placeholder="you@example.com" style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>Username (required):</label>
+                <input type="text" required style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>User ID (readonly):</label>
+                <input type="text" value="12345" readonly style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0; background: #f0f0f0;"><br>
+                
+                <label>Disabled:</label>
+                <input type="text" value="Can't edit" disabled style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;">
+            </form>
+        </div>
+    </div>
+
+    <!-- Example 2: Size and Length Attributes -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Size, Length, and Pattern Attributes</div>
+        <div class="explanation">
+            <p>Control the size and validation of inputs:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- size - visible width of input (in characters) --&gt;
+  &lt;label&gt;Small field:&lt;/label&gt;
+  &lt;input type="text" name="small" size="10"&gt;
+  &lt;!-- Shows 10 characters wide --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- maxlength - limits number of characters --&gt;
+  &lt;label&gt;Username (max 15 chars):&lt;/label&gt;
+  &lt;input type="text" name="username" maxlength="15"&gt;
+  &lt;!-- Cannot type more than 15 characters --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- minlength - requires minimum characters --&gt;
+  &lt;label&gt;Password (8+ chars):&lt;/label&gt;
+  &lt;input type="password" name="password" minlength="8" required&gt;
+  &lt;!-- Must be at least 8 characters long --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- min and max - for number/date inputs --&gt;
+  &lt;label&gt;Age (18-65):&lt;/label&gt;
+  &lt;input type="number" name="age" min="18" max="65" required&gt;
+  &lt;!-- Only accepts numbers between 18 and 65 --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- step - increments for number inputs --&gt;
+  &lt;label&gt;Price (in increments of 0.50):&lt;/label&gt;
+  &lt;input type="number" name="price" step="0.50" min="0"&gt;
+  &lt;!-- Can only enter 0, 0.50, 1.00, 1.50, etc --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- pattern - validates with regex pattern --&gt;
+  &lt;label&gt;Phone (format: 555-1234):&lt;/label&gt;
+  &lt;input type="tel" name="phone" pattern="[0-9]{3}-[0-9]{4}" 
+         placeholder="555-1234"&gt;
+  &lt;!-- Must match exact pattern --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <form>
+                <label>Username (max 15 chars):</label>
+                <input type="text" maxlength="15" placeholder="Try typing more than 15 chars" style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>Age (18-65):</label>
+                <input type="number" min="18" max="65" style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>Price (step: 0.50):</label>
+                <input type="number" step="0.50" min="0" style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;">
+            </form>
+        </div>
+    </div>
+
+    <!-- Example 3: Autocomplete and Other Attributes -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Autocomplete, Autofocus, and Multiple</div>
+        <div class="explanation">
+            <p>Advanced attributes for better user experience:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- autofocus - automatically focuses this field on page load --&gt;
+  &lt;label&gt;Search:&lt;/label&gt;
+  &lt;input type="search" name="query" autofocus&gt;
+  &lt;!-- Cursor starts in this field automatically --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- autocomplete - enables/disables browser autocomplete --&gt;
+  &lt;label&gt;Username:&lt;/label&gt;
+  &lt;input type="text" name="username" autocomplete="on"&gt;
+  &lt;!-- Browser suggests previous values --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Credit Card:&lt;/label&gt;
+  &lt;input type="text" name="card" autocomplete="off"&gt;
+  &lt;!-- Browser won't save/suggest values --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- multiple - allows selecting multiple values --&gt;
+  &lt;label&gt;Upload photos:&lt;/label&gt;
+  &lt;input type="file" name="photos" multiple&gt;
+  &lt;!-- Can select multiple files at once --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Email addresses:&lt;/label&gt;
+  &lt;input type="email" name="emails" multiple&gt;
+  &lt;!-- Can enter multiple emails separated by commas --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- accept - limits file types for file input --&gt;
+  &lt;label&gt;Profile Picture:&lt;/label&gt;
+  &lt;input type="file" name="avatar" accept="image/*"&gt;
+  &lt;!-- Only allows image files --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Resume (PDF only):&lt;/label&gt;
+  &lt;input type="file" name="resume" accept=".pdf"&gt;
+  &lt;!-- Only PDF files allowed --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <form>
+                <label>Search (autofocus):</label>
+                <input type="search" autofocus style="padding: 8px; width: 100%; max-width: 300px; margin: 5px 0;"><br>
+                
+                <label>Upload Multiple Photos:</label>
+                <input type="file" multiple style="margin: 5px 0;"><br>
+                
+                <label>Images Only:</label>
+                <input type="file" accept="image/*" style="margin: 5px 0;">
+            </form>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>attributes_form.html</code> demonstrating these attributes:</p>
+        <ol>
+            <li>Text input with <code>placeholder</code> and <code>required</code></li>
+            <li>Email input with <code>placeholder="email@example.com"</code> and <code>required</code></li>
+            <li>Password input with <code>minlength="8"</code> and <code>required</code></li>
+            <li>Username input with <code>maxlength="20"</code></li>
+            <li>Age input (number) with <code>min="13"</code> and <code>max="100"</code></li>
+            <li>File input with <code>accept="image/*"</code> and <code>multiple</code></li>
+            <li>A readonly field showing "User ID: 1001"</li>
+            <li>Submit button</li>
+        </ol>
+        <p><em>Test it: Try submitting the form without filling required fields!</em></p>
+    </div>
+
+</body>
+</html>

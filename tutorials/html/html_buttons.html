@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Buttons - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Buttons</h1>
+    
+    <div class="intro-text">
+        <p>Buttons are clickable elements that trigger actions! The <code>&lt;button&gt;</code> tag creates interactive buttons that can submit forms, run JavaScript code, or perform other actions when clicked.</p>
+        <p><strong>Why buttons?</strong> They provide clear calls-to-action and make your website interactive!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Button Types</h3>
+        <p>HTML buttons have different types for different purposes:</p>
+        <pre><code>&lt;!-- Basic clickable button --&gt;
+&lt;button&gt;Click Me!&lt;/button&gt;
+
+&lt;!-- Button with onclick event --&gt;
+&lt;button onclick="alert('Hello!')"&gt;Say Hello&lt;/button&gt;
+
+&lt;!-- Button that submits a form --&gt;
+&lt;form&gt;
+  &lt;input type="text" placeholder="Enter your name"&gt;
+  &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Button that resets a form --&gt;
+&lt;form&gt;
+  &lt;input type="text" value="Test data"&gt;
+  &lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Regular button (doesn't submit) --&gt;
+&lt;form&gt;
+  &lt;input type="text"&gt;
+  &lt;button type="button" onclick="alert('Regular button!')"&gt;
+    Regular Button
+  &lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Disabled button (can't be clicked) --&gt;
+&lt;button disabled&gt;Disabled Button&lt;/button&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <button style="padding: 10px 20px; margin: 5px; cursor: pointer;">Click Me!</button>
+            <button onclick="alert('Hello!')" style="padding: 10px 20px; margin: 5px; cursor: pointer;">Say Hello</button>
+            <button disabled style="padding: 10px 20px; margin: 5px; opacity: 0.5;">Disabled Button</button>
+        </div>
+        <p><strong>Button Types:</strong></p>
+        <ul>
+            <li><code>type="submit"</code> - Submits the form (default in forms)</li>
+            <li><code>type="reset"</code> - Resets form fields to defaults</li>
+            <li><code>type="button"</code> - Does nothing by default (use with JavaScript)</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Styled Buttons</h3>
+        <p>Transform plain buttons into beautiful, professional designs:</p>
+        <pre><code>&lt;!-- Primary button --&gt;
+&lt;button style="background-color: #3498db; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+  Primary Button
+&lt;/button&gt;
+
+&lt;!-- Success button --&gt;
+&lt;button style="background-color: #2ecc71; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+  Success Button
+&lt;/button&gt;
+
+&lt;!-- Danger button --&gt;
+&lt;button style="background-color: #e74c3c; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+  Danger Button
+&lt;/button&gt;
+
+&lt;!-- Outline button --&gt;
+&lt;button style="background-color: transparent; color: #3498db; border: 2px solid #3498db; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+  Outline Button
+&lt;/button&gt;
+
+&lt;!-- Rounded pill button --&gt;
+&lt;button style="background-color: #9b59b6; color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; cursor: pointer;"&gt;
+  Pill Button
+&lt;/button&gt;
+
+&lt;!-- Button with shadow --&gt;
+&lt;button style="background-color: #f39c12; color: white; border: none; padding: 15px 35px; border-radius: 8px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);"&gt;
+  Shadow Button
+&lt;/button&gt;
+
+&lt;!-- Gradient button --&gt;
+&lt;button style="background: linear-gradient(to right, #667eea, #764ba2); color: white; border: none; padding: 15px 35px; border-radius: 8px; font-size: 16px; cursor: pointer;"&gt;
+  Gradient Button
+&lt;/button&gt;
+
+&lt;!-- Button with emoji --&gt;
+&lt;button style="background-color: #1abc9c; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+  🚀 Launch
+&lt;/button&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white; display: flex; flex-wrap: wrap; gap: 10px;">
+            <button style="background-color: #3498db; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;">Primary Button</button>
+            <button style="background-color: #2ecc71; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;">Success Button</button>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;">Danger Button</button>
+            <button style="background-color: transparent; color: #3498db; border: 2px solid #3498db; padding: 12px 30px; border-radius: 5px; font-size: 16px; cursor: pointer;">Outline Button</button>
+            <button style="background-color: #9b59b6; color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; cursor: pointer;">Pill Button</button>
+            <button style="background: linear-gradient(to right, #667eea, #764ba2); color: white; border: none; padding: 15px 35px; border-radius: 8px; font-size: 16px; cursor: pointer;">Gradient Button</button>
+            <button style="background-color: #1abc9c; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-size: 16px; cursor: pointer;">🚀 Launch</button>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Interactive Buttons with JavaScript</h3>
+        <p>Make buttons come alive with interactivity:</p>
+        <pre><code>&lt;!-- Counter button --&gt;
+&lt;button id="counter-btn" onclick="incrementCounter()"&gt;
+  Clicked: &lt;span id="count"&gt;0&lt;/span&gt; times
+&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  function incrementCounter() {
+    count++;
+    document.getElementById('count').textContent = count;
+  }
+&lt;/script&gt;
+
+&lt;!-- Toggle button --&gt;
+&lt;button id="toggle-btn" onclick="toggleContent()"&gt;
+  Show Content
+&lt;/button&gt;
+&lt;div id="hidden-content" style="display: none; margin-top: 10px; padding: 15px; background-color: #e8f5e9;"&gt;
+  🎉 Surprise! You found the hidden content!
+&lt;/div&gt;
+
+&lt;script&gt;
+  function toggleContent() {
+    const content = document.getElementById('hidden-content');
+    const btn = document.getElementById('toggle-btn');
+    
+    if (content.style.display === 'none') {
+      content.style.display = 'block';
+      btn.textContent = 'Hide Content';
+    } else {
+      content.style.display = 'none';
+      btn.textContent = 'Show Content';
+    }
+  }
+&lt;/script&gt;
+
+&lt;!-- Color changer button --&gt;
+&lt;button onclick="changeRandomColor(this)" style="padding: 15px 30px; font-size: 16px; border-radius: 5px; border: none; cursor: pointer;"&gt;
+  Click to Change My Color!
+&lt;/button&gt;
+
+&lt;script&gt;
+  function changeRandomColor(btn) {
+    const colors = ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    btn.style.backgroundColor = randomColor;
+    btn.style.color = 'white';
+  }
+&lt;/script&gt;
+
+&lt;!-- Loading button --&gt;
+&lt;button id="load-btn" onclick="simulateLoading()"&gt;
+  Click to Load
+&lt;/button&gt;
+
+&lt;script&gt;
+  function simulateLoading() {
+    const btn = document.getElementById('load-btn');
+    btn.disabled = true;
+    btn.textContent = 'Loading...';
+    btn.style.opacity = '0.6';
+    
+    setTimeout(() =&gt; {
+      btn.disabled = false;
+      btn.textContent = '✓ Complete!';
+      btn.style.opacity = '1';
+      btn.style.backgroundColor = '#2ecc71';
+      btn.style.color = 'white';
+    }, 2000);
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Interactive Demo:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <button id="demo-counter" onclick="demoCount()" style="padding: 12px 25px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
+                Clicked: <span id="demo-count">0</span> times
+            </button>
+            <button onclick="alert('Button clicked!')" style="padding: 12px 25px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">
+                Alert Button
+            </button>
+        </div>
+        <script>
+            let demoCounter = 0;
+            function demoCount() {
+                demoCounter++;
+                document.getElementById('demo-count').textContent = demoCounter;
+            }
+        </script>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create awesome buttons!</strong></p>
+        <ul>
+            <li>Make 5 different styled buttons with unique colors and styles</li>
+            <li>Create a button that changes text when clicked</li>
+            <li>Build a calculator with number buttons (0-9) and operation buttons (+, -, ×, ÷)</li>
+            <li>Create a "Like" button that counts clicks</li>
+            <li>Make a button that shows/hides content when clicked</li>
+            <li>BONUS: Create a button that cycles through different colors each time it's clicked!</li>
+        </ul>
+        <p><em>Remember: Good buttons are clear, visually appealing, and provide feedback when clicked!</em></p>
+    </div>
+</body>
+</html>

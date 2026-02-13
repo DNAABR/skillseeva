@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Classes - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+        }
+        .box {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .blue-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .green-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Classes</h1>
+    
+    <div class="intro-text">
+        <p>The <code>class</code> attribute lets you apply the same styles to multiple elements! Classes are like labels that you can assign to any element, making CSS styling efficient and reusable.</p>
+        <p><strong>Best part:</strong> One element can have multiple classes, and one class can be used on unlimited elements!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Class Usage</h3>
+        <p>Classes are added with the class attribute and styled in CSS:</p>
+        <pre><code>&lt;!-- Define styles for a class in CSS --&gt;
+&lt;style&gt;
+  /* Class selector starts with a dot */
+  .highlight {
+    background-color: yellow;
+    padding: 5px;
+    font-weight: bold;
+  }
+  
+  .blue-text {
+    color: blue;
+  }
+  
+  .large-text {
+    font-size: 24px;
+  }
+&lt;/style&gt;
+
+&lt;!-- Apply the class to elements --&gt;
+&lt;p class="highlight"&gt;This paragraph has the highlight class!&lt;/p&gt;
+
+&lt;p class="blue-text"&gt;This text is blue!&lt;/p&gt;
+
+&lt;p class="large-text"&gt;This text is large!&lt;/p&gt;
+
+&lt;!-- Multiple elements can share the same class --&gt;
+&lt;p class="highlight"&gt;I also have the highlight class!&lt;/p&gt;
+&lt;div class="highlight"&gt;Even divs can use the same class!&lt;/div&gt;
+
+&lt;!-- One element can have multiple classes (separated by spaces) --&gt;
+&lt;p class="blue-text large-text"&gt;
+  I have both classes - blue AND large!
+&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p class="highlight">This paragraph has the highlight class!</p>
+            <p style="color: blue;">This text is blue!</p>
+            <p style="font-size: 24px;">This text is large!</p>
+            <p class="highlight">I also have the highlight class!</p>
+            <p style="color: blue; font-size: 24px;">I have both classes - blue AND large!</p>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Creating Reusable Component Classes</h3>
+        <p>Build a library of reusable classes for common elements:</p>
+        <pre><code>&lt;!-- CSS for reusable classes --&gt;
+&lt;style&gt;
+  /* Button classes */
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  .btn-primary {
+    background-color: #3498db;
+    color: white;
+  }
+  
+  .btn-success {
+    background-color: #2ecc71;
+    color: white;
+  }
+  
+  .btn-danger {
+    background-color: #e74c3c;
+    color: white;
+  }
+  
+  /* Box classes */
+  .box {
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+  
+  .info-box {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+  }
+  
+  .warning-box {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+  }
+  
+  .success-box {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+  }
+&lt;/style&gt;
+
+&lt;!-- Using the component classes --&gt;
+&lt;button class="btn btn-primary"&gt;Primary Button&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success Button&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger Button&lt;/button&gt;
+
+&lt;div class="box info-box"&gt;
+  ℹ️ &lt;strong&gt;Info:&lt;/strong&gt; This is an information box!
+&lt;/div&gt;
+
+&lt;div class="box warning-box"&gt;
+  ⚠️ &lt;strong&gt;Warning:&lt;/strong&gt; Please proceed with caution!
+&lt;/div&gt;
+
+&lt;div class="box success-box"&gt;
+  ✅ &lt;strong&gt;Success:&lt;/strong&gt; Your changes were saved!
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <button style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #3498db; color: white; margin: 5px; cursor: pointer;">Primary Button</button>
+            <button style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #2ecc71; color: white; margin: 5px; cursor: pointer;">Success Button</button>
+            <button style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #e74c3c; color: white; margin: 5px; cursor: pointer;">Danger Button</button>
+            <div style="padding: 20px; margin: 10px 0; border-radius: 8px; background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460;">
+                ℹ️ <strong>Info:</strong> This is an information box!
+            </div>
+            <div style="padding: 20px; margin: 10px 0; border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404;">
+                ⚠️ <strong>Warning:</strong> Please proceed with caution!
+            </div>
+            <div style="padding: 20px; margin: 10px 0; border-radius: 8px; background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724;">
+                ✅ <strong>Success:</strong> Your changes were saved!
+            </div>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Class Techniques</h3>
+        <p>Combine classes creatively for complex designs:</p>
+        <pre><code>&lt;!-- Utility classes (small, reusable styles) --&gt;
+&lt;style&gt;
+  /* Text alignment utilities */
+  .text-center { text-align: center; }
+  .text-right { text-align: right; }
+  
+  /* Spacing utilities */
+  .mt-20 { margin-top: 20px; }
+  .mb-20 { margin-bottom: 20px; }
+  .p-20 { padding: 20px; }
+  
+  /* Color utilities */
+  .text-muted { color: #6c757d; }
+  .bg-dark { background-color: #343a40; color: white; }
+  
+  /* Border utilities */
+  .border-rounded { border-radius: 10px; }
+  .shadow { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  
+  /* Card component combining multiple classes */
+  .card {
+    background: white;
+    border: 1px solid #ddd;
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .card-footer {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+  }
+&lt;/style&gt;
+
+&lt;!-- Combining multiple utility classes --&gt;
+&lt;div class="text-center mt-20 mb-20 p-20 bg-dark border-rounded"&gt;
+  &lt;h2&gt;This uses 5 classes at once!&lt;/h2&gt;
+  &lt;p&gt;Centered, spaced, padded, dark background, rounded!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Building a card with multiple classes --&gt;
+&lt;div class="card border-rounded shadow mt-20"&gt;
+  &lt;div class="card-header"&gt;
+    Featured Article
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3&gt;Article Title&lt;/h3&gt;
+    &lt;p class="text-muted"&gt;Published on February 13, 2026&lt;/p&gt;
+    &lt;p&gt;This is the article content. Classes make it easy to style!&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer text-right"&gt;
+    &lt;button class="btn btn-primary"&gt;Read More&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Class Naming Best Practices:</strong></p>
+        <ul>
+            <li>📝 Use descriptive names: <code>.btn-primary</code> not <code>.blue-thing</code></li>
+            <li>🔡 Use lowercase and hyphens: <code>.user-profile</code> not <code>.UserProfile</code></li>
+            <li>🎯 Be specific but not over-specific: <code>.card</code> not <code>.blue-box-in-sidebar</code></li>
+            <li>♻️ Make classes reusable: Think "button" not "homepage-button"</li>
+            <li>📋 Group related classes: <code>.btn</code>, <code>.btn-primary</code>, <code>.btn-large</code></li>
+            <li>⚡ Use utility classes for common styles: <code>.text-center</code>, <code>.mt-10</code></li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build a class library!</strong></p>
+        <ul>
+            <li>Create 3 button classes with different colors</li>
+            <li>Make an "alert" class for important messages</li>
+            <li>Build a card component using multiple classes</li>
+            <li>Create utility classes for text alignment and colors</li>
+            <li>Apply 3 or more classes to a single element</li>
+            <li>BONUS: Create a complete "theme" with coordinated classes for buttons, boxes, and text!</li>
+        </ul>
+        <p><em>Remember: Good class names make your code readable and your styles reusable!</em></p>
+    </div>
+</body>
+</html>

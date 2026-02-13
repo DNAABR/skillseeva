@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML JavaScript - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML JavaScript</h1>
+    
+    <div class="intro-text">
+        <p>JavaScript brings your HTML to life! The <code>&lt;script&gt;</code> tag lets you add interactivity, animations, and dynamic behavior to your web pages. While HTML is the structure and CSS is the style, JavaScript is the behavior!</p>
+        <p><strong>JavaScript can:</strong> Change content, respond to clicks, validate forms, create animations, and much more!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic JavaScript in HTML</h3>
+        <p>Different ways to include JavaScript in your HTML:</p>
+        <pre><code>&lt;!-- Inline JavaScript (in HTML tags) --&gt;
+&lt;button onclick="alert('Hello! You clicked me!')"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- Internal JavaScript (in &lt;script&gt; tag) --&gt;
+&lt;script&gt;
+  // Show a welcome message when page loads
+  console.log("Welcome to our website!");
+  
+  // Function to greet user
+  function greetUser() {
+    alert("Hello! Welcome to learning JavaScript!");
+  }
+&lt;/script&gt;
+
+&lt;button onclick="greetUser()"&gt;Greet Me&lt;/button&gt;
+
+&lt;!-- External JavaScript (separate .js file) --&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;
+
+&lt;!-- Script at the end of body (best practice) --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="heading"&gt;Hello World&lt;/h1&gt;
+  &lt;button onclick="changeHeading()"&gt;Change Heading&lt;/button&gt;
+  
+  &lt;!-- Script at bottom ensures HTML loads first --&gt;
+  &lt;script&gt;
+    function changeHeading() {
+      document.getElementById('heading').textContent = 'JavaScript is Awesome!';
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Using document.write() (not recommended for modern development) --&gt;
+&lt;script&gt;
+  document.write("&lt;p&gt;This text was written by JavaScript!&lt;/p&gt;");
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <button onclick="alert('Hello! You clicked me!')" style="padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">Click Me for Alert</button>
+            <button onclick="console.log('Check the browser console!')" style="padding: 10px 20px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px;">Log to Console</button>
+        </div>
+        
+        <p><strong>Where to Place Scripts:</strong></p>
+        <ul>
+            <li><strong>In &lt;head&gt;:</strong> Loads before page content (can slow page load)</li>
+            <li><strong>At end of &lt;body&gt;:</strong> Best practice - HTML loads first</li>
+            <li><strong>External file:</strong> Keeps code organized and reusable</li>
+            <li><strong>Inline:</strong> Quick for simple tasks (not recommended for complex code)</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Manipulating HTML with JavaScript</h3>
+        <p>Change content, styles, and HTML elements dynamically:</p>
+        <pre><code>&lt;!-- Changing text content --&gt;
+&lt;p id="demo-text"&gt;Original Text&lt;/p&gt;
+&lt;button onclick="changeText()"&gt;Change Text&lt;/button&gt;
+
+&lt;script&gt;
+  function changeText() {
+    document.getElementById('demo-text').textContent = 'Text changed by JavaScript!';
+  }
+&lt;/script&gt;
+
+&lt;!-- Changing HTML content --&gt;
+&lt;div id="demo-html"&gt;Old content&lt;/div&gt;
+&lt;button onclick="changeHTML()"&gt;Change HTML&lt;/button&gt;
+
+&lt;script&gt;
+  function changeHTML() {
+    document.getElementById('demo-html').innerHTML = 
+      '&lt;strong style="color: #2ecc71;"&gt;New HTML content with formatting!&lt;/strong&gt;';
+  }
+&lt;/script&gt;
+
+&lt;!-- Changing CSS styles --&gt;
+&lt;p id="styled-text" style="color: black;"&gt;I can change colors!&lt;/p&gt;
+&lt;button onclick="changeStyle()"&gt;Change Style&lt;/button&gt;
+
+&lt;script&gt;
+  function changeStyle() {
+    const element = document.getElementById('styled-text');
+    element.style.color = '#e74c3c';
+    element.style.fontSize = '24px';
+    element.style.fontWeight = 'bold';
+  }
+&lt;/script&gt;
+
+&lt;!-- Showing and hiding elements --&gt;
+&lt;div id="hideable-box" style="padding: 15px; background-color: #3498db; color: white; border-radius: 5px;"&gt;
+  I can be hidden!
+&lt;/div&gt;
+&lt;button onclick="toggleBox()"&gt;Toggle Box&lt;/button&gt;
+
+&lt;script&gt;
+  function toggleBox() {
+    const box = document.getElementById('hideable-box');
+    if (box.style.display === 'none') {
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+&lt;/script&gt;
+
+&lt;!-- Adding new elements --&gt;
+&lt;div id="list-container"&gt;
+  &lt;ul id="dynamic-list"&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;button onclick="addItem()"&gt;Add Item&lt;/button&gt;
+
+&lt;script&gt;
+  let itemCount = 1;
+  function addItem() {
+    itemCount++;
+    const newItem = document.createElement('li');
+    newItem.textContent = 'Item ' + itemCount;
+    document.getElementById('dynamic-list').appendChild(newItem);
+  }
+&lt;/script&gt;
+
+&lt;!-- Getting user input --&gt;
+&lt;input type="text" id="user-input" placeholder="Enter your name"&gt;
+&lt;button onclick="greetByName()"&gt;Greet&lt;/button&gt;
+&lt;p id="greeting"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function greetByName() {
+    const name = document.getElementById('user-input').value;
+    document.getElementById('greeting').textContent = 
+      'Hello, ' + name + '! Nice to meet you!';
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Live Demo:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p id="demo-para">Click the button to change this text!</p>
+            <button onclick="document.getElementById('demo-para').textContent = 'JavaScript changed me! 🚀'" style="padding: 10px 20px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer;">Change Text</button>
+            
+            <p style="margin-top: 20px;">
+                <input type="text" id="demo-input" placeholder="Enter text..." style="padding: 8px; border: 1px solid #ddd; border-radius: 3px;">
+                <button onclick="alert('You entered: ' + document.getElementById('demo-input').value)" style="padding: 8px 15px; background-color: #3498db; color: white; border: none; border-radius: 3px; cursor: pointer;">Show Input</button>
+            </p>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Interactive Features with JavaScript</h3>
+        <p>Build engaging, interactive components:</p>
+        <pre><code>&lt;!-- Digital Clock --&gt;
+&lt;div id="clock" style="font-size: 48px; font-weight: bold; text-align: center; color: #3498db; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;"&gt;
+  00:00:00
+&lt;/div&gt;
+
+&lt;script&gt;
+  function updateClock() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = 
+      hours + ':' + minutes + ':' + seconds;
+  }
+  
+  // Update every second
+  setInterval(updateClock, 1000);
+  updateClock(); // Show time immediately
+&lt;/script&gt;
+
+&lt;!-- Color Picker --&gt;
+&lt;div style="text-align: center; padding: 30px; background-color: #f8f9fa; border-radius: 10px;"&gt;
+  &lt;div id="color-box" style="width: 200px; height: 200px; background-color: #3498db; margin: 0 auto 20px; border-radius: 10px; transition: background-color 0.3s;"&gt;&lt;/div&gt;
+  &lt;input type="color" id="color-picker" value="#3498db" onchange="changeBoxColor()"&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  function changeBoxColor() {
+    const color = document.getElementById('color-picker').value;
+    document.getElementById('color-box').style.backgroundColor = color;
+  }
+&lt;/script&gt;
+
+&lt;!-- Simple Calculator --&gt;
+&lt;div style="max-width: 300px; margin: 20px auto; padding: 20px; background-color: #2c3e50; border-radius: 10px;"&gt;
+  &lt;input type="text" id="calc-display" readonly 
+         style="width: 100%; padding: 15px; font-size: 24px; text-align: right; border: none; border-radius: 5px; margin-bottom: 10px;"&gt;
+  &lt;div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;"&gt;
+    &lt;button onclick="addToCalc('7')" class="calc-btn"&gt;7&lt;/button&gt;
+    &lt;button onclick="addToCalc('8')" class="calc-btn"&gt;8&lt;/button&gt;
+    &lt;button onclick="addToCalc('9')" class="calc-btn"&gt;9&lt;/button&gt;
+    &lt;button onclick="addToCalc('+')" class="calc-btn"&gt;+&lt;/button&gt;
+    &lt;button onclick="addToCalc('4')" class="calc-btn"&gt;4&lt;/button&gt;
+    &lt;button onclick="addToCalc('5')" class="calc-btn"&gt;5&lt;/button&gt;
+    &lt;button onclick="addToCalc('6')" class="calc-btn"&gt;6&lt;/button&gt;
+    &lt;button onclick="addToCalc('-')" class="calc-btn"&gt;-&lt;/button&gt;
+    &lt;button onclick="addToCalc('1')" class="calc-btn"&gt;1&lt;/button&gt;
+    &lt;button onclick="addToCalc('2')" class="calc-btn"&gt;2&lt;/button&gt;
+    &lt;button onclick="addToCalc('3')" class="calc-btn"&gt;3&lt;/button&gt;
+    &lt;button onclick="addToCalc('*')" class="calc-btn"&gt;×&lt;/button&gt;
+    &lt;button onclick="clearCalc()" class="calc-btn"&gt;C&lt;/button&gt;
+    &lt;button onclick="addToCalc('0')" class="calc-btn"&gt;0&lt;/button&gt;
+    &lt;button onclick="calculate()" class="calc-btn"&gt;=&lt;/button&gt;
+    &lt;button onclick="addToCalc('/')" class="calc-btn"&gt;÷&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .calc-btn {
+    padding: 20px;
+    font-size: 18px;
+    background-color: #34495e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .calc-btn:hover {
+    background-color: #3498db;
+  }
+&lt;/style&gt;
+
+&lt;script&gt;
+  function addToCalc(value) {
+    document.getElementById('calc-display').value += value;
+  }
+  
+  function clearCalc() {
+    document.getElementById('calc-display').value = '';
+  }
+  
+  function calculate() {
+    try {
+      const result = eval(document.getElementById('calc-display').value);
+      document.getElementById('calc-display').value = result;
+    } catch(e) {
+      document.getElementById('calc-display').value = 'Error';
+    }
+  }
+&lt;/script&gt;
+
+&lt;!-- Form Validation --&gt;
+&lt;form onsubmit="validateForm(event)" style="max-width: 400px; margin: 20px auto; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"&gt;
+  &lt;div style="margin-bottom: 15px;"&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="text" id="email" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;"&gt;
+  &lt;/div&gt;
+  &lt;div style="margin-bottom: 15px;"&gt;
+    &lt;label for="age"&gt;Age:&lt;/label&gt;
+    &lt;input type="text" id="age" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" style="width: 100%; padding: 10px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;Submit&lt;/button&gt;
+  &lt;p id="error-message" style="color: #e74c3c; margin-top: 10px;"&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  function validateForm(event) {
+    event.preventDefault(); // Prevent form submission
+    
+    const email = document.getElementById('email').value;
+    const age = document.getElementById('age').value;
+    const errorMsg = document.getElementById('error-message');
+    
+    // Check if email contains @
+    if (!email.includes('@')) {
+      errorMsg.textContent = 'Please enter a valid email address!';
+      return false;
+    }
+    
+    // Check if age is a number and >= 13
+    if (isNaN(age) || age &lt; 13) {
+      errorMsg.textContent = 'Age must be 13 or older!';
+      return false;
+    }
+    
+    errorMsg.style.color = '#2ecc71';
+    errorMsg.textContent = '✓ Form submitted successfully!';
+    return true;
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Common JavaScript Tasks:</strong></p>
+        <ul>
+            <li>✅ Form validation before submission</li>
+            <li>🎨 Dynamic styling and animations</li>
+            <li>⏰ Real-time clocks and countdowns</li>
+            <li>🧮 Calculations and data processing</li>
+            <li>🎮 Interactive games and quizzes</li>
+            <li>📊 Charts and data visualization</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build interactive features with JavaScript!</strong></p>
+        <ul>
+            <li>Create a button that changes the background color of the entire page</li>
+            <li>Build a counter that increases by 1 each time you click a button</li>
+            <li>Make a "password reveal" button that shows/hides password text</li>
+            <li>Create a digital clock that shows the current time</li>
+            <li>Build a simple calculator that can add two numbers</li>
+            <li>BONUS: Create a quiz with 3 questions that checks answers and shows the score!</li>
+        </ul>
+        <p><em>Remember: JavaScript makes websites interactive - experiment and have fun!</em></p>
+    </div>
+</body>
+</html>

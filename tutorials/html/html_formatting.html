@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Formatting - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Formatting Tags</h1>
+    
+    <div class="intro-text">
+        <p>HTML has special tags to format text and give it meaning! These tags make text <strong>bold</strong>, <em>italic</em>, <mark>highlighted</mark>, and much more. Unlike just styling with CSS, these tags also tell browsers and screen readers what the text means.</p>
+        <p><strong>Why use formatting tags?</strong> They add semantic meaning (the <em>why</em> behind the style), not just visual appearance!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Bold and Italic Text</h3>
+        <p>The most common formatting tags make text stand out:</p>
+        <pre><code>&lt;!-- &lt;b&gt; makes text bold (for visual emphasis) --&gt;
+&lt;p&gt;This is &lt;b&gt;bold text&lt;/b&gt; using the b tag.&lt;/p&gt;
+
+&lt;!-- &lt;strong&gt; also makes text bold BUT indicates importance --&gt;
+&lt;p&gt;This is &lt;strong&gt;important text&lt;/strong&gt; using the strong tag.&lt;/p&gt;
+
+&lt;!-- &lt;i&gt; makes text italic (for visual emphasis) --&gt;
+&lt;p&gt;This is &lt;i&gt;italic text&lt;/i&gt; using the i tag.&lt;/p&gt;
+
+&lt;!-- &lt;em&gt; also makes text italic BUT indicates emphasis --&gt;
+&lt;p&gt;This is &lt;em&gt;emphasized text&lt;/em&gt; using the em tag.&lt;/p&gt;
+
+&lt;!-- You can combine them! --&gt;
+&lt;p&gt;This is &lt;strong&gt;&lt;em&gt;bold AND italic&lt;/em&gt;&lt;/strong&gt; text!&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>This is <b>bold text</b> using the b tag.</p>
+            <p>This is <strong>important text</strong> using the strong tag.</p>
+            <p>This is <i>italic text</i> using the i tag.</p>
+            <p>This is <em>emphasized text</em> using the em tag.</p>
+            <p>This is <strong><em>bold AND italic</em></strong> text!</p>
+        </div>
+        <p><strong>Pro Tip:</strong> Use <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> when the text is actually important or emphasized. Use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> for just visual styling!</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Highlighting and Special Text</h3>
+        <p>More formatting tags for different purposes:</p>
+        <pre><code>&lt;!-- &lt;mark&gt; highlights text like a yellow marker --&gt;
+&lt;p&gt;Don't forget to &lt;mark&gt;study for the test&lt;/mark&gt; tomorrow!&lt;/p&gt;
+
+&lt;!-- &lt;small&gt; makes text smaller (for fine print) --&gt;
+&lt;p&gt;Price: $99.99 &lt;small&gt;(taxes not included)&lt;/small&gt;&lt;/p&gt;
+
+&lt;!-- &lt;del&gt; shows deleted/removed text with strikethrough --&gt;
+&lt;p&gt;The price was &lt;del&gt;$50&lt;/del&gt; but now it's only $30!&lt;/p&gt;
+
+&lt;!-- &lt;ins&gt; shows inserted/added text with underline --&gt;
+&lt;p&gt;We &lt;del&gt;might&lt;/del&gt; &lt;ins&gt;will definitely&lt;/ins&gt; have pizza for lunch!&lt;/p&gt;
+
+&lt;!-- &lt;sub&gt; creates subscript (below the line) --&gt;
+&lt;p&gt;Water's chemical formula is H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+
+&lt;!-- &lt;sup&gt; creates superscript (above the line) --&gt;
+&lt;p&gt;Einstein's famous equation is E = mc&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>Don't forget to <mark>study for the test</mark> tomorrow!</p>
+            <p>Price: $99.99 <small>(taxes not included)</small></p>
+            <p>The price was <del>$50</del> but now it's only $30!</p>
+            <p>We <del>might</del> <ins>will definitely</ins> have pizza for lunch!</p>
+            <p>Water's chemical formula is H<sub>2</sub>O.</p>
+            <p>Einstein's famous equation is E = mc<sup>2</sup>.</p>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Creating a Styled Document</h3>
+        <p>Combine formatting tags to create professional-looking content:</p>
+        <pre><code>&lt;!-- A styled article with multiple formatting tags --&gt;
+&lt;div style="background-color: #f9f9f9; padding: 20px; border-left: 4px solid #3498db;"&gt;
+  &lt;h2&gt;🎮 &lt;strong&gt;Game Review:&lt;/strong&gt; Minecraft&lt;/h2&gt;
+  
+  &lt;p&gt;
+    &lt;strong&gt;Rating:&lt;/strong&gt; ⭐⭐⭐⭐⭐ &lt;small&gt;(5 out of 5)&lt;/small&gt;
+  &lt;/p&gt;
+  
+  &lt;p&gt;
+    Minecraft is &lt;em&gt;absolutely amazing&lt;/em&gt; for creative players! 
+    The original price was &lt;del&gt;$29.99&lt;/del&gt; but I got it on sale 
+    for &lt;ins&gt;$19.99&lt;/ins&gt;.
+  &lt;/p&gt;
+  
+  &lt;p&gt;
+    &lt;mark&gt;Pro tip:&lt;/mark&gt; Always play on &lt;strong&gt;Peaceful mode&lt;/strong&gt; 
+    when you're first starting out!
+  &lt;/p&gt;
+  
+  &lt;p&gt;&lt;small&gt;Review by: Alex, Age 14&lt;/small&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Math/Science example --&gt;
+&lt;div style="background: white; padding: 15px; margin-top: 20px; border: 2px solid #27ae60; border-radius: 8px;"&gt;
+  &lt;h3&gt;📐 Math Formula&lt;/h3&gt;
+  &lt;p&gt;
+    The area of a circle is &lt;strong&gt;A = πr&lt;sup&gt;2&lt;/sup&gt;&lt;/strong&gt;&lt;br&gt;
+    For a circle with radius &lt;mark&gt;r = 5cm&lt;/mark&gt;:&lt;br&gt;
+    A = π × 5&lt;sup&gt;2&lt;/sup&gt; = &lt;strong&gt;78.5 cm&lt;sup&gt;2&lt;/sup&gt;&lt;/strong&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="background-color: #f9f9f9; padding: 20px; border-left: 4px solid #3498db;">
+            <h2>🎮 <strong>Game Review:</strong> Minecraft</h2>
+            <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐ <small>(5 out of 5)</small></p>
+            <p>Minecraft is <em>absolutely amazing</em> for creative players! The original price was <del>$29.99</del> but I got it on sale for <ins>$19.99</ins>.</p>
+            <p><mark>Pro tip:</mark> Always play on <strong>Peaceful mode</strong> when you're first starting out!</p>
+            <p><small>Review by: Alex, Age 14</small></p>
+        </div>
+        <div style="background: white; padding: 15px; margin-top: 20px; border: 2px solid #27ae60; border-radius: 8px;">
+            <h3>📐 Math Formula</h3>
+            <p>The area of a circle is <strong>A = πr<sup>2</sup></strong><br>
+            For a circle with radius <mark>r = 5cm</mark>:<br>
+            A = π × 5<sup>2</sup> = <strong>78.5 cm<sup>2</sup></strong></p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create a "Recipe Card" with formatting!</strong></p>
+        <ul>
+            <li>Use <code>&lt;strong&gt;</code> for the recipe name and ingredient amounts</li>
+            <li>Use <code>&lt;em&gt;</code> to emphasize important cooking tips</li>
+            <li>Use <code>&lt;mark&gt;</code> to highlight a special ingredient</li>
+            <li>Use <code>&lt;del&gt;</code> and <code>&lt;ins&gt;</code> to show a substitution (like "use <del>butter</del> <ins>olive oil</ins>")</li>
+            <li>Use <code>&lt;small&gt;</code> for serving size or prep time</li>
+            <li>BONUS: Add a science fact using <code>&lt;sub&gt;</code> or <code>&lt;sup&gt;</code> tags!</li>
+        </ul>
+        <p><em>Remember: Formatting tags add both style AND meaning to your content!</em></p>
+    </div>
+</body>
+</html>

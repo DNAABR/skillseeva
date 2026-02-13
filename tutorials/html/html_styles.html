@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Styles - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Styles</h1>
+    
+    <div class="intro-text">
+        <p>Styling makes your webpage look amazing! While HTML provides the structure (the bones), CSS provides the style (the clothes and makeup). You can add styles directly to HTML elements using the <code>style</code> attribute.</p>
+        <p><strong>Style Syntax:</strong> Inside the style attribute, you write CSS property-value pairs separated by semicolons, like this: <code>style="color: blue; font-size: 20px;"</code></p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Inline Styling</h3>
+        <p>Let's start with the most common style properties - colors, sizes, and fonts:</p>
+        <pre><code>&lt;!-- Change text color using the color property --&gt;
+&lt;p style="color: red;"&gt;This text is red!&lt;/p&gt;
+
+&lt;!-- Change background color using background-color --&gt;
+&lt;p style="background-color: yellow;"&gt;This has a yellow background!&lt;/p&gt;
+
+&lt;!-- Change font size using font-size (in pixels) --&gt;
+&lt;p style="font-size: 24px;"&gt;This text is bigger!&lt;/p&gt;
+
+&lt;!-- Change font family (type of font) --&gt;
+&lt;p style="font-family: 'Courier New', monospace;"&gt;This looks like typewriter text!&lt;/p&gt;
+
+&lt;!-- Combine multiple styles with semicolons --&gt;
+&lt;p style="color: white; background-color: navy; font-size: 18px; padding: 10px;"&gt;
+  Multiple styles combined!
+&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p style="color: red;">This text is red!</p>
+            <p style="background-color: yellow;">This has a yellow background!</p>
+            <p style="font-size: 24px;">This text is bigger!</p>
+            <p style="font-family: 'Courier New', monospace;">This looks like typewriter text!</p>
+            <p style="color: white; background-color: navy; font-size: 18px; padding: 10px;">
+                Multiple styles combined!
+            </p>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Text Alignment and Decoration</h3>
+        <p>Control how your text is positioned and decorated:</p>
+        <pre><code>&lt;!-- Align text to the left (default) --&gt;
+&lt;p style="text-align: left;"&gt;This text is aligned to the left.&lt;/p&gt;
+
+&lt;!-- Center align text --&gt;
+&lt;p style="text-align: center;"&gt;This text is centered!&lt;/p&gt;
+
+&lt;!-- Right align text --&gt;
+&lt;p style="text-align: right;"&gt;This text is aligned to the right.&lt;/p&gt;
+
+&lt;!-- Add an underline to text --&gt;
+&lt;p style="text-decoration: underline;"&gt;This text is underlined.&lt;/p&gt;
+
+&lt;!-- Make text uppercase using text-transform --&gt;
+&lt;p style="text-transform: uppercase;"&gt;this will be all caps!&lt;/p&gt;
+
+&lt;!-- Add spacing between letters --&gt;
+&lt;p style="letter-spacing: 5px;"&gt;S p a c e d   o u t   t e x t&lt;/p&gt;
+
+&lt;!-- Create a nice styled box --&gt;
+&lt;div style="background-color: #e8f5e9; border: 2px solid #4caf50; padding: 15px; border-radius: 10px; text-align: center;"&gt;
+  &lt;p style="color: #2e7d32; font-size: 20px; margin: 0;"&gt;✅ Success! This is a styled info box.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p style="text-align: left;">This text is aligned to the left.</p>
+            <p style="text-align: center;">This text is centered!</p>
+            <p style="text-align: right;">This text is aligned to the right.</p>
+            <p style="text-decoration: underline;">This text is underlined.</p>
+            <p style="text-transform: uppercase;">this will be all caps!</p>
+            <p style="letter-spacing: 5px;">S p a c e d   o u t   t e x t</p>
+            <div style="background-color: #e8f5e9; border: 2px solid #4caf50; padding: 15px; border-radius: 10px; text-align: center;">
+                <p style="color: #2e7d32; font-size: 20px; margin: 0;">✅ Success! This is a styled info box.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Styling Effects</h3>
+        <p>Create eye-catching designs with shadows, borders, and gradients:</p>
+        <pre><code>&lt;!-- Add a shadow to text for depth --&gt;
+&lt;h2 style="color: #3498db; text-shadow: 3px 3px 5px rgba(0,0,0,0.3); text-align: center;"&gt;
+  Shadowy Text Effect
+&lt;/h2&gt;
+
+&lt;!-- Create a card-like element with box shadow --&gt;
+&lt;div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin: 20px 0;"&gt;
+  &lt;h3 style="color: #e74c3c; margin-top: 0;"&gt;Card Title&lt;/h3&gt;
+  &lt;p&gt;This div looks like a floating card with shadow!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Gradient background (advanced!) --&gt;
+&lt;div style="background: linear-gradient(to right, #667eea, #764ba2); color: white; padding: 30px; border-radius: 10px; text-align: center;"&gt;
+  &lt;p style="font-size: 24px; font-weight: bold; margin: 0;"&gt;🌈 Cool Gradient Background!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Fancy button style --&gt;
+&lt;button style="background-color: #27ae60; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);"&gt;
+  Click Me! 🚀
+&lt;/button&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <h2 style="color: #3498db; text-shadow: 3px 3px 5px rgba(0,0,0,0.3); text-align: center;">
+                Shadowy Text Effect
+            </h2>
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin: 20px 0;">
+                <h3 style="color: #e74c3c; margin-top: 0;">Card Title</h3>
+                <p>This div looks like a floating card with shadow!</p>
+            </div>
+            <div style="background: linear-gradient(to right, #667eea, #764ba2); color: white; padding: 30px; border-radius: 10px; text-align: center;">
+                <p style="font-size: 24px; font-weight: bold; margin: 0;">🌈 Cool Gradient Background!</p>
+            </div>
+            <button style="background-color: #27ae60; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                Click Me! 🚀
+            </button>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Style a "Fun Facts" card!</strong></p>
+        <ul>
+            <li>Create a heading with a color and text shadow</li>
+            <li>Make a paragraph with centered text and a background color</li>
+            <li>Create a div that looks like a card (with padding, border-radius, and box-shadow)</li>
+            <li>Add at least 3 different style properties to one element</li>
+            <li>BONUS: Try creating a button with a gradient background using <code>linear-gradient</code>!</li>
+        </ul>
+        <p><em>Pro Tip: While inline styles are great for learning, in real projects you'll use CSS files to keep your code organized!</em></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Iframes - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Iframes</h1>
+    
+    <div class="intro-text">
+        <p>An iframe (Inline Frame) is like a window to another website! The <code>&lt;iframe&gt;</code> tag lets you embed another HTML page, video, map, or website inside your own page.</p>
+        <p><strong>Think of it as:</strong> A picture frame that shows content from somewhere else on the internet!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Iframe Usage</h3>
+        <p>Understanding iframe basics and attributes:</p>
+        <pre><code>&lt;!-- Basic iframe embedding a website --&gt;
+&lt;iframe src="https://www.example.com"&gt;&lt;/iframe&gt;
+
+&lt;!-- Iframe with specific width and height --&gt;
+&lt;iframe src="https://www.example.com" 
+        width="600" 
+        height="400"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Iframe with border removed --&gt;
+&lt;iframe src="https://www.example.com" 
+        width="600" 
+        height="400" 
+        style="border: none;"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Iframe with title (for accessibility) --&gt;
+&lt;iframe src="https://www.example.com" 
+        width="600" 
+        height="400" 
+        title="Example Website"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Responsive iframe (100% width) --&gt;
+&lt;iframe src="https://www.example.com" 
+        width="100%" 
+        height="400" 
+        style="border: 2px solid #3498db; border-radius: 5px;"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Iframe with fallback content --&gt;
+&lt;iframe src="https://www.example.com" 
+        width="600" 
+        height="400"&gt;
+  &lt;p&gt;Your browser doesn't support iframes. 
+     &lt;a href="https://www.example.com"&gt;Click here&lt;/a&gt; to visit the site.
+  &lt;/p&gt;
+&lt;/iframe&gt;</code></pre>
+        
+        <p><strong>Key Attributes:</strong></p>
+        <ul>
+            <li><code>src</code> - The URL of the page to embed</li>
+            <li><code>width</code> - Width of the iframe (pixels or %)</li>
+            <li><code>height</code> - Height of the iframe (pixels)</li>
+            <li><code>title</code> - Describes iframe content (accessibility)</li>
+            <li><code>frameborder</code> - Shows/hides border (deprecated, use CSS)</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Embedding YouTube Videos</h3>
+        <p>YouTube and other video platforms make embedding super easy:</p>
+        <pre><code>&lt;!-- Basic YouTube embed --&gt;
+&lt;!-- To get embed code: Go to YouTube video → Share → Embed --&gt;
+&lt;iframe width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Responsive YouTube embed (maintains aspect ratio) --&gt;
+&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
+  &lt;iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+          title="YouTube video" 
+          frameborder="0" 
+          allowfullscreen&gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;!-- YouTube with autoplay (note: most browsers require mute for autoplay) --&gt;
+&lt;iframe width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1" 
+        title="Auto-playing video" 
+        frameborder="0" 
+        allow="autoplay" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- YouTube starting at specific time (2 minutes 30 seconds = 150 seconds) --&gt;
+&lt;iframe width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ?start=150" 
+        title="Video starting at 2:30" 
+        frameborder="0" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- YouTube playlist embed --&gt;
+&lt;iframe width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/videoseries?list=PLxxxxxxxxxxxxxxxxx" 
+        title="YouTube playlist" 
+        frameborder="0" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+        
+        <p><strong>YouTube URL Parameters:</strong></p>
+        <ul>
+            <li><code>?autoplay=1</code> - Auto-play video (requires mute)</li>
+            <li><code>?mute=1</code> - Start video muted</li>
+            <li><code>?start=150</code> - Start at 2:30 (150 seconds)</li>
+            <li><code>?end=300</code> - End at 5:00 (300 seconds)</li>
+            <li><code>?loop=1</code> - Loop the video</li>
+            <li><code>?controls=0</code> - Hide video controls</li>
+        </ul>
+        <p><em>Tip: Combine parameters with &amp; like: ?autoplay=1&amp;mute=1&amp;loop=1</em></p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Embedding Maps and Other Content</h3>
+        <p>Embed maps, social media, forms, and interactive content:</p>
+        <pre><code>&lt;!-- Google Maps embed --&gt;
+&lt;!-- Get code from: Google Maps → Share → Embed a map --&gt;
+&lt;iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215!2d-73.985!3d40.758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzI5LjIiTiA3M8KwNTknMDYuMCJX!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" 
+        width="600" 
+        height="450" 
+        style="border:0; border-radius: 10px;" 
+        allowfullscreen="" 
+        loading="lazy"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Embedding Google Forms --&gt;
+&lt;iframe src="https://docs.google.com/forms/d/e/FORM_ID/viewform?embedded=true" 
+        width="640" 
+        height="800" 
+        frameborder="0" 
+        marginheight="0" 
+        marginwidth="0"&gt;
+  Loading form...
+&lt;/iframe&gt;
+
+&lt;!-- Embedding a PDF document --&gt;
+&lt;iframe src="document.pdf" 
+        width="100%" 
+        height="600px" 
+        style="border: 1px solid #ddd;"&gt;
+  &lt;p&gt;Your browser doesn't support PDFs. 
+     &lt;a href="document.pdf"&gt;Download the PDF&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Spotify playlist embed --&gt;
+&lt;iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" 
+        width="100%" 
+        height="380" 
+        frameborder="0" 
+        allowtransparency="true" 
+        allow="encrypted-media"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- CodePen embed (for code examples) --&gt;
+&lt;iframe height="300" 
+        style="width: 100%;" 
+        scrolling="no" 
+        title="Example Pen" 
+        src="https://codepen.io/username/embed/PENidHERE?default-tab=html%2Cresult" 
+        frameborder="no" 
+        loading="lazy" 
+        allowtransparency="true" 
+        allowfullscreen="true"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Twitter timeline embed --&gt;
+&lt;iframe border="0" 
+        frameborder="0" 
+        height="600" 
+        width="520" 
+        src="https://twitframe.com/show?url=https://twitter.com/username"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Styled iframe container --&gt;
+&lt;div style="max-width: 800px; margin: 20px auto; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);"&gt;
+  &lt;h3 style="color: white; text-align: center; margin-top: 0;"&gt;Check Out This Location!&lt;/h3&gt;
+  &lt;iframe src="https://www.google.com/maps/embed?pb=..." 
+          width="100%" 
+          height="400" 
+          style="border:0; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" 
+          allowfullscreen="" 
+          loading="lazy"&gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Common Embeds:</strong></p>
+        <ul>
+            <li>🗺️ Google Maps - Share → Embed a map</li>
+            <li>📺 YouTube - Share → Embed</li>
+            <li>📝 Google Forms - Send → Embed HTML</li>
+            <li>🎵 Spotify - Share → Embed</li>
+            <li>📊 Google Sheets - File → Publish to web → Embed</li>
+            <li>💻 CodePen - Embed option on each pen</li>
+        </ul>
+        <p><strong>Security Tip:</strong> Use the <code>sandbox</code> attribute to restrict iframe capabilities:</p>
+        <pre><code>&lt;iframe src="untrusted-site.com" sandbox&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Embed different content types!</strong></p>
+        <ul>
+            <li>Create a page with 3 different iframe embeds (video, map, form)</li>
+            <li>Embed your favorite YouTube video with autoplay and mute</li>
+            <li>Create a responsive iframe that looks good on phones and computers</li>
+            <li>Embed a Google Map of your school or favorite place</li>
+            <li>Style an iframe with borders, shadows, and rounded corners</li>
+            <li>BONUS: Create a "media gallery" page with multiple video and map embeds in a grid layout!</li>
+        </ul>
+        <p><em>Remember: Always test your iframes to make sure the content loads correctly!</em></p>
+    </div>
+</body>
+</html>

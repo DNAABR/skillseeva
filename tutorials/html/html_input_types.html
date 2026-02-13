@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Input Types - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-left: 5px solid #ff9800;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .live-demo {
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #ddd;
+        }
+        .live-demo input, .live-demo label {
+            margin: 8px 0;
+            display: block;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Input Types</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Input Types?</strong></p>
+        <p>The <code>&lt;input&gt;</code> element can display many different types of input fields depending on the <code>type</code> attribute.</p>
+        <p>Different types provide different features and validation!</p>
+    </div>
+
+    <!-- Example 1: Text-Based Input Types -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Text-Based Input Types</div>
+        <div class="explanation">
+            <p>These input types are for entering text:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- Regular text input --&gt;
+  &lt;label&gt;Username:&lt;/label&gt;
+  &lt;input type="text" name="username" placeholder="Enter username"&gt;
+  &lt;!-- Most common input type --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Password input (hides characters) --&gt;
+  &lt;label&gt;Password:&lt;/label&gt;
+  &lt;input type="password" name="password"&gt;
+  &lt;!-- Shows dots instead of text --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Email input (validates email format) --&gt;
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type="email" name="email" placeholder="you@example.com"&gt;
+  &lt;!-- Browser checks for @ symbol --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- URL input (validates web addresses) --&gt;
+  &lt;label&gt;Website:&lt;/label&gt;
+  &lt;input type="url" name="website" placeholder="https://example.com"&gt;
+  &lt;!-- Checks for http:// or https:// --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Tel input (for phone numbers) --&gt;
+  &lt;label&gt;Phone:&lt;/label&gt;
+  &lt;input type="tel" name="phone" placeholder="555-1234"&gt;
+  &lt;!-- Mobile keyboards show number pad --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Search input (with clear button) --&gt;
+  &lt;label&gt;Search:&lt;/label&gt;
+  &lt;input type="search" name="query" placeholder="Search..."&gt;
+  &lt;!-- Shows X button to clear --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <p><strong>Try them out:</strong></p>
+            <label>Username:</label>
+            <input type="text" placeholder="Enter username" style="padding: 8px; width: 100%; max-width: 300px;">
+            
+            <label>Password:</label>
+            <input type="password" placeholder="Password" style="padding: 8px; width: 100%; max-width: 300px;">
+            
+            <label>Email:</label>
+            <input type="email" placeholder="you@example.com" style="padding: 8px; width: 100%; max-width: 300px;">
+        </div>
+    </div>
+
+    <!-- Example 2: Number and Date Inputs -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Number and Date Input Types</div>
+        <div class="explanation">
+            <p>These inputs are for numbers, dates, and times:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- Number input (with up/down arrows) --&gt;
+  &lt;label&gt;Age:&lt;/label&gt;
+  &lt;input type="number" name="age" min="0" max="120" step="1"&gt;
+  &lt;!-- min, max, step control allowed values --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Range slider --&gt;
+  &lt;label&gt;Volume:&lt;/label&gt;
+  &lt;input type="range" name="volume" min="0" max="100" value="50"&gt;
+  &lt;!-- Creates a slider control --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Date picker --&gt;
+  &lt;label&gt;Birth Date:&lt;/label&gt;
+  &lt;input type="date" name="birthdate"&gt;
+  &lt;!-- Shows calendar popup --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Time picker --&gt;
+  &lt;label&gt;Appointment Time:&lt;/label&gt;
+  &lt;input type="time" name="appointment"&gt;
+  &lt;!-- Shows clock interface --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Date and time combined --&gt;
+  &lt;label&gt;Event DateTime:&lt;/label&gt;
+  &lt;input type="datetime-local" name="event"&gt;
+  &lt;!-- Date + time in one field --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Month picker --&gt;
+  &lt;label&gt;Credit Card Expiry:&lt;/label&gt;
+  &lt;input type="month" name="expiry"&gt;
+  &lt;!-- Selects month and year --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Week picker --&gt;
+  &lt;label&gt;Week:&lt;/label&gt;
+  &lt;input type="week" name="week"&gt;
+  &lt;!-- Selects week of the year --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <p><strong>Interactive examples:</strong></p>
+            <label>Age (Number):</label>
+            <input type="number" min="0" max="120" style="padding: 8px; width: 100%; max-width: 300px;">
+            
+            <label>Volume (Range):</label>
+            <input type="range" min="0" max="100" value="50" style="width: 100%; max-width: 300px;">
+            
+            <label>Birth Date:</label>
+            <input type="date" style="padding: 8px; width: 100%; max-width: 300px;">
+        </div>
+    </div>
+
+    <!-- Example 3: Choice and File Input Types -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Choice and File Input Types</div>
+        <div class="explanation">
+            <p>These inputs are for making selections and uploading files:</p>
+        </div>
+        <pre><code>&lt;form&gt;
+  
+  &lt;!-- Checkbox (can select multiple) --&gt;
+  &lt;p&gt;Select your interests:&lt;/p&gt;
+  &lt;label&gt;
+    &lt;input type="checkbox" name="interest" value="coding"&gt;
+    Coding
+  &lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;
+    &lt;input type="checkbox" name="interest" value="gaming"&gt;
+    Gaming
+  &lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;
+    &lt;input type="checkbox" name="interest" value="reading"&gt;
+    Reading
+  &lt;/label&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Radio button (select only one) --&gt;
+  &lt;p&gt;Choose your gender:&lt;/p&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="gender" value="male"&gt;
+    Male
+  &lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="gender" value="female"&gt;
+    Female
+  &lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="gender" value="other"&gt;
+    Other
+  &lt;/label&gt;
+  &lt;!-- All radio buttons must have same 'name' --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- File upload --&gt;
+  &lt;label&gt;Upload Photo:&lt;/label&gt;
+  &lt;input type="file" name="photo" accept="image/*"&gt;
+  &lt;!-- accept limits file types --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Color picker --&gt;
+  &lt;label&gt;Favorite Color:&lt;/label&gt;
+  &lt;input type="color" name="color" value="#ff0000"&gt;
+  &lt;!-- Shows color picker dialog --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Hidden input (not visible to user) --&gt;
+  &lt;input type="hidden" name="userId" value="12345"&gt;
+  &lt;!-- Stores data without showing it --&gt;
+  
+&lt;/form&gt;</code></pre>
+        <div class="live-demo">
+            <p><strong>Try these inputs:</strong></p>
+            <p>Interests (Checkbox):</p>
+            <label><input type="checkbox" value="coding"> Coding</label><br>
+            <label><input type="checkbox" value="gaming"> Gaming</label><br>
+            <label><input type="checkbox" value="reading"> Reading</label>
+            
+            <p style="margin-top: 15px;">Gender (Radio):</p>
+            <label><input type="radio" name="demo-gender" value="male"> Male</label><br>
+            <label><input type="radio" name="demo-gender" value="female"> Female</label><br>
+            
+            <label style="margin-top: 15px;">Upload File:</label>
+            <input type="file" accept="image/*">
+            
+            <label style="margin-top: 15px;">Choose Color:</label><br>
+            <input type="color" value="#ff0000">
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>booking_form.html</code> using these input types:</p>
+        <ol>
+            <li><code>type="text"</code> for Full Name</li>
+            <li><code>type="email"</code> for Email</li>
+            <li><code>type="tel"</code> for Phone Number</li>
+            <li><code>type="date"</code> for Booking Date</li>
+            <li><code>type="time"</code> for Booking Time</li>
+            <li><code>type="number"</code> for Number of Guests (min=1, max=10)</li>
+            <li><code>type="radio"</code> for Meal Preference (Vegetarian, Non-Vegetarian)</li>
+            <li><code>type="checkbox"</code> for "I agree to terms"</li>
+            <li><code>type="submit"</code> button labeled "Book Now"</li>
+        </ol>
+        <p><em>Bonus: Add proper labels and placeholders for better user experience!</em></p>
+    </div>
+
+</body>
+</html>

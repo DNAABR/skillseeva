@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Basic - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-left: 5px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+        .note-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Basic</h1>
+
+    <div class="intro-text">
+        <p><strong>HTML Documents</strong> are made up of HTML elements.</p>
+        <p>Every web page you see on the internet is built with HTML. Let's learn the basic structure!</p>
+    </div>
+
+    <h2>The Basic Structure of HTML</h2>
+    <p>Every HTML page has the same skeleton. Once you memorize this, you can create unlimited pages!</p>
+
+    <!-- Example 1: Minimal HTML Document -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: The Simplest Possible Web Page</div>
+        <div class="explanation">
+            <p>This is the bare minimum code for a valid HTML page:</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;  &lt;!-- Tells browser: "I'm using modern HTML5" --&gt;
+&lt;html&gt;            &lt;!-- Everything goes inside here --&gt;
+  
+  &lt;head&gt;          &lt;!-- The "brain" - settings the user doesn't see --&gt;
+    &lt;title&gt;My Page&lt;/title&gt;  &lt;!-- Shows in browser tab --&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;          &lt;!-- The "body" - everything visible goes here --&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;      &lt;!-- Big heading --&gt;
+    &lt;p&gt;This is a paragraph.&lt;/p&gt;  &lt;!-- Regular text --&gt;
+  &lt;/body&gt;
+  
+&lt;/html&gt;           &lt;!-- End of the document --&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>What each part does:</strong></p>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> - Must be first line (tells browser which HTML version)</li>
+                <li><code>&lt;html&gt;</code> - Container for entire page</li>
+                <li><code>&lt;head&gt;</code> - Metadata (info about the page, not shown to user)</li>
+                <li><code>&lt;title&gt;</code> - Appears in browser tab and search results</li>
+                <li><code>&lt;body&gt;</code> - All visible content goes here</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Example 2: More Complete Page -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: A Real-World Basic Page</div>
+        <div class="explanation">
+            <p>Let's add more common elements you'll use in every project:</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;  &lt;!-- lang="en" means English language --&gt;
+  
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;  &lt;!-- Allows emojis and special characters 😊 --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;!-- Makes page look good on phones and tablets --&gt;
+    
+    &lt;title&gt;Student Portfolio&lt;/title&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;
+    &lt;!-- Main heading (biggest) --&gt;
+    &lt;h1&gt;My Student Portfolio&lt;/h1&gt;
+    
+    &lt;!-- Smaller heading --&gt;
+    &lt;h2&gt;About Me&lt;/h2&gt;
+    &lt;p&gt;Hi! I'm learning web development at university.&lt;/p&gt;
+    
+    &lt;h2&gt;My Skills&lt;/h2&gt;
+    &lt;p&gt;I am learning HTML, CSS, and JavaScript.&lt;/p&gt;
+    
+    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;p&gt;Email: student@example.com&lt;/p&gt;
+  &lt;/body&gt;
+  
+&lt;/html&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>New things in this example:</strong></p>
+            <ul>
+                <li><code>lang="en"</code> - Helps search engines and screen readers</li>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code> - Supports all languages and emojis</li>
+                <li><code>&lt;meta name="viewport"...&gt;</code> - Makes page mobile-friendly</li>
+                <li><code>&lt;h2&gt;</code> - Subheadings (smaller than h1)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="note-box">
+        <p><strong>💡 Important Rule:</strong> HTML tags are like containers. Most need an opening tag <code>&lt;p&gt;</code> and closing tag <code>&lt;/p&gt;</code>. The closing tag has a forward slash <code>/</code>.</p>
+    </div>
+
+    <!-- Example 3: Common Mistake -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Common Beginner Mistakes to Avoid</div>
+        <div class="explanation">
+            <h3 style="color: #c0392b;">❌ WRONG - Missing closing tags:</h3>
+        </div>
+        <pre><code>&lt;body&gt;
+  &lt;h1&gt;My Blog  &lt;!-- MISSING &lt;/h1&gt; --&gt;
+  &lt;p&gt;Welcome to my site  &lt;!-- MISSING &lt;/p&gt; --&gt;
+&lt;/body&gt;</code></pre>
+        
+        <div class="explanation">
+            <h3 style="color: #27ae60;">✅ CORRECT - All tags closed properly:</h3>
+        </div>
+        <pre><code>&lt;body&gt;
+  &lt;h1&gt;My Blog&lt;/h1&gt;           &lt;!-- Properly closed ✓ --&gt;
+  &lt;p&gt;Welcome to my site&lt;/p&gt;  &lt;!-- Properly closed ✓ --&gt;
+&lt;/body&gt;</code></pre>
+        
+        <div class="explanation">
+            <p><strong>Pro tip:</strong> Every time you type an opening tag, immediately type the closing tag, then add content between them.</p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create a file called <code>my_profile.html</code> with the complete HTML structure including:</p>
+        <ol>
+            <li>Proper DOCTYPE and html tags</li>
+            <li>A head section with:
+                <ul>
+                    <li>UTF-8 charset</li>
+                    <li>A title with your name</li>
+                </ul>
+            </li>
+            <li>A body section with:
+                <ul>
+                    <li>An <code>&lt;h1&gt;</code> with your name</li>
+                    <li>An <code>&lt;h2&gt;</code> saying "My Hobbies"</li>
+                    <li>Three <code>&lt;p&gt;</code> tags listing three hobbies</li>
+                    <li>Another <code>&lt;h2&gt;</code> saying "My Goals"</li>
+                    <li>Two <code>&lt;p&gt;</code> tags with goals</li>
+                </ul>
+            </li>
+        </ol>
+        <p><em>Remember: Make sure EVERY tag that opens also closes!</em></p>
+    </div>
+
+</body>
+</html>

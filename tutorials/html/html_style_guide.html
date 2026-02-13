@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Style Guide - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .good {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .bad {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Style Guide</h1>
+
+    <div class="intro-text">
+        <p><strong>Why Follow a Style Guide?</strong></p>
+        <p>A style guide helps you write <strong>clean, readable, and professional</strong> HTML code.</p>
+        <p>Good coding style makes it easier for you and others to understand and maintain your code!</p>
+    </div>
+
+    <!-- Example 1: Indentation and Formatting -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Proper Indentation and Formatting</div>
+        <div class="explanation">
+            <p><strong>Rule:</strong> Use consistent indentation (2 or 4 spaces) to show nested elements.</p>
+        </div>
+        
+        <div class="bad">
+            <p><strong>❌ BAD - No indentation, hard to read:</strong></p>
+        </div>
+        <pre><code>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div&gt;
+&lt;h1&gt;Title&lt;/h1&gt;
+&lt;p&gt;Content&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <div class="good">
+            <p><strong>✅ GOOD - Clear indentation shows structure:</strong></p>
+        </div>
+        <pre><code>&lt;html&gt;  &lt;!-- Root level --&gt;
+  &lt;head&gt;  &lt;!-- Indented once (child of html) --&gt;
+    &lt;title&gt;My Page&lt;/title&gt;  &lt;!-- Indented twice (child of head) --&gt;
+  &lt;/head&gt;
+  &lt;body&gt;  &lt;!-- Indented once --&gt;
+    &lt;div&gt;  &lt;!-- Indented twice --&gt;
+      &lt;h1&gt;Title&lt;/h1&gt;  &lt;!-- Indented three times --&gt;
+      &lt;p&gt;Content&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <!-- Example 2: Naming Conventions -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Naming Conventions</div>
+        <div class="explanation">
+            <p><strong>Rule:</strong> Use lowercase for tags, attributes, and values. Use descriptive names.</p>
+        </div>
+        
+        <div class="bad">
+            <p><strong>❌ BAD - Mixed case, unclear names:</strong></p>
+        </div>
+        <pre><code>&lt;DIV ID="D1" CLASS="BOX"&gt;  &lt;!-- Don't use uppercase --&gt;
+  &lt;P class="txt1"&gt;Text&lt;/p&gt;  &lt;!-- "txt1" is unclear --&gt;
+&lt;/DIV&gt;</code></pre>
+
+        <div class="good">
+            <p><strong>✅ GOOD - Lowercase, descriptive names:</strong></p>
+        </div>
+        <pre><code>&lt;div id="user-profile" class="profile-card"&gt;  &lt;!-- Lowercase tags --&gt;
+  &lt;p class="user-bio"&gt;Text&lt;/p&gt;  &lt;!-- Descriptive class name --&gt;
+&lt;/div&gt;
+
+&lt;!-- More good examples --&gt;
+&lt;button id="submit-button" class="btn-primary"&gt;Submit&lt;/button&gt;
+&lt;div class="product-grid"&gt;&lt;/div&gt;
+&lt;img src="logo.png" alt="company logo" class="site-logo"&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: Best Practices Checklist -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: HTML Best Practices Checklist</div>
+        <div class="explanation">
+            <h3 style="margin-top: 0;">📋 Follow These Rules:</h3>
+            
+            <h4>1. Always Close Tags</h4>
+            <div class="good">
+                ✅ <code>&lt;p&gt;Text&lt;/p&gt;</code>
+            </div>
+            <div class="bad">
+                ❌ <code>&lt;p&gt;Text</code> (missing closing tag)
+            </div>
+
+            <h4>2. Use Quotes for Attribute Values</h4>
+            <div class="good">
+                ✅ <code>&lt;img src="photo.jpg" alt="My photo"&gt;</code>
+            </div>
+            <div class="bad">
+                ❌ <code>&lt;img src=photo.jpg alt=My photo&gt;</code>
+            </div>
+
+            <h4>3. Include DOCTYPE and Meta Tags</h4>
+            <div class="good">
+                <pre style="background: #d4edda; color: #155724; padding: 10px;"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;/head&gt;</code></pre>
+            </div>
+
+            <h4>4. Use Meaningful Alt Text for Images</h4>
+            <div class="good">
+                ✅ <code>&lt;img src="cat.jpg" alt="Orange tabby cat sleeping on couch"&gt;</code>
+            </div>
+            <div class="bad">
+                ❌ <code>&lt;img src="cat.jpg" alt="image"&gt;</code> (not descriptive)
+            </div>
+
+            <h4>5. Keep Lines Short</h4>
+            <div class="good">
+                ✅ Limit line length to 80-120 characters for readability
+            </div>
+
+            <h4>6. Use Comments for Clarity</h4>
+            <div class="good">
+                <pre style="background: #d4edda; color: #155724; padding: 10px;"><code>&lt;!-- Navigation Section --&gt;
+&lt;nav&gt;
+  &lt;!-- Main menu links --&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="home.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+            </div>
+
+            <h4>7. Validate Your HTML</h4>
+            <p>Use <a href="https://validator.w3.org" style="color: #2196F3;">validator.w3.org</a> to check for errors!</p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Take this messy code and fix it according to the style guide:</p>
+        <pre style="background: #f8d7da; color: #721c24; padding: 15px;"><code>&lt;HTML&gt;
+&lt;HEAD&gt;&lt;TITLE&gt;bad code&lt;/title&gt;&lt;/head&gt;
+&lt;BODY&gt;&lt;DIV ID=box1&gt;&lt;P&gt;hello
+&lt;IMG SRC=pic.jpg&gt;&lt;/div&gt;&lt;/BODY&gt;&lt;/HTML&gt;</code></pre>
+        
+        <p><strong>Fix these issues:</strong></p>
+        <ol>
+            <li>Change all tags to lowercase</li>
+            <li>Add proper indentation</li>
+            <li>Add quotes around attribute values</li>
+            <li>Close the &lt;p&gt; tag properly</li>
+            <li>Add alt attribute to the image</li>
+            <li>Add DOCTYPE and meta tags</li>
+            <li>Capitalize the title properly</li>
+            <li>Add comments to label each section</li>
+        </ol>
+        <p><em>Hint: Your final code should look clean and professional!</em></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Drag and Drop - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Drag and Drop API</h1>
+    
+    <div class="intro-text">
+        <p>The Drag and Drop API lets users interact with your website by dragging elements around! Perfect for file uploads, organizing lists, building games, and creating interactive interfaces.</p>
+        <p><strong>Native HTML5:</strong> No libraries needed - it's built right into the browser!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Drag and Drop</h3>
+        <p>Simple drag and drop between containers:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .drag-item {
+      padding: 20px;
+      background-color: #3498db;
+      color: white;
+      margin: 10px 0;
+      border-radius: 5px;
+      cursor: move;
+      text-align: center;
+      font-weight: bold;
+    }
+    
+    .drop-zone {
+      min-height: 200px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 3px dashed #bdc3c7;
+      border-radius: 10px;
+      background-color: #ecf0f1;
+    }
+    
+    .drop-zone.drag-over {
+      border-color: #3498db;
+      background-color: #d5dbff;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Drag Items Between Boxes&lt;/h2&gt;
+  
+  &lt;!-- Source container --&gt;
+  &lt;div class="drop-zone" 
+       ondrop="drop(event)" 
+       ondragover="allowDrop(event)"
+       ondragleave="dragLeave(event)"&gt;
+    &lt;div class="drag-item" 
+         draggable="true" 
+         ondragstart="drag(event)" 
+         id="item1"&gt;
+      Item 1
+    &lt;/div&gt;
+    &lt;div class="drag-item" 
+         draggable="true" 
+         ondragstart="drag(event)" 
+         id="item2"&gt;
+      Item 2
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Target container --&gt;
+  &lt;div class="drop-zone" 
+       ondrop="drop(event)" 
+       ondragover="allowDrop(event)"
+       ondragleave="dragLeave(event)"&gt;
+    &lt;p style="text-align: center; color: #7f8c8d;"&gt;Drop items here&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    // Start dragging
+    function drag(event) {
+      // Store the dragged element's ID
+      event.dataTransfer.setData('text', event.target.id);
+      event.target.style.opacity = '0.5';
+    }
+    
+    // Allow drop (prevent default to enable dropping)
+    function allowDrop(event) {
+      event.preventDefault();
+      event.target.classList.add('drag-over');
+    }
+    
+    // Remove drag-over styling
+    function dragLeave(event) {
+      event.target.classList.remove('drag-over');
+    }
+    
+    // Drop the element
+    function drop(event) {
+      event.preventDefault();
+      
+      // Get the dragged element's ID
+      const data = event.dataTransfer.getData('text');
+      const draggedElement = document.getElementById(data);
+      
+      // Append to drop zone
+      if (event.target.className === 'drop-zone' || 
+          event.target.className === 'drop-zone drag-over') {
+        event.target.appendChild(draggedElement);
+        draggedElement.style.opacity = '1';
+      }
+      
+      event.target.classList.remove('drag-over');
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Drag events explained --&gt;
+&lt;script&gt;
+  // Element being dragged triggers these:
+  element.ondragstart = function(e) { 
+    console.log('Started dragging'); 
+  };
+  
+  element.ondrag = function(e) { 
+    console.log('Dragging...'); 
+  };
+  
+  element.ondragend = function(e) { 
+    console.log('Finished dragging'); 
+  };
+  
+  // Drop target triggers these:
+  target.ondragenter = function(e) { 
+    console.log('Entered drop zone'); 
+  };
+  
+  target.ondragover = function(e) { 
+    e.preventDefault(); // MUST prevent default!
+    console.log('Over drop zone'); 
+  };
+  
+  target.ondragleave = function(e) { 
+    console.log('Left drop zone'); 
+  };
+  
+  target.ondrop = function(e) { 
+    e.preventDefault(); // MUST prevent default!
+    console.log('Dropped!'); 
+  };
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Drag Events (in order):</strong></p>
+        <ul>
+            <li><code>dragstart</code> - User starts dragging an element</li>
+            <li><code>drag</code> - Element is being dragged</li>
+            <li><code>dragenter</code> - Dragged element enters a drop target</li>
+            <li><code>dragover</code> - Dragged element is over a drop target</li>
+            <li><code>dragleave</code> - Dragged element leaves a drop target</li>
+            <li><code>drop</code> - Element is dropped on a target</li>
+            <li><code>dragend</code> - Drag operation ends</li>
+        </ul>
+        
+        <p><strong>Key Points:</strong></p>
+        <ul>
+            <li>✅ Add <code>draggable="true"</code> to make elements draggable</li>
+            <li>✅ Use <code>event.preventDefault()</code> in dragover and drop</li>
+            <li>✅ Use <code>event.dataTransfer</code> to transfer data</li>
+            <li>✅ Visual feedback helps users understand what's happening</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Sortable List & File Upload</h3>
+        <p>Practical drag and drop applications:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    /* Sortable To-Do List */
+    .todo-container {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .todo-item {
+      padding: 15px 20px;
+      margin: 10px 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px;
+      cursor: move;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+    
+    .todo-item:hover {
+      transform: scale(1.02);
+    }
+    
+    .todo-item.dragging {
+      opacity: 0.5;
+    }
+    
+    /* Drag handle */
+    .drag-handle {
+      font-size: 24px;
+      cursor: grab;
+    }
+    
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+    
+    /* File upload drop zone */
+    .upload-zone {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 60px 30px;
+      background-color: white;
+      border: 3px dashed #bdc3c7;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    
+    .upload-zone.active {
+      border-color: #3498db;
+      background-color: #ebf5fb;
+      transform: scale(1.02);
+    }
+    
+    .file-list {
+      max-width: 700px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+    .file-item {
+      padding: 15px;
+      margin: 10px 0;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Sortable To-Do List --&gt;
+  &lt;div class="todo-container"&gt;
+    &lt;h2 style="text-align: center; color: #2c3e50;"&gt;📝 Drag to Reorder Tasks&lt;/h2&gt;
+    
+    &lt;div id="todoList"&gt;
+      &lt;div class="todo-item" draggable="true"&gt;
+        &lt;span&gt;Complete HTML tutorial&lt;/span&gt;
+        &lt;span class="drag-handle"&gt;☰&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="todo-item" draggable="true"&gt;
+        &lt;span&gt;Practice CSS styling&lt;/span&gt;
+        &lt;span class="drag-handle"&gt;☰&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="todo-item" draggable="true"&gt;
+        &lt;span&gt;Learn JavaScript&lt;/span&gt;
+        &lt;span class="drag-handle"&gt;☰&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="todo-item" draggable="true"&gt;
+        &lt;span&gt;Build a project&lt;/span&gt;
+        &lt;span class="drag-handle"&gt;☰&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    const todoList = document.getElementById('todoList');
+    const items = todoList.querySelectorAll('.todo-item');
+    let draggedItem = null;
+    
+    items.forEach(item =&gt; {
+      item.addEventListener('dragstart', function() {
+        draggedItem = this;
+        setTimeout(() =&gt; this.classList.add('dragging'), 0);
+      });
+      
+      item.addEventListener('dragend', function() {
+        this.classList.remove('dragging');
+      });
+      
+      item.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        const afterElement = getDragAfterElement(todoList, e.clientY);
+        
+        if (afterElement == null) {
+          todoList.appendChild(draggedItem);
+        } else {
+          todoList.insertBefore(draggedItem, afterElement);
+        }
+      });
+    });
+    
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll('.todo-item:not(.dragging)')];
+      
+      return draggableElements.reduce((closest, child) =&gt; {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        
+        if (offset &lt; 0 &amp;&amp; offset &gt; closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- File Upload Drop Zone --&gt;
+  &lt;div class="upload-zone" id="dropZone"&gt;
+    &lt;h2 style="color: #2c3e50; margin-top: 0;"&gt;📁 Drop Files Here&lt;/h2&gt;
+    &lt;p style="color: #7f8c8d; font-size: 18px;"&gt;Or click to select files&lt;/p&gt;
+    &lt;p style="color: #95a5a6;"&gt;Supports: Images, PDFs, Documents&lt;/p&gt;
+    &lt;input type="file" id="fileInput" multiple style="display: none;"&gt;
+  &lt;/div&gt;
+  
+  &lt;div id="fileList" class="file-list" style="display: none;"&gt;
+    &lt;h3 style="color: #2c3e50;"&gt;Uploaded Files&lt;/h3&gt;
+    &lt;div id="files"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const filesContainer = document.getElementById('files');
+    
+    // Prevent default drag behaviors
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName =&gt; {
+      dropZone.addEventListener(eventName, preventDefaults, false);
+      document.body.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    
+    // Highlight drop zone
+    ['dragenter', 'dragover'].forEach(eventName =&gt; {
+      dropZone.addEventListener(eventName, () =&gt; {
+        dropZone.classList.add('active');
+      }, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName =&gt; {
+      dropZone.addEventListener(eventName, () =&gt; {
+        dropZone.classList.remove('active');
+      }, false);
+    });
+    
+    // Handle dropped files
+    dropZone.addEventListener('drop', handleDrop, false);
+    
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      handleFiles(files);
+    }
+    
+    // Click to select files
+    dropZone.addEventListener('click', () =&gt; fileInput.click());
+    fileInput.addEventListener('change', (e) =&gt; handleFiles(e.target.files));
+    
+    function handleFiles(files) {
+      fileList.style.display = 'block';
+      filesContainer.innerHTML = '';
+      
+      [...files].forEach(file =&gt; {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item';
+        fileItem.innerHTML = `
+          &lt;div&gt;
+            &lt;strong&gt;${file.name}&lt;/strong&gt;
+            &lt;span style="color: #7f8c8d; margin-left: 10px;"&gt;
+              ${formatFileSize(file.size)}
+            &lt;/span&gt;
+          &lt;/div&gt;
+          &lt;button onclick="this.parentElement.remove()" 
+                  style="padding: 5px 15px; background-color: #e74c3c; color: white; border: none; border-radius: 3px; cursor: pointer;"&gt;
+            Remove
+          &lt;/button&gt;
+        `;
+        filesContainer.appendChild(fileItem);
+      });
+    }
+    
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>File Upload Uses:</strong></p>
+        <ul>
+            <li>📷 Image galleries and portfolios</li>
+            <li>📄 Document management systems</li>
+            <li>✉️ Email attachment uploads</li>
+            <li>🎨 Design tool file imports</li>
+            <li>📊 Data file imports (CSV, Excel)</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Interactive Games & Creative Uses</h3>
+        <p>Build fun and creative drag-and-drop experiences:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    /* Puzzle Game */
+    .puzzle-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    
+    .puzzle-slot {
+      aspect-ratio: 1;
+      border: 3px dashed #bdc3c7;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+&lt;justify-content: center;
+      background-color: #ecf0f1;
+      font-size: 48px;
+    }
+    
+    .puzzle-slot.filled {
+      border: 3px solid #2ecc71;
+      background-color: #d5f4e6;
+    }
+    
+    .puzzle-piece {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      cursor: move;
+      user-select: none;
+    }
+    
+    /* Kanban Board */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+    
+    .kanban-column {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 400px;
+    }
+    
+    .kanban-header {
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    
+    .kanban-card {
+      padding: 15px;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      margin: 10px 0;
+      cursor: move;
+      border-left: 4px solid #3498db;
+    }
+    
+    .kanban-card:hover {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Shape Sorting Puzzle Game --&gt;
+  &lt;div class="puzzle-container"&gt;
+    &lt;h2 style="text-align: center; color: #2c3e50;"&gt;🎮 Shape Sorting Game&lt;/h2&gt;
+    &lt;p style="text-align: center; color: #7f8c8d;"&gt;Drag the shapes to match the outlines!&lt;/p&gt;
+    
+    &lt;div style="margin: 20px 0;"&gt;
+      &lt;h3 style="color: #2c3e50;"&gt;Shapes to Sort:&lt;/h3&gt;
+      &lt;div style="display: flex; gap: 10px; flex-wrap: wrap;"&gt;
+        &lt;div class="puzzle-piece" draggable="true" ondragstart="drag(event)" id="circle" data-shape="circle"&gt;⭕&lt;/div&gt;
+        &lt;div class="puzzle-piece" draggable="true" ondragstart="drag(event)" id="square" data-shape="square"&gt;⬛&lt;/div&gt;
+        &lt;div class="puzzle-piece" draggable="true" ondragstart="drag(event)" id="triangle" data-shape="triangle"&gt;▲&lt;/div&gt;
+        &lt;div class="puzzle-piece" draggable="true" ondragstart="drag(event)" id="star" data-shape="star"&gt;⭐&lt;/div&gt;
+        &lt;div class="puzzle-piece" draggable="true" ondragstart="drag(event)" id="heart" data-shape="heart"&gt;❤️&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div&gt;
+      &lt;h3 style="color: #2c3e50;"&gt;Matching Slots:&lt;/h3&gt;
+      &lt;div class="puzzle-grid"&gt;
+        &lt;div class="puzzle-slot" ondrop="dropPuzzle(event)" ondragover="allowDrop(event)" data-accepts="circle"&gt;⭕&lt;/div&gt;
+        &lt;div class="puzzle-slot" ondrop="dropPuzzle(event)" ondragover="allowDrop(event)" data-accepts="square"&gt;⬛&lt;/div&gt;
+        &lt;div class="puzzle-slot" ondrop="dropPuzzle(event)" ondragover="allowDrop(event)" data-accepts="triangle"&gt;▲&lt;/div&gt;
+        &lt;div class="puzzle-slot" ondrop="dropPuzzle(event)" ondragover="allowDrop(event)" data-accepts="star"&gt;⭐&lt;/div&gt;
+        &lt;div class="puzzle-slot" ondrop="dropPuzzle(event)" ondragover="allowDrop(event)" data-accepts="heart"&gt;❤️&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;p id="puzzleStatus" style="text-align: center; font-size: 18px; color: #2c3e50; font-weight: bold;"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    let correctMatches = 0;
+    
+    function drag(event) {
+      event.dataTransfer.setData('text', event.target.id);
+      event.dataTransfer.setData('shape', event.target.dataset.shape);
+    }
+    
+    function allowDrop(event) {
+      event.preventDefault();
+    }
+    
+    function dropPuzzle(event) {
+      event.preventDefault();
+      const pieceId = event.dataTransfer.getData('text');
+      const pieceShape = event.dataTransfer.getData('shape');
+      const slot = event.target;
+      
+      if (slot.dataset.accepts === pieceShape &amp;&amp; !slot.classList.contains('filled')) {
+        const piece = document.getElementById(pieceId);
+        slot.appendChild(piece);
+        slot.classList.add('filled');
+        piece.style.cursor = 'default';
+        piece.draggable = false;
+        
+        correctMatches++;
+        document.getElementById('puzzleStatus').textContent = 
+          `${correctMatches} / 5 shapes matched!`;
+        
+        if (correctMatches === 5) {
+          setTimeout(() =&gt; {
+            alert('🎉 Congratulations! You solved the puzzle!');
+            document.getElementById('puzzleStatus').textContent = '✅ Puzzle Complete!';
+            document.getElementById('puzzleStatus').style.color = '#2ecc71';
+          }, 300);
+        }
+      }
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Kanban Task Board --&gt;
+  &lt;h2 style="text-align: center; color: #2c3e50; margin-top: 60px;"&gt;📋 Kanban Task Board&lt;/h2&gt;
+  &lt;p style="text-align: center; color: #7f8c8d; margin-bottom: 30px;"&gt;Drag tasks between columns to track progress&lt;/p&gt;
+  
+  &lt;div class="kanban-board"&gt;
+    &lt;!-- To Do Column --&gt;
+    &lt;div class="kanban-column" ondrop="dropTask(event)" ondragover="allowDrop(event)"&gt;
+      &lt;div class="kanban-header" style="background-color: #e74c3c;"&gt;📝 To Do&lt;/div&gt;
+      &lt;div class="kanban-card" draggable="true" ondragstart="drag(event)" id="task1"&gt;
+        &lt;strong&gt;Design Homepage&lt;/strong&gt;
+        &lt;p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 14px;"&gt;Create wireframes and mockups&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="kanban-card" draggable="true" ondragstart="drag(event)" id="task2"&gt;
+        &lt;strong&gt;Write Documentation&lt;/strong&gt;
+        &lt;p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 14px;"&gt;API and user guides&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- In Progress Column --&gt;
+    &lt;div class="kanban-column" ondrop="dropTask(event)" ondragover="allowDrop(event)"&gt;
+      &lt;div class="kanban-header" style="background-color: #f39c12;"&gt;⚡ In Progress&lt;/div&gt;
+      &lt;div class="kanban-card" draggable="true" ondragstart="drag(event)" id="task3"&gt;
+        &lt;strong&gt;Build Login System&lt;/strong&gt;
+        &lt;p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 14px;"&gt;Authentication and security&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Done Column --&gt;
+    &lt;div class="kanban-column" ondrop="dropTask(event)" ondragover="allowDrop(event)"&gt;
+      &lt;div class="kanban-header" style="background-color: #2ecc71;"&gt;✅ Done&lt;/div&gt;
+      &lt;div class="kanban-card" draggable="true" ondragstart="drag(event)" id="task4"&gt;
+        &lt;strong&gt;Setup Database&lt;/strong&gt;
+        &lt;p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 14px;"&gt;MongoDB configured&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function dropTask(event) {
+      event.preventDefault();
+      const data = event.dataTransfer.getData('text');
+      const task = document.getElementById(data);
+      
+      if (event.target.className === 'kanban-column') {
+        event.target.appendChild(task);
+      }
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Color Mixer Game --&gt;
+  &lt;div style="max-width: 800px; margin: 60px auto; background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);"&gt;
+    &lt;h2 style="text-align: center; color: #2c3e50;"&gt;🎨 Color Mixer&lt;/h2&gt;
+    &lt;p style="text-align: center; color: #7f8c8d;"&gt;Drag colors into the mixer!&lt;/p&gt;
+    
+    &lt;div style="display: flex; gap: 20px; justify-content: center; margin: 30px 0;"&gt;
+      &lt;div style="width: 100px; height: 100px; background-color: #e74c3c; border-radius: 10px; cursor: move;" 
+           draggable="true" 
+           ondragstart="event.dataTransfer.setData('color', '#e74c3c')"&gt;
+      &lt;/div&gt;
+      &lt;div style="width: 100px; height: 100px; background-color: #3498db; border-radius: 10px; cursor: move;" 
+           draggable="true" 
+           ondragstart="event.dataTransfer.setData('color', '#3498db')"&gt;
+      &lt;/div&gt;
+      &lt;div style="width: 100px; height: 100px; background-color: #f1c40f; border-radius: 10px; cursor: move;" 
+           draggable="true" 
+           ondragstart="event.dataTransfer.setData('color', '#f1c40f')"&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div id="colorMixer" 
+         ondrop="mixColor(event)" 
+         ondragover="allowDrop(event)"
+         style="width: 200px; height: 200px; margin: 0 auto; border: 5px dashed #bdc3c7; border-radius: 15px; background-color: white; display: flex; align-items: center; justify-content: center; font-size: 48px;"&gt;
+      🎨
+    &lt;/div&gt;
+    
+    &lt;button onclick="document.getElementById('colorMixer').style.backgroundColor = 'white'; document.getElementById('colorMixer').textContent = '🎨';" 
+            style="display: block; margin: 20px auto; padding: 12px 25px; background-color: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+      Reset Mixer
+    &lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    const colors = [];
+    
+    function mixColor(event) {
+      event.preventDefault();
+      const color = event.dataTransfer.getData('color');
+      colors.push(color);
+      
+      if (colors.length === 1) {
+        event.target.style.backgroundColor = color;
+        event.target.textContent = '';
+      } else if (colors.length === 2) {
+        // Simple color mixing visualization
+        event.target.style.background = `linear-gradient(135deg, ${colors[0]} 0%, ${colors[1]} 100%)`;
+        event.target.innerHTML = '&lt;div style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);"&gt;Mixed!&lt;/div&gt;';
+      }
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Creative Applications:</strong></p>
+        <ul>
+            <li>🎮 Puzzle and matching games</li>
+            <li>📋 Kanban boards and task managers</li>
+            <li>🗂️ File organizers and galleries</li>
+            <li>🎨 Visual editors and builders</li>
+            <li>📊 Dashboard customization</li>
+            <li>🃏 Card games and simulations</li>
+            <li>📅 Calendar event scheduling</li>
+            <li>🎯 Educational sorting activities</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create interactive drag-and-drop experiences!</strong></p>
+        <ul>
+            <li>Build a simple drag-and-drop todo list</li>
+            <li>Create a file upload zone with visual feedback</li>
+            <li>Make a matching game with shapes or colors</li>
+            <li>Build a Kanban board for project management</li>
+            <li>Create a sortable image gallery</li>
+            <li>BONUS: Build a complete puzzle game with scoring, timer, and multiple levels!</li>
+        </ul>
+        <p><em>Remember: Provide clear visual feedback so users know when they can drop items!</em></p>
+    </div>
+</body>
+</html>

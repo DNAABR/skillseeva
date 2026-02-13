@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillseeva - Learn Coding</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+        .card h3 { color: var(--primary-color); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="welcome-screen">
+        <h1>Welcome to Skillseeva</h1>
+        <p>Your journey to full-stack web development starts here.</p>
+        <p>Select a topic from the sidebar to begin learning HTML, or explore other modules.</p>
+        
+        <div class="home-grid">
+            <div class="card">
+                <h3>HTML</h3>
+                <p>The structure of the web. Start by learning tags, elements, and attributes.</p>
+            </div>
+            <div class="card">
+                <h3>CSS</h3>
+                <p>Coming soon: Learn how to style your pages with colors, layouts, and animations.</p>
+            </div>
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>Coming soon: Add interactivity and logic to your web applications.</p>
+            </div>
+        </div>
+
+        <a class="start-btn" href="#" onclick="window.parent.loadPage('tutorials/html/html_introduction.html', document.querySelector('.nav-link'));" style="margin-top: 40px;">Start Learning HTML</a>
+    </div>
+</body>
+</html>

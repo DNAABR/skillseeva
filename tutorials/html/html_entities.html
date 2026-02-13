@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Entities - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-left: 5px solid #ff9800;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .entity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .entity-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .entity-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .entity-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .visual-demo {
+            padding: 15px;
+            background: #fff;
+            border-top: 2px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Entities</h1>
+
+    <div class="intro-text">
+        <p><strong>What are HTML Entities?</strong></p>
+        <p>HTML entities are special codes used to display <strong>reserved characters</strong> and <strong>special symbols</strong> that can't be typed directly.</p>
+        <p>They start with an ampersand <code>&</code> and end with a semicolon <code>;</code></p>
+    </div>
+
+    <h2>Why Do We Need Entities?</h2>
+    <p>Some characters have special meaning in HTML (like <code>&lt;</code> and <code>&gt;</code>). To actually display them, we need to use entities!</p>
+
+    <!-- Example 1: Reserved Characters -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Reserved Characters</div>
+        <div class="explanation">
+            <p>These characters are used in HTML syntax, so we need entities to display them:</p>
+        </div>
+        <pre><code>&lt;!-- Problem: How do we show &lt;html&gt; as text? --&gt;
+&lt;!-- If we type &lt;html&gt;, browser thinks it's an actual tag! --&gt;
+
+&lt;!-- Solution: Use entities --&gt;
+&lt;p&gt;To create a paragraph, use &amp;lt;p&amp;gt; tags&lt;/p&gt;
+     &amp;lt; makes &lt;
+     &amp;gt; makes &gt;
+
+&lt;!-- More examples --&gt;
+&lt;p&gt;Use &amp;amp; to display the &amp; symbol&lt;/p&gt;
+&lt;p&gt;Use &amp;quot; for &quot;quotation marks&quot;&lt;/p&gt;
+&lt;p&gt;Use &amp;apos; for 'apostrophes'&lt;/p&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>Browser displays:</strong></p>
+            <p>To create a paragraph, use &lt;p&gt; tags</p>
+            <p>Use &amp; to display the &amp; symbol</p>
+            <p>Use &quot; for "quotation marks"</p>
+            <p>Use &apos; for 'apostrophes'</p>
+        </div>
+    </div>
+
+    <!-- Example 2: Common Entities -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Commonly Used HTML Entities</div>
+        <div class="explanation">
+            <p>Here's a reference table of the most useful entities:</p>
+            
+            <table class="entity-table">
+                <tr>
+                    <th>Result</th>
+                    <th>Entity Name</th>
+                    <th>Entity Number</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>&lt;</td>
+                    <td><code>&amp;lt;</code></td>
+                    <td><code>&amp;#60;</code></td>
+                    <td>Less than</td>
+                </tr>
+                <tr>
+                    <td>&gt;</td>
+                    <td><code>&amp;gt;</code></td>
+                    <td><code>&amp;#62;</code></td>
+                    <td>Greater than</td>
+                </tr>
+                <tr>
+                    <td>&amp;</td>
+                    <td><code>&amp;amp;</code></td>
+                    <td><code>&amp;#38;</code></td>
+                    <td>Ampersand</td>
+                </tr>
+                <tr>
+                    <td>&quot;</td>
+                    <td><code>&amp;quot;</code></td>
+                    <td><code>&amp;#34;</code></td>
+                    <td>Double quote</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td><code>&amp;nbsp;</code></td>
+                    <td><code>&amp;#160;</code></td>
+                    <td>Non-breaking space</td>
+                </tr>
+                <tr>
+                    <td>&copy;</td>
+                    <td><code>&amp;copy;</code></td>
+                    <td><code>&amp;#169;</code></td>
+                    <td>Copyright symbol</td>
+                </tr>
+                <tr>
+                    <td>&reg;</td>
+                    <td><code>&amp;reg;</code></td>
+                    <td><code>&amp;#174;</code></td>
+                    <td>Registered trademark</td>
+                </tr>
+                <tr>
+                    <td>&trade;</td>
+                    <td><code>&amp;trade;</code></td>
+                    <td><code>&amp;#8482;</code></td>
+                    <td>Trademark</td>
+                </tr>
+            </table>
+        </div>
+        <pre><code>&lt;!-- Using entities in real code --&gt;
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 My Company. All rights reserved.&lt;/p&gt;
+  &lt;p&gt;Product&amp;trade; is a registered&amp;reg; trademark.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>Displays as:</strong></p>
+            <p>&copy; 2026 My Company. All rights reserved.</p>
+            <p>Product&trade; is a registered&reg; trademark.</p>
+        </div>
+    </div>
+
+    <!-- Example 3: Non-Breaking Spaces -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Non-Breaking Spaces</div>
+        <div class="explanation">
+            <p>The <code>&amp;nbsp;</code> entity creates a space that won't break across lines:</p>
+        </div>
+        <pre><code>&lt;!-- Problem: Browser combines multiple spaces into one --&gt;
+&lt;p&gt;Hello          World&lt;/p&gt;  &lt;!-- Only shows one space --&gt;
+
+&lt;!-- Solution 1: Use &amp;nbsp; for each space --&gt;
+&lt;p&gt;Hello&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;World&lt;/p&gt;  &lt;!-- Shows 5 spaces --&gt;
+
+&lt;!-- Practical use: Keep words together --&gt;
+&lt;p&gt;Phone: 555&amp;nbsp;-&amp;nbsp;1234&lt;/p&gt;  &lt;!-- Phone number won't split --&gt;
+&lt;p&gt;Price: $100&amp;nbsp;USD&lt;/p&gt;  &lt;!-- Amount and currency stay together --&gt;
+
+&lt;!-- Advanced: Showing HTML code as text --&gt;
+&lt;p&gt;Code example: &amp;lt;div class=&amp;quot;container&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;&lt;/p&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>Results:</strong></p>
+            <p>Regular spaces:          Only one space shows</p>
+            <p>With&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;entities: Five spaces show</p>
+            <p>Phone: 555&nbsp;-&nbsp;1234</p>
+            <p>Price: $100&nbsp;USD</p>
+            <p>Code example: &lt;div class="container"&gt;&lt;/div&gt;</p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>entities_practice.html</code> with the following:</p>
+        <ol>
+            <li>A paragraph explaining what the <code>&lt;strong&gt;</code> tag does (use entities to show the tag name!)</li>
+            <li>A footer with:
+                <ul>
+                    <li>Copyright symbol followed by your name and year</li>
+                    <li>A trademark symbol somewhere</li>
+                </ul>
+            </li>
+            <li>A paragraph showing a complete HTML element as text (like: &lt;p class="intro"&gt;Text&lt;/p&gt;)</li>
+            <li>Use &amp;nbsp; to keep "Mr.&nbsp;Smith" together as one unit</li>
+        </ol>
+        <p><em>Hint: Remember that entity names are case-sensitive!</em></p>
+    </div>
+
+</body>
+</html>

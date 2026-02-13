@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Layout - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Layout</h1>
+    
+    <div class="intro-text">
+        <p>Website layout defines how content is arranged on a page! Modern HTML provides semantic tags and techniques to create professional, organized layouts that look great on all devices.</p>
+        <p><strong>Common layouts:</strong> Header, navigation, main content, sidebar, and footer sections!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Layout Structure</h3>
+        <p>Traditional website layout using HTML5 semantic elements:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+    
+    /* Header section */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    /* Navigation bar */
+    nav {
+      background-color: #34495e;
+      padding: 15px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+    
+    /* Main content area */
+    main {
+      padding: 20px;
+      min-height: 400px;
+    }
+    
+    /* Footer section */
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Header: Logo and site title --&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Awesome Website&lt;/h1&gt;
+    &lt;p&gt;Welcome to our site!&lt;/p&gt;
+  &lt;/header&gt;
+  
+  &lt;!-- Navigation: Main menu --&gt;
+  &lt;nav&gt;
+    &lt;a href="#home"&gt;Home&lt;/a&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  
+  &lt;!-- Main content area --&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Welcome to Our Site&lt;/h2&gt;
+      &lt;p&gt;This is the main content area where your page content goes.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+  
+  &lt;!-- Footer: Copyright and links --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2024 My Website. All rights reserved.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Semantic HTML5 Layout Elements:</strong></p>
+        <ul>
+            <li><code>&lt;header&gt;</code> - Top section with logo/title</li>
+            <li><code>&lt;nav&gt;</code> - Navigation links</li>
+            <li><code>&lt;main&gt;</code> - Primary content (one per page)</li>
+            <li><code>&lt;article&gt;</code> - Self-contained content</li>
+            <li><code>&lt;section&gt;</code> - Themed grouping of content</li>
+            <li><code>&lt;aside&gt;</code> - Sidebar or related content</li>
+            <li><code>&lt;footer&gt;</code> - Bottom section with info/links</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Two-Column Layout with Sidebar</h3>
+        <p>Classic blog/news layout with main content and sidebar:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Blog Layout&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+    
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    nav {
+      background-color: #34495e;
+      padding: 15px;
+      text-align: center;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    
+    nav a:hover {
+      background-color: #3498db;
+    }
+    
+    /* Container for two-column layout */
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 20px auto;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    
+    /* Main content area (70% width) */
+    main {
+      flex: 7;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    /* Sidebar (30% width) */
+    aside {
+      flex: 3;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+    
+    .widget {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .widget:last-child {
+      border-bottom: none;
+    }
+    
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 20px;
+    }
+    
+    /* Responsive: stack on mobile */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+    &lt;p&gt;Thoughts, stories, and ideas&lt;/p&gt;
+  &lt;/header&gt;
+  
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;Categories&lt;/a&gt;
+    &lt;a href="#"&gt;About&lt;/a&gt;
+    &lt;a href="#"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  
+  &lt;div class="container"&gt;
+    &lt;!-- Main content --&gt;
+    &lt;main&gt;
+      &lt;article&gt;
+        &lt;h2&gt;Latest Blog Post&lt;/h2&gt;
+        &lt;p style="color: #7f8c8d; margin-bottom: 15px;"&gt;
+          Posted on January 15, 2024
+        &lt;/p&gt;
+        &lt;p&gt;This is the main content area where blog posts appear. 
+           It takes up 70% of the space and contains the primary content.&lt;/p&gt;
+        &lt;p&gt;You can add multiple paragraphs, images, and other content here.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/main&gt;
+    
+    &lt;!-- Sidebar --&gt;
+    &lt;aside&gt;
+      &lt;div class="widget"&gt;
+        &lt;h3&gt;About Me&lt;/h3&gt;
+        &lt;p&gt;Hi! I'm a blogger sharing my experiences.&lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="widget"&gt;
+        &lt;h3&gt;Categories&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Technology&lt;/li&gt;
+          &lt;li&gt;Travel&lt;/li&gt;
+          &lt;li&gt;Food&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="widget"&gt;
+        &lt;h3&gt;Recent Posts&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Post Title 1&lt;/li&gt;
+          &lt;li&gt;Post Title 2&lt;/li&gt;
+          &lt;li&gt;Post Title 3&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+  
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2024 My Blog. All rights reserved.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Layout Techniques:</strong></p>
+        <ul>
+            <li><strong>Flexbox:</strong> <code>display: flex</code> - easy alignment and distribution</li>
+            <li><strong>Grid:</strong> <code>display: grid</code> - two-dimensional layouts</li>
+            <li><strong>Float:</strong> <code>float: left/right</code> - older technique</li>
+            <li><strong>Responsive:</strong> <code>@media</code> queries for mobile adaptation</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Modern Grid Layout</h3>
+        <p>Advanced layouts using CSS Grid for complex designs:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Grid Layout&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+    
+    /* Grid container */
+    .grid-container {
+      display: grid;
+      grid-template-areas:
+        "header header header"
+        "nav nav nav"
+        "sidebar main main"
+        "footer footer footer";
+      grid-template-columns: 250px 1fr 1fr;
+      grid-template-rows: auto auto 1fr auto;
+      min-height: 100vh;
+      gap: 10px;
+      padding: 10px;
+    }
+    
+    /* Grid items */
+    header {
+      grid-area: header;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 5px;
+    }
+    
+    nav {
+      grid-area: nav;
+      background-color: #34495e;
+      padding: 15px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      background-color: #2c3e50;
+      border-radius: 5px;
+    }
+    
+    aside {
+      grid-area: sidebar;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    
+    main {
+      grid-area: main;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    
+    footer {
+      grid-area: footer;
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    
+    /* Responsive grid */
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-areas:
+          "header"
+          "nav"
+          "main"
+          "sidebar"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="grid-container"&gt;
+    &lt;header&gt;
+      &lt;h1&gt;CSS Grid Layout&lt;/h1&gt;
+      &lt;p&gt;Modern web design made easy&lt;/p&gt;
+    &lt;/header&gt;
+    
+    &lt;nav&gt;
+      &lt;a href="#"&gt;Home&lt;/a&gt;
+      &lt;a href="#"&gt;Products&lt;/a&gt;
+      &lt;a href="#"&gt;About&lt;/a&gt;
+      &lt;a href="#"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+    
+    &lt;aside&gt;
+      &lt;h3&gt;Sidebar&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Link 1&lt;/li&gt;
+        &lt;li&gt;Link 2&lt;/li&gt;
+        &lt;li&gt;Link 3&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+    
+    &lt;main&gt;
+      &lt;h2&gt;Main Content&lt;/h2&gt;
+      &lt;p&gt;This is the main content area created with CSS Grid.&lt;/p&gt;
+      &lt;p&gt;Grid allows complex layouts with just a few lines of CSS!&lt;/p&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+      &lt;p&gt;&amp;copy; 2024 Grid Layout Demo&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Card grid layout --&gt;
+&lt;style&gt;
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+&lt;/style&gt;
+
+&lt;div class="card-grid"&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Card 1&lt;/h3&gt;
+    &lt;p&gt;Card content here&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Card 2&lt;/h3&gt;
+    &lt;p&gt;Card content here&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Card 3&lt;/h3&gt;
+    &lt;p&gt;Card content here&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Card 4&lt;/h3&gt;
+    &lt;p&gt;Card content here&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Common Layout Patterns:</strong></p>
+        <ul>
+            <li>📱 <strong>Holy Grail:</strong> Header, nav, sidebar, main, footer</li>
+            <li>🏗️ <strong>3-Column:</strong> Left sidebar, main, right sidebar</li>
+            <li>📰 <strong>Magazine:</strong> Featured + grid of articles</li>
+            <li>🃏 <strong>Card Grid:</strong> Responsive cards (Pinterest-style)</li>
+            <li>📊 <strong>Dashboard:</strong> Header + sidebar + grid panels</li>
+            <li>🎨 <strong>Masonry:</strong> Varying height cards</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build professional layouts!</strong></p>
+        <ul>
+            <li>Create a basic page with header, nav, main, and footer sections</li>
+            <li>Build a two-column layout with main content (70%) and sidebar (30%)</li>
+            <li>Design a card grid showing 3-4 product or article cards</li>
+            <li>Make your layout responsive (test on mobile and desktop)</li>
+            <li>Create a blog homepage with featured post + sidebar + post grid</li>
+            <li>BONUS: Build a complete website layout using CSS Grid with header, multiple columns, and footer!</li>
+        </ul>
+        <p><em>Remember: Good layout creates visual hierarchy and guides users through your content!</em></p>
+    </div>
+</body>
+</html>

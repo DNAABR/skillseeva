@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML URL Encode - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e8eaf6;
+            padding: 15px;
+            border-left: 5px solid #5c6bc0;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .encode-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .encode-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .encode-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .encode-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML URL Encoding</h1>
+
+    <div class="intro-text">
+        <p><strong>What is URL Encoding?</strong></p>
+        <p>URL encoding converts <strong>spaces and special characters</strong> into a format that can safely be transmitted over the internet.</p>
+        <p>URLs can only contain certain characters. Everything else must be <strong>encoded</strong>!</p>
+    </div>
+
+    <h2>Why URL Encoding is Needed</h2>
+    <p>Web addresses (URLs) have restrictions:</p>
+    <ul>
+        <li>Spaces are not allowed</li>
+        <li>Many special characters (like &, =, ?) have special meanings</li>
+        <li>Non-English characters need encoding</li>
+    </ul>
+
+    <!-- Example 1: Basic URL Encoding -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Encoding Spaces and Special Characters</div>
+        <div class="explanation">
+            <p>See how spaces and special characters are encoded in URLs:</p>
+        </div>
+        <pre><code>&lt;!-- Spaces become %20 or + --&gt;
+
+&lt;!-- Original URL (THIS WON'T WORK) --&gt;
+&lt;a href="my page.html"&gt;Broken Link&lt;/a&gt;
+
+&lt;!-- Encoded URL (CORRECT) --&gt;
+&lt;a href="my%20page.html"&gt;Working Link&lt;/a&gt;  &lt;!-- Space = %20 --&gt;
+
+&lt;!-- Search query example --&gt;
+&lt;!-- Original: https://google.com/search?q=HTML tutorial --&gt;
+&lt;!-- Encoded: https://google.com/search?q=HTML%20tutorial --&gt;
+
+&lt;a href="https://google.com/search?q=HTML%20tutorial"&gt;Search Google&lt;/a&gt;
+
+&lt;!-- File names with spaces --&gt;
+&lt;img src="my%20photo.jpg" alt="Photo"&gt;  &lt;!-- "my photo.jpg" --&gt;
+<&lt;a href="summer%20vacation.html"&gt;Summer Vacation&lt;/a&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>How it works:</strong></p>
+            <ul>
+                <li>Spaces → <code>%20</code></li>
+                <li>% → <code>%25</code></li>
+                <li>& → <code>%26</code></li>
+                <li>= → <code>%3D</code></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Example 2: Common URL Encoded Characters -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Common URL Encoding Reference</div>
+        <div class="explanation">
+            <p>Characters that need encoding and their codes:</p>
+            
+            <table class="encode-table">
+                <tr>
+                    <th>Character</th>
+                    <th>Encoded As</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>(space)</td>
+                    <td><code>%20</code> or <code>+</code></td>
+                    <td>Space character</td>
+                </tr>
+                <tr>
+                    <td>!</td>
+                    <td><code>%21</code></td>
+                    <td>Exclamation mark</td>
+                </tr>
+                <tr>
+                    <td>"</td>
+                    <td><code>%22</code></td>
+                    <td>Double quote</td>
+                </tr>
+                <tr>
+                    <td>#</td>
+                    <td><code>%23</code></td>
+                    <td>Hash/pound</td>
+                </tr>
+                <tr>
+                    <td>$</td>
+                    <td><code>%24</code></td>
+                    <td>Dollar sign</td>
+                </tr>
+                <tr>
+                    <td>%</td>
+                    <td><code>%25</code></td>
+                    <td>Percent sign</td>
+                </tr>
+                <tr>
+                    <td>&</td>
+                    <td><code>%26</code></td>
+                    <td>Ampersand</td>
+                </tr>
+                <tr>
+                    <td>'</td>
+                    <td><code>%27</code></td>
+                    <td>Single quote</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td><code>%2B</code></td>
+                    <td>Plus sign</td>
+                </tr>
+                <tr>
+                    <td>=</td>
+                    <td><code>%3D</code></td>
+                    <td>Equals sign</td>
+                </tr>
+                <tr>
+                    <td>?</td>
+                    <td><code>%3F</code></td>
+                    <td>Question mark</td>
+                </tr>
+                <tr>
+                    <td>@</td>
+                    <td><code>%40</code></td>
+                    <td>At symbol</td>
+                </tr>
+            </table>
+        </div>
+        <pre><code>&lt;!-- Real-world examples --&gt;
+
+&lt;!-- Email link with subject --&gt;
+&lt;a href="mailto:student@example.com?subject=Hello%20Teacher"&gt;
+  Email Teacher
+&lt;/a&gt;
+&lt;!-- "Hello Teacher" encoded as "Hello%20Teacher" --&gt;
+
+&lt;!-- Link with search query --&gt;
+&lt;a href="products.html?category=electronics&price=>100"&gt;
+&lt;!-- WRONG! Should encode > as %3E and & as %26 --&gt;
+&lt;/a&gt;
+
+&lt;a href="products.html?category=electronics%26price=%3E100"&gt;
+&lt;!-- CORRECT! Special characters encoded --&gt;
+  Electronics Over $100
+&lt;/a&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: Non-English Characters -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Encoding Non-English Characters</div>
+        <div class="explanation">
+            <p>Non-English text (Arabic, Urdu, Chinese, etc.) gets encoded into special codes:</p>
+        </div>
+        <pre><code>&lt;!-- Arabic text in URLs --&gt;
+&lt;!-- Original: https://example.com/مرحبا --&gt;
+&lt;!-- Encoded: https://example.com/%D9%85%D8%B1%D8%AD%D8%A8%D8%A7 --&gt;
+
+&lt;a href="page.html?name=%D8%B9%D9%84%D9%8A"&gt;
+  Profile for علي (Ali in Arabic)
+&lt;/a&gt;
+
+&lt;!-- Chinese characters --&gt;
+&lt;!-- Original: https://site.com/你好 --&gt;
+&lt;!-- Encoded: https://site.com/%E4%BD%A0%E5%A5%BD --&gt;
+
+&lt;!-- Search with Urdu text --&gt;
+&lt;a href="search.html?q=%D8%B3%D9%84%D8%A7%D9%85"&gt;
+  سلام (Salam/Hello in Urdu)
+&lt;/a&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Good News:</strong> Modern browsers automatically encode non-English characters!</p>
+            <p>You can type them normally in your HTML:</p>
+            <pre style="background: #d4edda; color: #155724; padding: 10px;"><code>&lt;a href="products.html?search=اردو"&gt;Search in Urdu&lt;/a&gt;
+&lt;!-- Browser automatically encodes it! --&gt;</code></pre>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>encoded_links.html</code> with properly encoded URLs:</p>
+        <ol>
+            <li>Create a link to a page: <code>about us.html</code> (encode the space!)</li>
+            <li>Create a mailto link with:
+                <ul>
+                    <li>Email: teacher@school.com</li>
+                    <li>Subject: "My Assignment #1" (encode spaces and #)</li>
+                </ul>
+            </li>
+            <li>Create a search link to Google searching for "HTML & CSS" (encode space and &)</li>
+            <li>Create a link with a query parameter: <code>page.html?topic=web development</code></li>
+        </ol>
+        <p><strong>Hints:</strong></p>
+        <ul>
+            <li>Space = %20</li>
+            <li># = %23</li>
+            <li>& = %26</li>
+            <li>Test your links - they should work when clicked!</li>
+        </ul>
+    </div>
+
+</body>
+</html>

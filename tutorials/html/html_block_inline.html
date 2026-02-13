@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Block & Inline - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Block & Inline Elements</h1>
+    
+    <div class="intro-text">
+        <p>Every HTML element is either a <strong>block-level</strong> or <strong>inline</strong> element! This determines how they display on the page. Block elements start on a new line and take up the full width, while inline elements flow within text.</p>
+        <p><strong>Think of it like this:</strong> Block elements are like paragraphs in a book (each starts on a new line), while inline elements are like words within those paragraphs.</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Understanding Block Elements</h3>
+        <p>Block elements always start on a new line and stretch to fill the available width:</p>
+        <pre><code>&lt;!-- Common block-level elements --&gt;
+
+&lt;!-- Divs are block elements (full width, new line) --&gt;
+&lt;div style="background-color: #e3f2fd; padding: 15px; margin: 5px 0;"&gt;
+  This is a DIV - I take up the full width!
+&lt;/div&gt;
+
+&lt;div style="background-color: #f3e5f5; padding: 15px; margin: 5px 0;"&gt;
+  This is another DIV - I start on a new line!
+&lt;/div&gt;
+
+&lt;!-- Paragraphs are block elements --&gt;
+&lt;p style="background-color: #e8f5e9; padding: 10px;"&gt;
+  This is a paragraph - also a block element!
+&lt;/p&gt;
+
+&lt;p style="background-color: #fff3e0; padding: 10px;"&gt;
+  Each paragraph starts on its own line.
+&lt;/p&gt;
+
+&lt;!-- Headings are block elements --&gt;
+&lt;h1&gt;Heading 1 (Block)&lt;/h1&gt;
+&lt;h2&gt;Heading 2 (Block)&lt;/h2&gt;
+
+&lt;!-- Lists are block elements --&gt;
+&lt;ul style="background-color: #fce4ec; padding: 20px;"&gt;
+  &lt;li&gt;List Item 1&lt;/li&gt;
+  &lt;li&gt;List Item 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <div style="background-color: #e3f2fd; padding: 15px; margin: 5px 0;">
+                This is a DIV - I take up the full width!
+            </div>
+            <div style="background-color: #f3e5f5; padding: 15px; margin: 5px 0;">
+                This is another DIV - I start on a new line!
+            </div>
+            <p style="background-color: #e8f5e9; padding: 10px;">
+                This is a paragraph - also a block element!
+            </p>
+            <p style="background-color: #fff3e0; padding: 10px;">
+                Each paragraph starts on its own line.
+            </p>
+        </div>
+        <p><strong>Common Block Elements:</strong> &lt;div&gt;, &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;table&gt;, &lt;form&gt;, &lt;header&gt;, &lt;footer&gt;, &lt;section&gt;</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Understanding Inline Elements</h3>
+        <p>Inline elements flow within text and only take up as much width as needed:</p>
+        <pre><code>&lt;!-- Inline elements stay in the flow of text --&gt;
+
+&lt;p&gt;
+  This is a paragraph with &lt;span style="background-color: yellow;"&gt;a yellow span&lt;/span&gt; 
+  and &lt;span style="background-color: lightblue;"&gt;a blue span&lt;/span&gt; inside it!
+&lt;/p&gt;
+
+&lt;!-- Links are inline --&gt;
+&lt;p&gt;
+  Visit &lt;a href="#"&gt;this link&lt;/a&gt; or &lt;a href="#"&gt;that link&lt;/a&gt; - they flow with the text!
+&lt;/p&gt;
+
+&lt;!-- Strong and em are inline --&gt;
+&lt;p&gt;
+  You can use &lt;strong&gt;bold text&lt;/strong&gt; and &lt;em&gt;italic text&lt;/em&gt; 
+  within a paragraph without breaking the flow.
+&lt;/p&gt;
+
+&lt;!-- Images are inline by default --&gt;
+&lt;p&gt;
+  Here's an inline image: &lt;img src="icon.png" style="width: 20px; vertical-align: middle;"&gt; 
+  See how it stays in the line?
+&lt;/p&gt;
+
+&lt;!-- Multiple inline elements together --&gt;
+&lt;p&gt;
+  &lt;span style="color: red;"&gt;Red&lt;/span&gt;
+  &lt;span style="color: blue;"&gt;Blue&lt;/span&gt;
+  &lt;span style="color: green;"&gt;Green&lt;/span&gt;
+  &lt;span style="color: orange;"&gt;Orange&lt;/span&gt;
+  - all these spans stay on the same line!
+&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>
+                This is a paragraph with <span style="background-color: yellow;">a yellow span</span> 
+                and <span style="background-color: lightblue;">a blue span</span> inside it!
+            </p>
+            <p>
+                You can use <strong>bold text</strong> and <em>italic text</em> 
+                within a paragraph without breaking the flow.
+            </p>
+            <p>
+                <span style="color: red;">Red</span>
+                <span style="color: blue;">Blue</span>
+                <span style="color: green;">Green</span>
+                <span style="color: orange;">Orange</span>
+                - all these spans stay on the same line!
+            </p>
+        </div>
+        <p><strong>Common Inline Elements:</strong> &lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;img&gt;, &lt;code&gt;, &lt;small&gt;, &lt;b&gt;, &lt;i&gt;</p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Changing Display Behavior</h3>
+        <p>You can change how elements display using CSS!</p>
+        <pre><code>&lt;!-- Make inline elements behave like block --&gt;
+&lt;p&gt;
+  Normally spans are inline: &lt;span&gt;Span 1&lt;/span&gt; &lt;span&gt;Span 2&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  But we can make them block:
+&lt;/p&gt;
+&lt;span style="display: block; background-color: #e3f2fd; padding: 10px; margin: 5px 0;"&gt;
+  Block Span 1 - Now I take the full width!
+&lt;/span&gt;
+&lt;span style="display: block; background-color: #f3e5f5; padding: 10px; margin: 5px 0;"&gt;
+  Block Span 2 - I start on a new line!
+&lt;/span&gt;
+
+&lt;!-- Make block elements behave like inline --&gt;
+&lt;p&gt;Inline divs: 
+  &lt;div style="display: inline; background-color: lightgreen; padding: 5px;"&gt;Div 1&lt;/div&gt;
+  &lt;div style="display: inline; background-color: lightcoral; padding: 5px;"&gt;Div 2&lt;/div&gt;
+  &lt;div style="display: inline; background-color: lightyellow; padding: 5px;"&gt;Div 3&lt;/div&gt;
+&lt;/p&gt;
+
+&lt;!-- Inline-block: Best of both worlds! --&gt;
+&lt;!-- Takes only needed width BUT respects width/height/margin --&gt;
+&lt;div style="display: inline-block; background-color: #3498db; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;"&gt;
+  Box 1
+&lt;/div&gt;
+&lt;div style="display: inline-block; background-color: #2ecc71; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;"&gt;
+  Box 2
+&lt;/div&gt;
+&lt;div style="display: inline-block; background-color: #e74c3c; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;"&gt;
+  Box 3
+&lt;/div&gt;
+
+&lt;!-- Creating a navigation bar using inline-block --&gt;
+&lt;nav style="background-color: #2c3e50; padding: 10px;"&gt;
+  &lt;a href="#" style="display: inline-block; color: white; padding: 10px 20px; text-decoration: none; background-color: #34495e; margin: 0 5px; border-radius: 5px;"&gt;Home&lt;/a&gt;
+  &lt;a href="#" style="display: inline-block; color: white; padding: 10px 20px; text-decoration: none; background-color: #34495e; margin: 0 5px; border-radius: 5px;"&gt;About&lt;/a&gt;
+  &lt;a href="#" style="display: inline-block; color: white; padding: 10px 20px; text-decoration: none; background-color: #34495e; margin: 0 5px; border-radius: 5px;"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>Normally spans are inline: <span>Span 1</span> <span>Span 2</span></p>
+            <p>But we can make them block:</p>
+            <span style="display: block; background-color: #e3f2fd; padding: 10px; margin: 5px 0;">
+                Block Span 1 - Now I take the full width!
+            </span>
+            <span style="display: block; background-color: #f3e5f5; padding: 10px; margin: 5px 0;">
+                Block Span 2 - I start on a new line!
+            </span>
+            <p>Inline divs:
+                <div style="display: inline; background-color: lightgreen; padding: 5px;">Div 1</div>
+                <div style="display: inline; background-color: lightcoral; padding: 5px;">Div 2</div>
+                <div style="display: inline; background-color: lightyellow; padding: 5px;">Div 3</div>
+            </p>
+            <div style="display: inline-block; background-color: #3498db; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;">Box 1</div>
+            <div style="display: inline-block; background-color: #2ecc71; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;">Box 2</div>
+            <div style="display: inline-block; background-color: #e74c3c; color: white; padding: 15px; margin: 5px; width: 150px; text-align: center;">Box 3</div>
+        </div>
+        
+        <p><strong>Display Properties:</strong></p>
+        <ul>
+            <li><code>display: block;</code> - Acts like a block element (full width, new line)</li>
+            <li><code>display: inline;</code> - Acts like inline element (flows with text)</li>
+            <li><code>display: inline-block;</code> - Inline flow but respects width/height</li>
+            <li><code>display: none;</code> - Hides the element completely</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Experiment with block and inline!</strong></p>
+        <ul>
+            <li>Create a paragraph with 3 different colored spans inside</li>
+            <li>Make a div display inline and a span display block</li>
+            <li>Create 3 inline-block boxes of different colors side by side</li>
+            <li>Build a simple navigation bar using inline-block elements</li>
+            <li>Use background colors to visualize the difference between block and inline</li>
+            <li>BONUS: Create a photo gallery using inline-block divs with images!</li>
+        </ul>
+        <p><em>Remember: Understanding block vs inline is crucial for controlling your page layout!</em></p>
+    </div>
+</body>
+</html>

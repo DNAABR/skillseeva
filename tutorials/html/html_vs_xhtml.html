@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML vs XHTML - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #f3e5f5;
+            padding: 15px;
+            border-left: 5px solid #9c27b0;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .comparison-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .comparison-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .good {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .bad {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML vs XHTML</h1>
+
+    <div class="intro-text">
+        <p><strong>What's the Difference?</strong></p>
+        <p><strong>HTML</strong> is flexible and forgiving. <strong>XHTML</strong> is strict and follows XML rules.</p>
+        <p>Today, most developers use <strong>HTML5</strong>, which is easier and more practical!</p>
+    </div>
+
+    <!-- Example 1: Key Differences -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: HTML vs XHTML Syntax Rules</div>
+        <div class="explanation">
+            <p>Here are the main differences between HTML and XHTML:</p>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Rule</th>
+                    <th>HTML (Flexible)</th>
+                    <th>XHTML (Strict)</th>
+                </tr>
+                <tr>
+                    <td><strong>Closing Tags</strong></td>
+                    <td>Optional for some tags</td>
+                    <td>MUST close ALL tags</td>
+                </tr>
+                <tr>
+                    <td><strong>Empty Tags</strong></td>
+                    <td><code>&lt;br&gt;</code> is OK</td>
+                    <td>Must be <code>&lt;br /&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Case Sensitivity</strong></td>
+                    <td><code>&lt;DIV&gt;</code> and <code>&lt;div&gt;</code> both work</td>
+                    <td>MUST use lowercase</td>
+                </tr>
+                <tr>
+                    <td><strong>Attribute Quotes</strong></td>
+                    <td><code>width=100</code> works</td>
+                    <td>MUST use quotes: <code>width="100"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Attribute Values</strong></td>
+                    <td><code>checked</code> alone is OK</td>
+                    <td>Must be <code>checked="checked"</code></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Example 2: HTML vs XHTML Code -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: HTML5 vs XHTML Code Comparison</div>
+        
+        <div class="bad">
+            <p><strong>HTML (Relaxed) - These all work:</strong></p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;  &lt;!-- No closing slash needed --&gt;
+    &lt;TITLE&gt;My Page&lt;/TITLE&gt;  &lt;!-- Uppercase works --&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;P&gt;Paragraph 1  &lt;!-- Missing closing tag - still works --&gt;
+    &lt;p&gt;Paragraph 2&lt;/p&gt;
+    
+    &lt;img src="photo.jpg" alt="Photo"&gt;  &lt;!-- No closing slash --&gt;
+    &lt;br&gt;  &lt;!-- No closing slash --&gt;
+    
+    &lt;input type=text name=username&gt;  &lt;!-- No quotes - still works --&gt;
+    &lt;input type="checkbox" checked&gt;  &lt;!-- Just "checked" is OK --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <div class="good">
+            <p><strong>XHTML (Strict) - Must follow ALL rules:</strong></p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;  &lt;!-- MUST have closing slash --&gt;
+    &lt;title&gt;My Page&lt;/title&gt;  &lt;!-- MUST be lowercase --&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Paragraph 1&lt;/p&gt;  &lt;!-- MUST close all tags --&gt;
+    &lt;p&gt;Paragraph 2&lt;/p&gt;
+    
+    &lt;img src="photo.jpg" alt="Photo" /&gt;  &lt;!-- MUST have / --&gt;
+    &lt;br /&gt;  &lt;!-- MUST have / --&gt;
+    
+    &lt;input type="text" name="username" /&gt;  &lt;!-- MUST have quotes --&gt;
+    &lt;input type="checkbox" checked="checked" /&gt;  &lt;!-- Must repeat value --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: Which Should You Use? -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Which One Should You Learn?</div>
+        <div class="explanation">
+            <h3 style="margin-top: 0;">🎯 Use HTML5 (Modern HTML)</h3>
+            <p><strong>Reasons to use HTML5:</strong></p>
+            <ul>
+                <li>✅ <strong>Easier to write</strong> - less strict rules</li>
+                <li>✅ <strong>More forgiving</strong> - small mistakes won't break the page</li>
+                <li>✅ <strong>Industry standard</strong> - 99% of websites use HTML5</li>
+                <li>✅ <strong>Modern features</strong> - video, audio, canvas, etc.</li>
+                <li>✅ <strong>Better browser support</strong></li>
+            </ul>
+
+            <h3>📚 When is XHTML Used?</h3>
+            <p><strong>XHTML is rarely used today, but you might see it in:</strong></p>
+            <ul>
+                <li>Very old websites (pre-2014)</li>
+                <li>Some government or enterprise systems</li>
+                <li>XML-based applications</li>
+            </ul>
+
+            <h3>💡 Best Practice for Students</h3>
+            <div class="good">
+                <p><strong>Use HTML5 but write clean code:</strong></p>
+                <ul>
+                    <li>Always close your tags (even though not required)</li>
+                    <li>Use lowercase for tags and attributes</li>
+                    <li>Use quotes around attribute values</li>
+                    <li>This makes your code professional and easy to maintain!</li>
+                </ul>
+            </div>
+        </div>
+        <pre><code>&lt;!-- ✅ RECOMMENDED: HTML5 with Good Style --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Modern HTML Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Clean, readable, follows good practices --&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;This is HTML5 written with good style.&lt;/p&gt;
+    
+    &lt;img src="logo.png" alt="Logo"&gt;
+    &lt;br&gt;
+    
+    &lt;input type="text" placeholder="Name"&gt;
+    &lt;input type="checkbox" checked&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Answer these questions to test your understanding:</p>
+        <ol>
+            <li>Which is more widely used today: HTML5 or XHTML?</li>
+            <li>In XHTML, can you write <code>&lt;BR&gt;</code> in uppercase?</li>
+            <li>Does HTML5 require you to close the <code>&lt;br&gt;</code> tag?</li>
+            <li>Which is correct in XHTML: <code>&lt;img src="pic.jpg"&gt;</code> or <code>&lt;img src="pic.jpg" /&gt;</code>?</li>
+        </ol>
+        <p><strong>Practical Task:</strong></p>
+        <p>Create <code>html5_page.html</code> using HTML5 with good coding style (lowercase tags, proper formatting, closed tags).</p>
+        <p><em>Remember: Use HTML5, but write clean code as if you're being strict!</em></p>
+    </div>
+
+</body>
+</html>

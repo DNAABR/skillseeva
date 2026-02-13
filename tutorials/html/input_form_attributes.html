@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Form Attributes - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fce4ec;
+            padding: 15px;
+            border-left: 5px solid #e91e63;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Input Form Attributes</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Form Override Attributes?</strong></p>
+        <p>These special attributes let individual input elements <strong>override</strong> the form's default behavior.</p>
+        <p>They're useful when you have multiple submit buttons that do different things!</p>
+    </div>
+
+    <!-- Example 1: form Attribute -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: The form Attribute</div>
+        <div class="explanation">
+            <p>The <code>form</code> attribute lets an input belong to a form even if it's outside the <code>&lt;form&gt;</code> tags:</p>
+        </div>
+        <pre><code>&lt;!-- Form is defined here --&gt;
+&lt;form id="myForm" action="submit.php"&gt;
+  &lt;label&gt;First Name:&lt;/label&gt;
+  &lt;input type="text" name="firstname"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Last Name:&lt;/label&gt;
+  &lt;input type="text" name="lastname"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;
+
+&lt;!-- This input is OUTSIDE the form, but belongs to it! --&gt;
+&lt;p&gt;Additional information:&lt;/p&gt;
+&lt;label&gt;Email:&lt;/label&gt;
+&lt;input type="email" name="email" form="myForm"&gt;
+&lt;!-- form="myForm" links it to the form above --&gt;
+
+&lt;!-- Even though email is outside &lt;form&gt; tags, it will be submitted! --&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Why is this useful?</strong></p>
+            <ul>
+                <li>Flexible page layouts</li>
+                <li>Input fields can be anywhere on the page</li>
+                <li>Useful for complex forms split across sections</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Example 2: formaction Attribute -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: formaction, formmethod, formtarget</div>
+        <div class="explanation">
+            <p>These attributes let different submit buttons send data to different places or use different methods:</p>
+        </div>
+        <pre><code>&lt;form action="save.php" method="post"&gt;
+  &lt;!-- Default form action is "save.php" using POST method --&gt;
+  
+  &lt;label&gt;Username:&lt;/label&gt;
+  &lt;input type="text" name="username"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type="email" name="email"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Regular submit - uses form's action (save.php) --&gt;
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+  
+  &lt;!-- formaction overrides where data is sent --&gt;
+  &lt;button type="submit" formaction="save_and_exit.php"&gt;
+    Save and Exit
+  &lt;/button&gt;
+  &lt;!-- Sends to different file --&gt;
+  
+  &lt;!-- formmethod overrides HTTP method --&gt;
+  &lt;button type="submit" formaction="delete.php" formmethod="get"&gt;
+    Delete
+  &lt;/button&gt;
+  &lt;!-- Uses GET instead of POST --&gt;
+  
+  &lt;!-- formtarget opens result in new window --&gt;
+  &lt;button type="submit" formaction="preview.php" formtarget="_blank"&gt;
+    Preview in New Tab
+  &lt;/button&gt;
+  &lt;!-- Opens result in new tab --&gt;
+  
+&lt;/form&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: formnovalidate and formenctype -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: formnovalidate and formenctype</div>
+        <div class="explanation">
+            <p>Control validation and file encoding on specific buttons:</p>
+        </div>
+        <pre><code>&lt;form action="submit.php" method="post"&gt;
+  
+  &lt;label&gt;Email (required):&lt;/label&gt;
+  &lt;input type="email" name="email" required&gt;
+  &lt;!-- Email validation is enforced --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Password (required):&lt;/label&gt;
+  &lt;input type="password" name="password" required minlength="8"&gt;
+  &lt;!-- Password must be 8+ characters --&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Normal submit - validates all fields --&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+  
+  &lt;!-- formnovalidate skips validation --&gt;
+  &lt;button type="submit" formnovalidate formaction="save_draft.php"&gt;
+    Save as Draft
+  &lt;/button&gt;
+  &lt;!-- Can submit even if fields are empty or invalid --&gt;
+  
+&lt;/form&gt;
+
+&lt;!-- Example with file upload --&gt;
+&lt;form action="upload.php" method="post" enctype="multipart/form-data"&gt;
+  &lt;!-- Form uses multipart encoding for files --&gt;
+  
+  &lt;label&gt;Upload Photo:&lt;/label&gt;
+  &lt;input type="file" name="photo"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label&gt;Description:&lt;/label&gt;
+  &lt;input type="text" name="description"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Uses form's default enctype (multipart/form-data) --&gt;
+  &lt;button type="submit"&gt;Upload Photo&lt;/button&gt;
+  
+  &lt;!-- formenctype changes encoding for this button --&gt;
+  &lt;button type="submit" 
+          formaction="save_text.php" 
+          formenctype="application/x-www-form-urlencoded"&gt;
+    Save Text Only
+  &lt;/button&gt;
+  &lt;!-- Uses different encoding (for forms without files) --&gt;
+  
+&lt;/form&gt;</code></pre>
+ <div class="explanation">
+            <p><strong>Form Override Attributes Summary:</strong></p>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <tr style="background: #34495e; color: white;">
+                    <th style="padding: 10px; text-align: left;">Attribute</th>
+                    <th style="padding: 10px; text-align: left;">What It Does</th>
+                </tr>
+                <tr style="background: #f9f9f9;">
+                    <td style="padding: 10px;"><code>form</code></td>
+                    <td style="padding: 10px;">Links input to a form by ID</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><code>formaction</code></td>
+                    <td style="padding: 10px;">Changes where form data is sent</td>
+                </tr>
+                <tr style="background: #f9f9f9;">
+                    <td style="padding: 10px;"><code>formmethod</code></td>
+                    <td style="padding: 10px;">Changes HTTP method (GET/POST)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><code>formtarget</code></td>
+                    <td style="padding: 10px;">Where to display response (_blank, _self)</td>
+                </tr>
+                <tr style="background: #f9f9f9;">
+                    <td style="padding: 10px;"><code>formnovalidate</code></td>
+                    <td style="padding: 10px;">Skips validation for this button</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><code>formenctype</code></td>
+                    <td style="padding: 10px;">Changes how data is encoded</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>multi_submit_form.html</code> with a form that has:</p>
+        <ol>
+            <li>A form with <code>id="dataForm"</code> and <code>action="process.php"</code></li>
+            <li>Required email and password fields</li>
+            <li>Three submit buttons:
+                <ul>
+                    <li>"Submit" - normal behavior</li>
+                    <li>"Save Draft" - uses <code>formaction="draft.php"</code> and <code>formnovalidate</code></li>
+                    <li>"Preview" - uses <code>formaction="preview.php"</code> and <code>formtarget="_blank"</code></li>
+                </ul>
+            </li>
+            <li>One input field OUTSIDE the form that uses <code>form="dataForm"</code> to link to it</li>
+        </ol>
+        <p><em>Test: Click each button - notice how they behave differently!</em></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Symbols - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e1f5fe;
+            padding: 15px;
+            border-left: 5px solid #03a9f4;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 15px;
+        }
+        .symbol-card {
+            border: 2px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            background: white;
+        }
+        .symbol-display {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Symbols</h1>
+
+    <div class="intro-text">
+        <p><strong>What are HTML Symbols?</strong></p>
+        <p>HTML symbols are special characters like ©, €, ♠, ™ that can be displayed using <strong>entity codes</strong>.</p>
+        <p>Many symbols aren't on your keyboard, so we use HTML entities to display them!</p>
+    </div>
+
+    <!-- Example 1: Common Business Symbols -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Business and Legal Symbols</div>
+        <div class="explanation">
+            <p>These symbols are frequently used in footers and business documents:</p>
+        </div>
+        <pre><code>&lt;!-- Copyright symbol --&gt;
+&lt;p&gt;&amp;copy; 2026 My Company&lt;/p&gt;  &lt;!-- Result: © 2026 My Company --&gt;
+
+&lt;!-- Registered trademark --&gt;
+&lt;p&gt;Brand Name&amp;reg;&lt;/p&gt;  &lt;!-- Result: Brand Name® --&gt;
+
+&lt;!-- Trademark symbol --&gt;
+&lt;p&gt;Product&amp;trade;&lt;/p&gt;  &lt;!-- Result: Product™ --&gt;
+
+&lt;!-- Euro currency --&gt;
+&lt;p&gt;Price: &amp;euro;99&lt;/p&gt;  &lt;!-- Result: Price: €99 --&gt;
+
+&lt;!-- Pound sterling --&gt;
+&lt;p&gt;Cost: &amp;pound;50&lt;/p&gt;  &lt;!-- Result: Cost: £50 --&gt;
+
+&lt;!-- Yen symbol --&gt;
+&lt;p&gt;Price: &amp;yen;1000&lt;/p&gt;  &lt;!-- Result: Price: ¥1000 --&gt;
+
+&lt;!-- Cent symbol --&gt;
+&lt;p&gt;Only 99&amp;cent;&lt;/p&gt;  &lt;!-- Result: Only 99¢ --&gt;</code></pre>
+        <div class="symbol-grid">
+            <div class="symbol-card">
+                <div class="symbol-display">&copy;</div>
+                <code>&amp;copy;</code>
+                <p>Copyright</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&reg;</div>
+                <code>&amp;reg;</code>
+                <p>Registered</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&trade;</div>
+                <code>&amp;trade;</code>
+                <p>Trademark</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&euro;</div>
+                <code>&amp;euro;</code>
+                <p>Euro</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&pound;</div>
+                <code>&amp;pound;</code>
+                <p>Pound</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&yen;</div>
+                <code>&amp;yen;</code>
+                <p>Yen</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example 2: Math and Technical Symbols -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Math and Technical Symbols</div>
+        <div class="explanation">
+            <p>Useful for educational content and technical documentation:</p>
+        </div>
+        <pre><code>&lt;!-- Math symbols --&gt;
+&lt;p&gt;5 &amp;times; 3 = 15&lt;/p&gt;  &lt;!-- Multiplication: 5 × 3 = 15 --&gt;
+&lt;p&gt;10 &amp;divide; 2 = 5&lt;/p&gt;  &lt;!-- Division: 10 ÷ 2 = 5 --&gt;
+&lt;p&gt;x &amp;plusmn; 5&lt;/p&gt;  &lt;!-- Plus/minus: x ± 5 --&gt;
+&lt;p&gt;x&amp;sup2; + y&amp;sup2;&lt;/p&gt;  &lt;!-- Squared: x² + y² --&gt;
+&lt;p&gt;x&amp;sup3;&lt;/p&gt;  &lt;!-- Cubed: x³ --&gt;
+&lt;p&gt;&amp;frac12; + &amp;frac14; = &amp;frac34;&lt;/p&gt;  &lt;!-- Fractions: ½ + ¼ = ¾ --&gt;
+
+&lt;!-- Comparison symbols --&gt;
+&lt;p&gt;a &amp;lt; b&lt;/p&gt;  &lt;!-- Less than: a < b --&gt;
+&lt;p&gt;c &amp;gt; d&lt;/p&gt;  &lt;!-- Greater than: c > d --&gt;
+&lt;p&gt;x &amp;le; 10&lt;/p&gt;  &lt;!-- Less than or equal: x ≤ 10 --&gt;
+&lt;p&gt;y &amp;ge; 5&lt;/p&gt;  &lt;!-- Greater than or equal: y ≥ 5 --&gt;
+&lt;p&gt;a &amp;ne; b&lt;/p&gt;  &lt;!-- Not equal: a ≠ b --&gt;</code></pre>
+        <div class="symbol-grid">
+            <div class="symbol-card">
+                <div class="symbol-display">&times;</div>
+                <code>&amp;times;</code>
+                <p>Multiply</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&divide;</div>
+                <code>&amp;divide;</code>
+                <p>Divide</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&plusmn;</div>
+                <code>&amp;plusmn;</code>
+                <p>Plus-minus</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&le;</div>
+                <code>&amp;le;</code>
+                <p>Less/equal</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&ge;</div>
+                <code>&amp;ge;</code>
+                <p>Greater/equal</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&ne;</div>
+                <code>&amp;ne;</code>
+                <p>Not equal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example 3: Arrows and Shapes -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Arrows, Shapes, and Fun Symbols</div>
+        <div class="explanation">
+            <p>Add visual interest and direction to your pages:</p>
+        </div>
+        <pre><code>&lt;!-- Arrow symbols --&gt;
+&lt;p&gt;Click &amp;rarr; here to continue&lt;/p&gt;  &lt;!-- Right Arrow: → --&gt;
+&lt;p&gt;&amp;larr; Go back&lt;/p&gt;  &lt;!-- Left Arrow: ← --&gt;
+&lt;p&gt;Scroll &amp;uarr; to top&lt;/p&gt;  &lt;!-- Up Arrow: ↑ --&gt;
+&lt;p&gt;More info &amp;darr; below&lt;/p&gt;  &lt;!-- Down Arrow: ↓ --&gt;
+
+&lt;!-- Card suits --&gt;
+&lt;p&gt;Poker: &amp;spades; &amp;clubs; &amp;hearts; &amp;diams;&lt;/p&gt;
+&lt;!-- Result: Poker: ♠ ♣ ♥ ♦ --&gt;
+
+&lt;!-- Music symbols --&gt;
+&lt;p&gt;Music &amp;#9835; &amp;#9836;&lt;/p&gt;  &lt;!-- Musical notes: ♫ ♬ --&gt;
+
+&lt;!-- Check and X marks --&gt;
+&lt;p&gt;&amp;#10004; Correct&lt;/p&gt;  &lt;!-- Checkmark: ✔ Correct --&gt;
+&lt;p&gt;&amp;#10008; Wrong&lt;/p&gt;  &lt;!-- X mark: ✘ Wrong --&gt;
+
+&lt;!-- Star symbols --&gt;
+&lt;p&gt;Rating: &amp;#9733;&amp;#9733;&amp;#9733;&amp;#9734;&amp;#9734;&lt;/p&gt;
+&lt;!-- Result: Rating: ★★★☆☆ --&gt;</code></pre>
+        <div class="symbol-grid">
+            <div class="symbol-card">
+                <div class="symbol-display">&rarr;</div>
+                <code>&amp;rarr;</code>
+                <p>Right arrow</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&larr;</div>
+                <code>&amp;larr;</code>
+                <p>Left arrow</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&spades;</div>
+                <code>&amp;spades;</code>
+                <p>Spade</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&hearts;</div>
+                <code>&amp;hearts;</code>
+                <p>Heart</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&#9733;</div>
+                <code>&amp;#9733;</code>
+                <p>Star</p>
+            </div>
+            <div class="symbol-card">
+                <div class="symbol-display">&#10004;</div>
+                <code>&amp;#10004;</code>
+                <p>Checkmark</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>symbol_page.html</code> with the following sections:</p>
+        <ol>
+            <li>A footer with copyright symbol, year, and your name</li>
+            <li>A pricing section showing:
+                <ul>
+                    <li>A price in Euros (&euro;)</li>
+                    <li>A price in Pounds (&pound;)</li>
+                    <li>A sale price with &trade; symbol</li>
+                </ul>
+            </li>
+            <li>A math problem using &times; and &divide;</li>
+            <li>A navigation instruction using arrows (&larr; or &rarr;)</li>
+            <li>A rating system with 5 stars (use &#9733; for filled, &#9734; for empty)</li>
+        </ol>
+        <p><em>Bonus: Add checkmarks (&#10004;) for a features list!</em></p>
+    </div>
+
+</body>
+</html>

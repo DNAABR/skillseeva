@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Page Title - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Page Title</h1>
+    
+    <div class="intro-text">
+        <p>The <code>&lt;title&gt;</code> tag defines the title of your webpage - it's what appears in the browser tab, search results, and bookmarks! It's one of the most important elements for SEO (Search Engine Optimization).</p>
+        <p><strong>Where you see it:</strong> Browser tabs, search engine results, social media shares, and browser history!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Title Tag</h3>
+        <p>The title tag always goes in the &lt;head&gt; section of your HTML:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  
+  &lt;!-- The title tag - appears in browser tab --&gt;
+  &lt;title&gt;My Awesome Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Site!&lt;/h1&gt;
+  &lt;p&gt;Look at the browser tab to see the title!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Different pages should have different titles --&gt;
+
+&lt;!-- Homepage --&gt;
+&lt;title&gt;Home - My Personal Blog&lt;/title&gt;
+
+&lt;!-- About page --&gt;
+&lt;title&gt;About Me - My Personal Blog&lt;/title&gt;
+
+&lt;!-- Contact page --&gt;
+&lt;title&gt;Contact - My Personal Blog&lt;/title&gt;</code></pre>
+        
+        <p><strong>Important Rules:</strong></p>
+        <ul>
+            <li>✅ Every HTML page MUST have a &lt;title&gt; tag</li>
+            <li>✅ Only ONE title tag per page</li>
+            <li>✅ Must be inside the &lt;head&gt; section</li>
+            <li>✅ Should be 50-60 characters for best SEO</li>
+            <li>❌ Don't use HTML tags inside the title</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: SEO-Friendly Titles</h3>
+        <p>Write titles that help both users AND search engines understand your page:</p>
+        <pre><code>&lt;!-- Bad title - too vague --&gt;
+&lt;title&gt;Page 1&lt;/title&gt;
+
+&lt;!-- Good title - descriptive and specific --&gt;
+&lt;title&gt;HTML Tutorial for Beginners - Learn HTML in 2026&lt;/title&gt;
+
+&lt;!-- Bad title - too long (gets cut off in search results) --&gt;
+&lt;title&gt;Welcome to the Best Website Ever Created for Learning All About HTML, CSS, JavaScript and Web Development in General&lt;/title&gt;
+
+&lt;!-- Good title - concise with keywords --&gt;
+&lt;title&gt;Web Development Course - HTML, CSS, JavaScript&lt;/title&gt;
+
+&lt;!-- E-commerce product page --&gt;
+&lt;title&gt;iPhone 15 Pro - 256GB - Black | TechStore&lt;/title&gt;
+
+&lt;!-- Blog post --&gt;
+&lt;title&gt;10 Tips for Better Sleep | Health & Wellness Blog&lt;/title&gt;
+
+&lt;!-- Recipe page --&gt;
+&lt;title&gt;Easy Chocolate Chip Cookies Recipe - Ready in 20 Minutes&lt;/title&gt;
+
+&lt;!-- Portfolio piece --&gt;
+&lt;title&gt;Website Redesign Project - Sarah Johnson Portfolio&lt;/title&gt;</code></pre>
+        
+        <p><strong>Title Writing Best Practices:</strong></p>
+        <ul>
+            <li>🔍 <strong>Include keywords:</strong> Use words people search for</li>
+            <li>📊 <strong>Put important words first:</strong> Front-load key terms</li>
+            <li>🏢 <strong>Include brand name:</strong> Add your site/company name at the end</li>
+            <li>📏 <strong>Ideal length:</strong> 50-60 characters (Google shows ~60)</li>
+            <li>✨ <strong>Make it unique:</strong> Every page should have a different title</li>
+            <li>💡 <strong>Be descriptive:</strong> Tell users exactly what the page is about</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Dynamic Titles with JavaScript</h3>
+        <p>You can change the title dynamically to show notifications or updates:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title id="page-title"&gt;My Dynamic Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Dynamic Title Example&lt;/h1&gt;
+  
+  &lt;button onclick="changeTitle()"&gt;Change Title&lt;/button&gt;
+  &lt;button onclick="notificationTitle()"&gt;Show Notification&lt;/button&gt;
+  &lt;button onclick="resetTitle()"&gt;Reset Title&lt;/button&gt;
+  
+  &lt;script&gt;
+    // Function to change the page title
+    function changeTitle() {
+      document.title = "✨ New Title - Click to see!";
+    }
+    
+    // Simulate a notification
+    function notificationTitle() {
+      let originalTitle = document.title;
+      let count = 0;
+      
+      // Flash the title
+      const interval = setInterval(() =&gt; {
+        count++;
+        if (count % 2 === 0) {
+          document.title = "🔔 New Message!";
+        } else {
+          document.title = originalTitle;
+        }
+        
+        // Stop after 6 times (3 seconds)
+        if (count === 6) {
+          clearInterval(interval);
+          document.title = "(1) New Message - " + originalTitle;
+        }
+      }, 500);
+    }
+    
+    // Reset to original title
+    function resetTitle() {
+      document.title = "My Dynamic Page";
+    }
+    
+    // Show time in title (updates every second)
+    function showTimeInTitle() {
+      setInterval(() =&gt; {
+        const now = new Date();
+        const time = now.toLocaleTimeString();
+        document.title = `${time} - My Site`;
+      }, 1000);
+    }
+    
+    // Uncomment to show live clock in title
+    // showTimeInTitle();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Title patterns for different site types --&gt;
+
+&lt;!-- News site with unread count --&gt;
+&lt;script&gt;
+  const unreadCount = 5;
+  if (unreadCount &gt; 0) {
+    document.title = `(${unreadCount}) Breaking News | News Site`;
+  }
+&lt;/script&gt;
+
+&lt;!-- Music player showing current song --&gt;
+&lt;script&gt;
+  const currentSong = "Bohemian Rhapsody - Queen";
+  document.title = `🎵 ${currentSong} | Music Player`;
+&lt;/script&gt;
+
+&lt;!-- Chat app showing new messages --&gt;
+&lt;script&gt;
+  function updateChatTitle(newMessages) {
+    if (newMessages &gt; 0) {
+      document.title = `(${newMessages}) New Messages - Chat App`;
+    } else {
+      document.title = "Chat App";
+    }
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Creative Title Ideas:</strong></p>
+        <ul>
+            <li>🔔 Show notification counts (unread messages, emails)</li>
+            <li>⏱️ Display live time or countdown</li>
+            <li>🎵 Show currently playing media</li>
+            <li>📊 Display real-time data (stock prices, scores)</li>
+            <li>⚠️ Flash for urgent alerts</li>
+            <li>🎮 Show game status or score</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Master the page title!</strong></p>
+        <ul>
+            <li>Create 3 different pages with unique, descriptive titles</li>
+            <li>Write an SEO-friendly title (50-60 characters) for a blog post</li>
+            <li>Use JavaScript to change the title when a button is clicked</li>
+            <li>Create a notification system that flashes the title</li>
+            <li>Add a live clock that shows the current time in the title</li>
+            <li>BONUS: Create a Pomodoro timer that shows remaining time in the title!</li>
+        </ul>
+        <p><em>Remember: The title tag is your first chance to impress visitors and search engines - make it count!</em></p>
+    </div>
+</body>
+</html>

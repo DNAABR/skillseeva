@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tables - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Tables</h1>
+    
+    <div class="intro-text">
+        <p>Tables organize data in rows and columns - perfect for schedules, price lists, comparison charts, and any structured data! Think of tables like a spreadsheet on your webpage.</p>
+        <p><strong>Table elements:</strong> <code>&lt;table&gt;</code> creates the table, <code>&lt;tr&gt;</code> creates rows, <code>&lt;th&gt;</code> creates header cells, and <code>&lt;td&gt;</code> creates data cells.</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Table Structure</h3>
+        <p>Let's build a simple table step by step:</p>
+        <pre><code>&lt;!-- Basic table structure --&gt;
+&lt;table border="1"&gt;
+  &lt;!-- Table row with header cells --&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+    &lt;th&gt;Favorite Color&lt;/th&gt;
+  &lt;/tr&gt;
+  
+  &lt;!-- Table row with data cells --&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Alex&lt;/td&gt;
+    &lt;td&gt;15&lt;/td&gt;
+    &lt;td&gt;Blue&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;!-- Another data row --&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sarah&lt;/td&gt;
+    &lt;td&gt;16&lt;/td&gt;
+    &lt;td&gt;Purple&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;!-- Third data row --&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Mike&lt;/td&gt;
+    &lt;td&gt;14&lt;/td&gt;
+    &lt;td&gt;Green&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <table border="1" style="border-collapse: collapse; width: 100%;">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Favorite Color</th>
+            </tr>
+            <tr>
+                <td>Alex</td>
+                <td>15</td>
+                <td>Blue</td>
+            </tr>
+            <tr>
+                <td>Sarah</td>
+                <td>16</td>
+                <td>Purple</td>
+            </tr>
+            <tr>
+                <td>Mike</td>
+                <td>14</td>
+                <td>Green</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Tables with thead, tbody, and Styling</h3>
+        <p>Organize your table sections and add professional styling:</p>
+        <pre><code>&lt;!-- Styled table with proper structure --&gt;
+&lt;table style="border-collapse: collapse; width: 100%;"&gt;
+  &lt;!-- Table header section --&gt;
+  &lt;thead&gt;
+    &lt;tr style="background-color: #3498db; color: white;"&gt;
+      &lt;th style="padding: 12px; border: 1px solid #ddd;"&gt;Subject&lt;/th&gt;
+      &lt;th style="padding: 12px; border: 1px solid #ddd;"&gt;Grade&lt;/th&gt;
+      &lt;th style="padding: 12px; border: 1px solid #ddd;"&gt;Teacher&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  
+  &lt;!-- Table body section --&gt;
+  &lt;tbody&gt;
+    &lt;tr style="background-color: #f2f2f2;"&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Math&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;A&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Mr. Johnson&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Science&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;B+&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Ms. Garcia&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr style="background-color: #f2f2f2;"&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;English&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;A-&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Mrs. Smith&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  
+  &lt;!-- Table footer section (optional) --&gt;
+  &lt;tfoot&gt;
+    &lt;tr style="background-color: #e8e8e8; font-weight: bold;"&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;" colspan="2"&gt;Average&lt;/td&gt;
+      &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;A-&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <table style="border-collapse: collapse; width: 100%;">
+            <thead>
+                <tr style="background-color: #3498db; color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Subject</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Grade</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Teacher</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #f2f2f2;">
+                    <td style="padding: 10px; border: 1px solid #ddd;">Math</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">A</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Mr. Johnson</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Science</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">B+</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Ms. Garcia</td>
+                </tr>
+                <tr style="background-color: #f2f2f2;">
+                    <td style="padding: 10px; border: 1px solid #ddd;">English</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">A-</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Mrs. Smith</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr style="background-color: #e8e8e8; font-weight: bold;">
+                    <td style="padding: 10px; border: 1px solid #ddd;" colspan="2">Average</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">A-</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Table Features</h3>
+        <p>Use colspan and rowspan to merge cells for complex layouts:</p>
+        <pre><code>&lt;!-- Table with merged cells --&gt;
+&lt;table style="border-collapse: collapse; width: 100%;"&gt;
+  &lt;tr style="background-color: #2ecc71; color: white;"&gt;
+    &lt;!-- This header spans 3 columns --&gt;
+    &lt;th colspan="3" style="padding: 15px; border: 1px solid #ddd;"&gt;
+      📅 Weekly Schedule
+    &lt;/th&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr style="background-color: #3498db; color: white;"&gt;
+    &lt;th style="padding: 10px; border: 1px solid #ddd;"&gt;Day&lt;/th&gt;
+    &lt;th style="padding: 10px; border: 1px solid #ddd;"&gt;Morning (9AM-12PM)&lt;/th&gt;
+    &lt;th style="padding: 10px; border: 1px solid #ddd;"&gt;Afternoon (1PM-4PM)&lt;/th&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;"&gt;Monday&lt;/td&gt;
+    &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Math Class&lt;/td&gt;
+    &lt;!-- This cell spans 2 rows --&gt;
+    &lt;td rowspan="2" style="padding: 10px; border: 1px solid #ddd; background-color: #fff3cd;"&gt;
+      Group Project Work
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;"&gt;Tuesday&lt;/td&gt;
+    &lt;td style="padding: 10px; border: 1px solid #ddd;"&gt;Science Lab&lt;/td&gt;
+    &lt;!-- This cell is merged with the one above --&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;"&gt;Wednesday&lt;/td&gt;
+    &lt;td colspan="2" style="padding: 10px; border: 1px solid #ddd; text-align: center; background-color: #e8f5e9;"&gt;
+      Field Trip! 🚌
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <table style="border-collapse: collapse; width: 100%;">
+            <tr style="background-color: #2ecc71; color: white;">
+                <th colspan="3" style="padding: 15px; border: 1px solid #ddd;">📅 Weekly Schedule</th>
+            </tr>
+            <tr style="background-color: #3498db; color: white;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Day</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Morning (9AM-12PM)</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Afternoon (1PM-4PM)</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Monday</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Math Class</td>
+                <td rowspan="2" style="padding: 10px; border: 1px solid #ddd; background-color: #fff3cd;">Group Project Work</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Tuesday</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Science Lab</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Wednesday</td>
+                <td colspan="2" style="padding: 10px; border: 1px solid #ddd; text-align: center; background-color: #e8f5e9;">Field Trip! 🚌</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create your own data table!</strong></p>
+        <ul>
+            <li>Build a table displaying your class schedule for a week</li>
+            <li>Create a comparison table (like phones, games, or movies)</li>
+            <li>Use thead, tbody, and tfoot for proper structure</li>
+            <li>Style your table with colors and borders</li>
+            <li>Use colspan or rowspan to merge cells</li>
+            <li>BONUS: Create an alternating row color pattern with CSS!</li>
+        </ul>
+        <p><em>Remember: Tables are for data, not for page layout - use CSS for that!</em></p>
+    </div>
+</body>
+</html>

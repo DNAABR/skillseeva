@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Div - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Div Element</h1>
+    
+    <div class="intro-text">
+        <p>The <code>&lt;div&gt;</code> (division) is the most versatile container element in HTML! It's a block-level element used to group content together and create sections on your page. Think of it as an invisible box that holds other elements.</p>
+        <p><strong>Why use divs?</strong> They're perfect for organizing content, applying styles to groups of elements, and creating layouts!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Div Usage</h3>
+        <p>Divs are simple containers for grouping content:</p>
+        <pre><code>&lt;!-- A basic div wrapping some content --&gt;
+&lt;div&gt;
+  &lt;h2&gt;My First Section&lt;/h2&gt;
+  &lt;p&gt;This content is inside a div!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Multiple divs to separate content --&gt;
+&lt;div style="background-color: #e3f2fd; padding: 20px; margin: 10px 0;"&gt;
+  &lt;h3&gt;Blue Section&lt;/h3&gt;
+  &lt;p&gt;This div has a blue background.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div style="background-color: #f3e5f5; padding: 20px; margin: 10px 0;"&gt;
+  &lt;h3&gt;Purple Section&lt;/h3&gt;
+  &lt;p&gt;This div has a purple background.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div style="background-color: #e8f5e9; padding: 20px; margin: 10px 0;"&gt;
+  &lt;h3&gt;Green Section&lt;/h3&gt;
+  &lt;p&gt;This div has a green background.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Nested divs (divs inside divs) --&gt;
+&lt;div style="border: 2px solid #333; padding: 15px;"&gt;
+  &lt;h3&gt;Outer Div&lt;/h3&gt;
+  &lt;div style="background-color: #fff3e0; padding: 10px; margin-top: 10px;"&gt;
+    &lt;p&gt;This is an inner div!&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <div style="background-color: #e3f2fd; padding: 20px; margin: 10px 0;">
+                <h3>Blue Section</h3>
+                <p>This div has a blue background.</p>
+            </div>
+            <div style="background-color: #f3e5f5; padding: 20px; margin: 10px 0;">
+                <h3>Purple Section</h3>
+                <p>This div has a purple background.</p>
+            </div>
+            <div style="background-color: #e8f5e9; padding: 20px; margin: 10px 0;">
+                <h3>Green Section</h3>
+                <p>This div has a green background.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Creating Page Sections with Divs</h3>
+        <p>Use divs to structure different parts of your webpage:</p>
+        <pre><code>&lt;!-- Header section --&gt;
+&lt;div class="header" style="background-color: #2c3e50; color: white; padding: 30px; text-align: center;"&gt;
+  &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;p&gt;Welcome to my awesome site!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Navigation bar --&gt;
+&lt;div class="nav" style="background-color: #34495e; padding: 15px; text-align: center;"&gt;
+  &lt;a href="#home" style="color: white; margin: 0 15px; text-decoration: none;"&gt;Home&lt;/a&gt;
+  &lt;a href="#about" style="color: white; margin: 0 15px; text-decoration: none;"&gt;About&lt;/a&gt;
+  &lt;a href="#contact" style="color: white; margin: 0 15px; text-decoration: none;"&gt;Contact&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;!-- Main content container --&gt;
+&lt;div class="container" style="max-width: 800px; margin: 20px auto; padding: 20px;"&gt;
+  
+  &lt;!-- Article section --&gt;
+  &lt;div class="article" style="background-color: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"&gt;
+    &lt;h2&gt;Article Title&lt;/h2&gt;
+    &lt;p&gt;This is the main content of the article...&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Sidebar --&gt;
+  &lt;div class="sidebar" style="background-color: #f5f5f5; padding: 20px; border-left: 4px solid #3498db;"&gt;
+    &lt;h3&gt;Sidebar&lt;/h3&gt;
+    &lt;p&gt;Additional information goes here.&lt;/p&gt;
+  &lt;/div&gt;
+  
+&lt;/div&gt;
+
+&lt;!-- Footer section --&gt;
+&lt;div class="footer" style="background-color: #2c3e50; color: white; padding: 20px; text-align: center; margin-top: 30px;"&gt;
+  &lt;p&gt;&copy; 2026 My Website. All rights reserved.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; background: #f4f4f4;">
+            <div style="background-color: #2c3e50; color: white; padding: 30px; text-align: center;">
+                <h1 style="margin: 0;">My Website</h1>
+                <p>Welcome to my awesome site!</p>
+            </div>
+            <div style="background-color: #34495e; padding: 15px; text-align: center;">
+                <a href="#home" style="color: white; margin: 0 15px; text-decoration: none;">Home</a>
+                <a href="#about" style="color: white; margin: 0 15px; text-decoration: none;">About</a>
+                <a href="#contact" style="color: white; margin: 0 15px; text-decoration: none;">Contact</a>
+            </div>
+            <div style="padding: 20px;">
+                <div style="background-color: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h2>Article Title</h2>
+                    <p>This is the main content of the article...</p>
+                </div>
+            </div>
+            <div style="background-color: #2c3e50; color: white; padding: 20px; text-align: center;">
+                <p style="margin: 0;">&copy; 2026 My Website. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Creative Card Layouts with Divs</h3>
+        <p>Build modern card-based designs using divs:</p>
+        <pre><code>&lt;!-- Card grid layout --&gt;
+&lt;div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;"&gt;
+  
+  &lt;!-- Card 1 --&gt;
+  &lt;div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"&gt;
+    &lt;div style=" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 120px;"&gt;&lt;/div&gt;
+    &lt;div style="padding: 20px;"&gt;
+      &lt;h3 style="margin-top: 0; color: #333;"&gt;Card Title&lt;/h3&gt;
+      &lt;p style="color: #666;"&gt;Card description goes here...&lt;/p&gt;
+      &lt;button style="background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;"&gt;
+        Learn More
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Card 2 --&gt;
+  &lt;div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"&gt;
+    &lt;div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 120px;"&gt;&lt;/div&gt;
+    &lt;div style="padding: 20px;"&gt;
+      &lt;h3 style="margin-top: 0; color: #333;"&gt;Another Card&lt;/h3&gt;
+      &lt;p style="color: #666;"&gt;More information here...&lt;/p&gt;
+      &lt;button style="background-color: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;"&gt;
+        Read More
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Card 3 --&gt;
+  &lt;div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"&gt;
+    &lt;div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); height: 120px;"&gt;&lt;/div&gt;
+    &lt;div style="padding: 20px;"&gt;
+      &lt;h3 style="margin-top: 0; color: #333;"&gt;Third Card&lt;/h3&gt;
+      &lt;p style="color: #666;"&gt;Even more content...&lt;/p&gt;
+      &lt;button style="background-color: #f39c12; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;"&gt;
+        Explore
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+&lt;/div&gt;
+
+&lt;!-- Flexbox layout with divs --&gt;
+&lt;div style="display: flex; justify-content: space-between; margin-top: 30px;"&gt;
+  &lt;div style="flex: 1; background-color: #3498db; color: white; padding: 20px; margin: 0 10px; border-radius: 8px; text-align: center;"&gt;
+    &lt;h2&gt;45&lt;/h2&gt;
+    &lt;p&gt;Projects&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div style="flex: 1; background-color: #2ecc71; color: white; padding: 20px; margin: 0 10px; border-radius: 8px; text-align: center;"&gt;
+    &lt;h2&gt;230&lt;/h2&gt;
+    &lt;p&gt;Users&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div style="flex: 1; background-color: #e74c3c; color: white; padding: 20px; margin: 0 10px; border-radius: 8px; text-align: center;"&gt;
+    &lt;h2&gt;12&lt;/h2&gt;
+    &lt;p&gt;Awards&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Pro Tips for Using Divs:</strong></p>
+        <ul>
+            <li>📦 Use divs to group related content together</li>
+            <li>🎨 Apply classes or IDs to divs for easy CSS styling</li>
+            <li>📐 Combine divs with CSS Grid or Flexbox for layouts</li>
+            <li>♻️ Reuse styled divs as components (cards, boxes, sections)</li>
+            <li>🏗️ Nest divs to create complex page structures</li>
+            <li>⚠️ Don't overuse divs - use semantic HTML when possible (&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, etc.)</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build with divs!</strong></p>
+        <ul>
+            <li>Create a basic page structure (header, content, footer) using divs</li>
+            <li>Build 3 colored boxes side by side using divs</li>
+            <li>Create a card design with an image area, title, text, and button</li>
+            <li>Make a grid of 6 divs (2 rows, 3 columns) with different colors</li>
+            <li>Nest divs to create a complex layout (container → sections → cards)</li>
+            <li>BONUS: Create a profile card with a circular image, name, bio, and social media links!</li>
+        </ul>
+        <p><em>Remember: Divs are your building blocks - master them to create any layout you can imagine!</em></p>
+    </div>
+</body>
+</html>

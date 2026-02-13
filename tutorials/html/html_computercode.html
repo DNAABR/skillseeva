@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Computer Code - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #f3e5f5;
+            padding: 15px;
+            border-left: 5px solid #9c27b0;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .visual-demo {
+            padding: 15px;
+            border-top: 2px solid #ddd;
+            background: white;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Computer Code Elements</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Computer Code Elements?</strong></p>
+        <p>HTML has special tags for displaying <strong>programming code</strong>, <strong>keyboard input</strong>, and <strong>computer output</strong>.</p>
+        <p>These tags make code easier to read and are styled differently from regular text.</p>
+    </div>
+
+    <!--Example 1: Code and Pre Tags -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Displaying Code with &lt;code&gt; and &lt;pre&gt;</div>
+        <div class="explanation">
+            <p>The <code>&lt;code&gt;</code> tag is for inline code, and <code>&lt;pre&gt;</code> preserves formatting:</p>
+        </div>
+        <pre><code>&lt;!-- Inline code within a sentence --&gt;
+&lt;p&gt;To print in Python, use the &lt;code&gt;print()&lt;/code&gt; function.&lt;/p&gt;
+
+&lt;!-- Multi-line code block with preserved spacing --&gt;
+&lt;pre&gt;
+&lt;code&gt;
+function greet(name) {
+    console.log("Hello, " + name);
+}
+&lt;/code&gt;
+&lt;/pre&gt;
+
+&lt;!-- pre tag preserves spaces and line breaks --&gt;
+&lt;pre&gt;
+    This    has    extra    spaces
+    and line breaks
+        and indentation!
+&lt;/pre&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>How it looks:</strong></p>
+            <p>To print in Python, use the <code>print()</code> function.</p>
+            <pre><code>function greet(name) {
+    console.log("Hello, " + name);
+}</code></pre>
+        </div>
+    </div>
+
+    <!-- Example 2: Keyboard and Sample Output -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Keyboard Input and Sample Output</div>
+        <div class="explanation">
+            <p><code>&lt;kbd&gt;</code> shows keyboard shortcuts, <code>&lt;samp&gt;</code> shows computer output:</p>
+        </div>
+        <pre><code>&lt;!-- Keyboard input elements --&gt;
+&lt;p&gt;To save a file, press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;&lt;/p&gt;
+
+&lt;p&gt;On Mac, use &lt;kbd&gt;Cmd&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; to copy.&lt;/p&gt;
+
+&lt;!-- Sample program output --&gt;
+&lt;p&gt;When you run the program, you'll see:&lt;/p&gt;
+&lt;samp&gt;Error: File not found&lt;/samp&gt;
+
+&lt;p&gt;The terminal will display:&lt;/p&gt;
+&lt;pre&gt;&lt;samp&gt;
+$ python script.py
+Hello, World!
+Program executed successfully.
+&lt;/samp&gt;&lt;/pre&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>Rendered output:</strong></p>
+            <p>To save a file, press <kbd>Ctrl</kbd> + <kbd>S</kbd></p>
+            <p>On Mac, use <kbd>Cmd</kbd> + <kbd>C</kbd> to copy.</p>
+            <p>When you run the program, you'll see:</p>
+            <samp>Error: File not found</samp>
+            <p style="margin-top: 10px;">The terminal will display:</p>
+            <pre><samp>$ python script.py
+Hello, World!
+Program executed successfully.</samp></pre>
+        </div>
+    </div>
+
+    <!-- Example 3: Variable Tag -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Programming Variables with &lt;var&gt;</div>
+        <div class="explanation">
+            <p>The <code>&lt;var&gt;</code> tag represents a variable in programming or math:</p>
+        </div>
+        <pre><code>&lt;!-- Using var tag for math variables --&gt;
+&lt;p&gt;The area of a triangle is &lt;var&gt;A&lt;/var&gt; = ½ × &lt;var&gt;b&lt;/var&gt; × &lt;var&gt;h&lt;/var&gt;&lt;/p&gt;
+
+&lt;!-- Using var for programming variables --&gt;
+&lt;p&gt;Assign the value to &lt;var&gt;userAge&lt;/var&gt; using:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;let &lt;var&gt;userAge&lt;/var&gt; = 25;&lt;/code&gt;&lt;/pre&gt;
+
+&lt;!-- Complete example combining all tags --&gt;
+&lt;div style="border: 2px solid #3498db; padding: 15px; border-radius: 5px;"&gt;
+    &lt;h3&gt;Python Tutorial&lt;/h3&gt;
+    
+    &lt;p&gt;Create a variable &lt;var&gt;name&lt;/var&gt; and print it:&lt;/p&gt;
+    
+    &lt;pre&gt;&lt;code&gt;&lt;var&gt;name&lt;/var&gt; = "Sarah"
+print(&lt;var&gt;name&lt;/var&gt;)&lt;/code&gt;&lt;/pre&gt;
+    
+    &lt;p&gt;Press &lt;kbd&gt;F5&lt;/kbd&gt; to run the code.&lt;/p&gt;
+    
+    &lt;p&gt;Output:&lt;/p&gt;
+    &lt;samp&gt;Sarah&lt;/samp&gt;
+&lt;/div&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>How it displays:</strong></p>
+            <p>The area of a triangle is <var>A</var> = ½ × <var>b</var> × <var>h</var></p>
+            <div style="border: 2px solid #3498db; padding: 15px; border-radius: 5px; margin-top: 15px;">
+                <h3 style="margin-top: 0;">Python Tutorial</h3>
+                <p>Create a variable <var>name</var> and print it:</p>
+                <pre><code><var>name</var> = "Sarah"
+print(<var>name</var>)</code></pre>
+                <p>Press <kbd>F5</kbd> to run the code.</p>
+                <p>Output:</p>
+                <samp>Sarah</samp>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>code_tutorial.html</code> that teaches someone how to create a JavaScript function:</p>
+        <ol>
+            <li>Write a paragraph that mentions the <code>&lt;code&gt;function&lt;/code&gt;</code> keyword</li>
+            <li>Use <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> to show a multi-line function example</li>
+            <li>Use <code>&lt;var&gt;</code> tags for any variable names in your explanation</li>
+            <li>Tell users to press <code>&lt;kbd&gt;F12&lt;/kbd&gt;</code> to open browser console</li>
+            <li>Show sample output using <code>&lt;samp&gt;</code> tags</li>
+        </ol>
+        <p><em>Bonus: Put everything in a styled <code>&lt;div&gt;</code> container with a border!</em></p>
+    </div>
+
+</body>
+</html>

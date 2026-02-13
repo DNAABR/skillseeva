@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Favicon - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Favicon</h1>
+    
+    <div class="intro-text">
+        <p>A favicon is that tiny icon you see in your browser tab next to the page title! It's a small but important detail that makes your website look professional and helps users identify your site when they have multiple tabs open.</p>
+        <p><strong>Where it appears:</strong> Browser tabs, bookmarks, history, and mobile home screens!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Adding a Basic Favicon</h3>
+        <p>The simplest way to add a favicon to your website:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+  
+  &lt;!-- Basic favicon link (ICO format) --&gt;
+  &lt;link rel="icon" type="image/x-icon" href="favicon.ico"&gt;
+  
+  &lt;!-- Or use a PNG image --&gt;
+  &lt;link rel="icon" type="image/png" href="favicon.png"&gt;
+  
+  &lt;!-- Favicon from a folder --&gt;
+  &lt;link rel="icon" type="image/png" href="images/favicon.png"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Look at the browser tab for the favicon!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Common favicon sizes:</strong></p>
+        <ul>
+            <li>16x16 pixels - Standard browser tab</li>
+            <li>32x32 pixels - High-resolution displays</li>
+            <li>48x48 pixels - Windows site icons</li>
+        </ul>
+        <p><strong>Pro Tip:</strong> Most browsers will look for "favicon.ico" in your root folder automatically, but it's best to link it explicitly!</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Multiple Favicon Sizes</h3>
+        <p>Provide different sizes for different devices and contexts:</p>
+        <pre><code>&lt;head&gt;
+  &lt;title&gt;My Awesome Site&lt;/title&gt;
+  
+  &lt;!-- Standard favicon --&gt;
+  &lt;link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"&gt;
+  &lt;link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"&gt;
+  
+  &lt;!-- Apple Touch Icon (when users add site to iOS home screen) --&gt;
+  &lt;link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"&gt;
+  
+  &lt;!-- Android Chrome --&gt;
+  &lt;link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png"&gt;
+  &lt;link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png"&gt;
+  
+  &lt;!-- Microsoft Tiles for Windows --&gt;
+  &lt;meta name="msapplication-TileColor" content="#2b5797"&gt;
+  &lt;meta name="msapplication-TileImage" content="mstile-144x144.png"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Professional Favicon Setup&lt;/h1&gt;
+  &lt;p&gt;This site looks great on ALL devices!&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+        
+        <p><strong>Favicon Checklist:</strong></p>
+        <ul>
+            <li>✅ 16x16 and 32x32 for browser tabs</li>
+            <li>✅ 180x180 for iOS home screen</li>
+            <li>✅ 192x192 and 512x512 for Android</li>
+            <li>✅ Simple design that's recognizable when tiny</li>
+            <li>✅ Use your brand colors or logo</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Creative Favicon Ideas</h3>
+        <p>Make your favicon memorable and fun:</p>
+        <pre><code>&lt;!-- Using an emoji as a favicon (modern browsers support this!) --&gt;
+&lt;head&gt;
+  &lt;title&gt;Emoji Favicon Example&lt;/title&gt;
+  
+  &lt;!-- Create SVG favicon with emoji --&gt;
+  &lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;🚀&lt;/text&gt;&lt;/svg&gt;"&gt;
+&lt;/head&gt;
+
+&lt;!-- Different favicons for different pages --&gt;
+&lt;!-- On homepage: --&gt;
+&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;🏠&lt;/text&gt;&lt;/svg&gt;"&gt;
+
+&lt;!-- On blog page: --&gt;
+&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;📝&lt;/text&gt;&lt;/svg&gt;"&gt;
+
+&lt;!-- On contact page: --&gt;
+&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;📧&lt;/text&gt;&lt;/svg&gt;"&gt;
+
+&lt;!-- Animated favicon idea (basic example) --&gt;
+&lt;!-- You can change favicons with JavaScript --&gt;
+&lt;script&gt;
+  // Change favicon based on time of day
+  const hour = new Date().getHours();
+  const faviconLink = document.querySelector("link[rel='icon']");
+  
+  if (hour &lt; 12) {
+    // Morning
+    faviconLink.href = "data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;🌅&lt;/text&gt;&lt;/svg&gt;";
+  } else if (hour &lt; 18) {
+    // Afternoon
+    faviconLink.href = "data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;☀️&lt;/text&gt;&lt;/svg&gt;";
+  } else {
+    // Evening
+    faviconLink.href = "data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='0.9em' font-size='90'&gt;🌙&lt;/text&gt;&lt;/svg&gt;";
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Creative Favicon Ideas:</strong></p>
+        <ul>
+            <li>🎨 Use your initials in a cool font</li>
+            <li>🌈 Match your brand colors</li>
+            <li>😊 Emoji favicons for personal sites</li>
+            <li>📱 Different icons for different devices</li>
+            <li>🎭 Seasonal favicons (Christmas tree in December!)</li>
+            <li>⚡ Change favicon when user gets a notification</li>
+        </ul>
+        
+        <p><strong>Tools to Create Favicons:</strong></p>
+        <ul>
+            <li><strong>favicon.io</strong> - Generate favicons from text, emojis, or images</li>
+            <li><strong>Canva</strong> - Design custom favicons</li>
+            <li><strong>RealFaviconGenerator</strong> - Create all sizes and formats</li>
+            <li><strong>Simple drawing apps</strong> - Draw a simple 32x32 pixel icon</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create your own favicon!</strong></p>
+        <ul>
+            <li>Design a simple 32x32 pixel icon (can use Paint, Canva, or online tools)</li>
+            <li>Add the favicon to your HTML page using the &lt;link&gt; tag</li>
+            <li>Try creating an emoji favicon using SVG data URL</li>
+            <li>Test your favicon by opening the page in a browser</li>
+            <li>Create different favicons for 2-3 different pages</li>
+            <li>BONUS: Use JavaScript to change the favicon based on an event (like clicking a button)!</li>
+        </ul>
+        <p><em>Remember: A good favicon is simple, recognizable, and represents your brand or site theme!</em></p>
+    </div>
+</body>
+</html>

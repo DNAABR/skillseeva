@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Headings - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Headings</h1>
+    
+    <div class="intro-text">
+        <p>Headings are like chapter titles in a book - they organize your content and show what's important! HTML gives you six levels of headings, from <code>&lt;h1&gt;</code> (the biggest and most important) to <code>&lt;h6&gt;</code> (the smallest).</p>
+        <p><strong>Why headings matter:</strong> They help readers scan your page quickly, and they tell search engines what your page is about. Always use them in order - don't skip from h1 to h4!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Heading Levels</h3>
+        <p>Let's see all six heading levels in action. Notice how each one gets progressively smaller:</p>
+        <pre><code>&lt;!-- h1 is the main title - use only ONE per page --&gt;
+&lt;h1&gt;This is a Main Heading (H1)&lt;/h1&gt;
+
+&lt;!-- h2 is for major sections --&gt;
+&lt;h2&gt;This is a Section Heading (H2)&lt;/h2&gt;
+
+&lt;!-- h3 is for subsections within h2 sections --&gt;
+&lt;h3&gt;This is a Subsection Heading (H3)&lt;/h3&gt;
+
+&lt;!-- h4 through h6 are for deeper levels of organization --&gt;
+&lt;h4&gt;This is an H4 Heading&lt;/h4&gt;
+&lt;h5&gt;This is an H5 Heading&lt;/h5&gt;
+&lt;h6&gt;This is the Smallest Heading (H6)&lt;/h6&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <h1>This is a Main Heading (H1)</h1>
+        <h2>This is a Section Heading (H2)</h2>
+        <h3>This is a Subsection Heading (H3)</h3>
+        <h4>This is an H4 Heading</h4>
+        <h5>This is an H5 Heading</h5>
+        <h6>This is the Smallest Heading (H6)</h6>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Practical Blog Structure</h3>
+        <p>Here's how you might structure a blog post about your favorite game. Notice the logical hierarchy:</p>
+        <pre><code>&lt;!-- Main title of the entire blog post --&gt;
+&lt;h1&gt;My Review of Minecraft&lt;/h1&gt;
+
+&lt;!-- First major section --&gt;
+&lt;h2&gt;What is Minecraft?&lt;/h2&gt;
+&lt;p&gt;Minecraft is a sandbox game where you can build anything...&lt;/p&gt;
+
+&lt;!-- Second major section --&gt;
+&lt;h2&gt;Why I Love It&lt;/h2&gt;
+
+&lt;!-- Subsection within "Why I Love It" --&gt;
+&lt;h3&gt;Creative Building&lt;/h3&gt;
+&lt;p&gt;You can create amazing structures...&lt;/p&gt;
+
+&lt;!-- Another subsection --&gt;
+&lt;h3&gt;Playing with Friends&lt;/h3&gt;
+&lt;p&gt;Multiplayer mode is awesome...&lt;/p&gt;
+
+&lt;!-- Third major section --&gt;
+&lt;h2&gt;Final Thoughts&lt;/h2&gt;
+&lt;p&gt;Overall, I give it 5 stars!&lt;/p&gt;</code></pre>
+        
+        <p><strong>The Hierarchy Rule:</strong> Think of headings like an outline. Your h1 is the title, h2s are main points, h3s are supporting details under those points.</p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Styled Headings with Classes</h3>
+        <p>You can style headings with CSS to make them really pop! Here's a creative example:</p>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;style&gt;
+  /* Custom style for a featured heading */
+  .feature-heading {
+    color: #3498db;
+    text-align: center;
+    font-size: 48px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin: 40px 0;
+  }
+  
+  /* Style for section headings with icons */
+  .section-heading {
+    background: linear-gradient(to right, #27ae60, #2ecc71);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+&lt;/style&gt;
+
+&lt;!-- Apply the custom styles to headings --&gt;
+&lt;h1 class="feature-heading"&gt;🎨 Welcome to My Art Gallery&lt;/h1&gt;
+
+&lt;h2 class="section-heading"&gt;📸 Photography Section&lt;/h2&gt;
+&lt;p&gt;Check out my latest photos...&lt;/p&gt;
+
+&lt;h2 class="section-heading"&gt;🖌️ Digital Art Section&lt;/h2&gt;
+&lt;p&gt;Here are my digital paintings...&lt;/p&gt;</code></pre>
+        
+        <p><strong>Pro Tip:</strong> While you can't change the semantic level (h1 is always most important), you CAN change how headings look with CSS!</p>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create a "My Hobbies" page!</strong></p>
+        <ul>
+            <li>Use an <code>&lt;h1&gt;</code> for the main title "My Hobbies"</li>
+            <li>Use <code>&lt;h2&gt;</code> tags for 3 different hobbies (like "Gaming", "Sports", "Reading")</li>
+            <li>Under each hobby, use <code>&lt;h3&gt;</code> tags for specific details (like "Favorite Games" under "Gaming")</li>
+            <li>Add some paragraph text under each heading</li>
+            <li>BONUS: Try styling one heading with a fun color or background!</li>
+        </ul>
+        <p><em>Remember: Proper heading hierarchy makes your page easy to read and navigate!</em></p>
+    </div>
+</body>
+</html>

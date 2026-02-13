@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Responsive Design - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Responsive Design</h1>
+    
+    <div class="intro-text">
+        <p>Responsive design makes your website look great on ALL devices - phones, tablets, laptops, and desktops! Your site automatically adapts to different screen sizes.</p>
+        <p><strong>Key concept:</strong> One website that works perfectly everywhere! 📱💻🖥️</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Viewport and Basic Responsive Setup</h3>
+        <p>The foundation of responsive design starts with the viewport meta tag:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;!-- ESSENTIAL: Viewport meta tag for responsive design --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  
+  &lt;title&gt;Responsive Website&lt;/title&gt;
+  
+  &lt;style&gt;
+    /* Box-sizing makes width calculations easier */
+    * {
+      box-sizing: border-box;
+    }
+    
+    /* Responsive images - never larger than container */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Responsive text with relative units */
+    body {
+      font-size: 16px;  /* Base font size */
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    h1 {
+      font-size: 2rem;  /* 2 times base size (32px) */
+    }
+    
+    h2 {
+      font-size: 1.5rem;  /* 1.5 times base (24px) */
+    }
+    
+    /* Container with max-width for large screens */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;Responsive Website&lt;/h1&gt;
+    &lt;p&gt;This website adapts to any screen size!&lt;/p&gt;
+    
+    &lt;!-- Responsive image --&gt;
+    &lt;img src="large-image.jpg" alt="Responsive Image"&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Viewport meta tag explained --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;!--
+  width=device-width: Set width to screen width
+  initial-scale=1.0: No zoom on page load
+  user-scalable=yes: Allow zooming (default, accessible)
+--&gt;</code></pre>
+        
+        <p><strong>Responsive Fundamentals:</strong></p>
+        <ul>
+            <li>✅ <strong>Viewport meta tag:</strong> Must include in every page</li>
+            <li>✅ <strong>Relative units:</strong> Use %, rem, em instead of fixed px</li>
+            <li>✅ <strong>max-width:</strong> Prevents content from getting too wide</li>
+            <li>✅ <strong>Responsive images:</strong> <code>max-width: 100%</code></li>
+            <li>✅ <strong>box-sizing:</strong> Makes width calculations predictable</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Media Queries for Different Devices</h3>
+        <p>Media queries apply different styles based on screen size:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Media Queries Example&lt;/title&gt;
+  &lt;style&gt;
+    /* Default styles (mobile first approach) */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #ffebee;
+    }
+    
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;  /* 1 column on mobile */
+      gap: 20px;
+    }
+    
+    .box {
+      background-color: #3498db;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 5px;
+    }
+    
+    /* Tablets (width 768px and up) */
+    @media (min-width: 768px) {
+      body {
+        background-color: #e8f5e9;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr 1fr;  /* 2 columns */
+      }
+      
+      .container::before {
+        content: "📱 Tablet View (768px+)";
+        display: block;
+        background-color: #2ecc71;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        margin: -20px -20px 20px -20px;
+        border-radius: 5px 5px 0 0;
+      }
+    }
+    
+    /* Laptops/Desktops (width 1024px and up) */
+    @media (min-width: 1024px) {
+      body {
+        background-color: #e3f2fd;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr 1fr 1fr;  /* 3 columns */
+      }
+      
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      .container::before {
+        content: "💻 Desktop View (1024px+)";
+        background-color: #3498db;
+      }
+    }
+    
+    /* Large desktops (width 1440px and up) */
+    @media (min-width: 1440px) {
+      body {
+        background-color: #f3e5f5;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(4, 1fr);  /* 4 columns */
+      }
+      
+      .container::before {
+        content: "🖥️ Large Desktop (1440px+)";
+        background-color: #9b59b6;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background-color: white;
+      }
+      .box {
+        break-inside: avoid;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;Responsive Grid&lt;/h1&gt;
+    &lt;p&gt;Resize your browser to see the layout change!&lt;/p&gt;
+    
+    &lt;div class="grid"&gt;
+      &lt;div class="box"&gt;Box 1&lt;/div&gt;
+      &lt;div class="box"&gt;Box 2&lt;/div&gt;
+      &lt;div class="box"&gt;Box 3&lt;/div&gt;
+      &lt;div class="box"&gt;Box 4&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Common breakpoints --&gt;
+&lt;style&gt;
+  /* Mobile: Default (0-767px) */
+  
+  /* Tablet: 768px and up */
+  @media (min-width: 768px) { }
+  
+  /* Desktop: 1024px and up */
+  @media (min-width: 1024px) { }
+  
+  /* Large Desktop: 1440px and up */
+  @media (min-width: 1440px) { }
+  
+  /* Ultra-wide: 1920px and up */
+  @media (min-width: 1920px) { }
+&lt;/style&gt;</code></pre>
+        
+        <p><strong>Media Query Syntax:</strong></p>
+        <ul>
+            <li><code>@media (min-width: 768px)</code> - 768px and larger</li>
+            <li><code>@media (max-width: 767px)</code> - 767px and smaller</li>
+            <li><code>@media (min-width: 768px) and (max-width: 1023px)</code> - Between sizes</li>
+            <li><code>@media (orientation: landscape)</code> - Landscape mode</li>
+            <li><code>@media (orientation: portrait)</code> - Portrait mode</li>
+            <li><code>@media print</code> - Printing styles</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Responsive Techniques</h3>
+        <p>Modern responsive design patterns and techniques:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Advanced Responsive&lt;/title&gt;
+  &lt;style&gt;
+    /* Responsive typography with clamp() */
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      /* min: 1.5rem, preferred: 5% of viewport, max: 3rem */
+    }
+    
+    p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+    
+    /* Responsive spacing */
+    .section {
+      padding: clamp(1rem, 5vw, 4rem);
+    }
+    
+    /* Responsive grid (auto-fit) */
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    /* Container queries (newer feature) */
+    .card-container {
+      container-type: inline-size;
+    }
+    
+    @container (min-width: 400px) {
+      .card {
+        display: flex;
+        gap: 20px;
+      }
+    }
+    
+    /* Responsive navigation */
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+    
+    /* Hide/show elements responsively */
+    .mobile-only {
+      display: block;
+    }
+    
+    .desktop-only {
+      display: none;
+    }
+    
+    @media (min-width: 768px) {
+      .mobile-only {
+        display: none;
+      }
+      
+      .desktop-only {
+        display: block;
+      }
+    }
+    
+    /* Responsive table (becomes cards on mobile) */
+    @media (max-width: 767px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      
+      thead tr {
+        display: none;  /* Hide headers on mobile */
+      }
+      
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+      }
+      
+      td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+      }
+      
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Responsive navigation --&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  
+  &lt;!-- Auto-fitting grid --&gt;
+  &lt;div class="auto-grid"&gt;
+    &lt;div class="card"&gt;Card 1&lt;/div&gt;
+    &lt;div class="card"&gt;Card 2&lt;/div&gt;
+    &lt;div class="card"&gt;Card 3&lt;/div&gt;
+    &lt;div class="card"&gt;Card 4&lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Content shown/hidden by device --&gt;
+  &lt;div class="mobile-only"&gt;
+    &lt;p&gt;📱 You're on mobile! Tap the menu icon.&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="desktop-only"&gt;
+    &lt;p&gt;💻 Welcome desktop user! Full menu available above.&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Responsive table --&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Email&lt;/th&gt;
+        &lt;th&gt;Role&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td data-label="Name"&gt;John Doe&lt;/td&gt;
+        &lt;td data-label="Email"&gt;john@example.com&lt;/td&gt;
+        &lt;td data-label="Role"&gt;Developer&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td data-label="Name"&gt;Jane Smith&lt;/td&gt;
+        &lt;td data-label="Email"&gt;jane@example.com&lt;/td&gt;
+        &lt;td data-label="Role"&gt;Designer&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Responsive images with srcset --&gt;
+&lt;img src="image-800.jpg"
+     srcset="image-400.jpg 400w,
+             image-800.jpg 800w,
+             image-1200.jpg 1200w"
+     sizes="(max-width: 600px) 400px,
+            (max-width: 1000px) 800px,
+            1200px"
+     alt="Responsive image"&gt;
+
+&lt;!-- Picture element for art direction --&gt;
+&lt;picture&gt;
+  &lt;source media="(min-width: 1024px)" srcset="desktop-image.jpg"&gt;
+  &lt;source media="(min-width: 768px)" srcset="tablet-image.jpg"&gt;
+  &lt;img src="mobile-image.jpg" alt="Responsive with different crops"&gt;
+&lt;/picture&gt;</code></pre>
+        
+        <p><strong>Advanced Responsive Tools:</strong></p>
+        <ul>
+            <li>🎯 <strong>clamp():</strong> Responsive sizing between min/max values</li>
+            <li>📐 <strong>auto-fit/auto-fill:</strong> Self-adjusting grids</li>
+            <li>🖼️ <strong>srcset:</strong> Different images for different sizes</li>
+            <li>📦 <strong>Container queries:</strong> Responsive based on parent size</li>
+            <li>🔄 <strong>Flexbox wrap:</strong> Auto-wrapping layouts</li>
+            <li>👁️ <strong>Visibility toggling:</strong> Show/hide content by device</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build a fully responsive website!</strong></p>
+        <ul>
+            <li>Add the viewport meta tag to all your HTML pages</li>
+            <li>Create a page that shows 1 column on mobile, 2 on tablet, 3 on desktop</li>
+            <li>Make all images responsive with max-width: 100%</li>
+            <li>Build a navigation that stacks vertically on mobile, horizontally on desktop</li>
+            <li>Use media queries to change colors at different screen sizes</li>
+            <li>BONUS: Create a complete responsive portfolio with header, project grid, and footer that adapts to ALL devices!</li>
+        </ul>
+        <p><em>Test tip: Use browser DevTools (F12) to test different screen sizes!</em></p>
+    </div>
+</body>
+</html>

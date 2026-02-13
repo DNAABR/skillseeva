@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form Attributes - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Form Attributes</h1>
+    
+    <div class="intro-text">
+        <p>Form attributes control how forms behave and how data is submitted! They determine where data goes, how it's sent, whether it's validated, and much more.</p>
+        <p><strong>Master these attributes</strong> to create powerful, user-friendly forms!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Core Form Attributes</h3>
+        <p>Essential attributes for &lt;form&gt; and &lt;input&gt; elements:</p>
+        <pre><code>&lt;!-- Form element attributes --&gt;
+&lt;form action="/submit-form" 
+      method="POST" 
+      name="registration-form" 
+      id="reg-form"
+      target="_blank"
+      autocomplete="on"
+      novalidate&gt;
+  
+  &lt;!-- action: Where to send form data --&gt;
+  &lt;!-- method: GET or POST --&gt;
+  &lt;!-- name: Form identifier --&gt;
+  &lt;!-- id: Unique identifier for JavaScript/CSS --&gt;
+  &lt;!-- target: Where to display response (_blank, _self, _parent, _top) --&gt;
+  &lt;!-- autocomplete: on/off for browser autocomplete --&gt;
+  &lt;!-- novalidate: Disable browser validation --&gt;
+  
+  &lt;!-- Input attributes --&gt;
+  &lt;label for="username"&gt;Username:&lt;/label&gt;
+  &lt;input type="text" 
+         id="username" 
+         name="username" 
+         value="JohnDoe" 
+         placeholder="Enter username" 
+         required 
+         readonly 
+         disabled
+         autofocus
+         autocomplete="username"
+         maxlength="20"
+         minlength="3"
+         size="30"&gt;
+  
+  &lt;!-- Input attribute explanations: --&gt;
+  &lt;!-- type: Input type (text, email, password, etc.) --&gt;
+  &lt;!-- id: Unique identifier --&gt;
+  &lt;!-- name: Field name  (sent to server) --&gt;
+  &lt;!-- value: Default/current value --&gt;
+  &lt;!-- placeholder: Hint text --&gt;
+  &lt;!-- required: Field must be filled --&gt;
+  &lt;!-- readonly: Can't be changed (but submitted) --&gt;
+  &lt;!-- disabled: Can't be changed (NOT submitted) --&gt;
+  &lt;!-- autofocus: Auto-focus on page load --&gt;
+  &lt;!-- autocomplete: Autocomplete hint --&gt;
+  &lt;!-- maxlength: Maximum characters --&gt;
+  &lt;!-- minlength: Minimum characters --&gt;
+  &lt;!-- size: Visible width --&gt;
+  
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- GET vs POST method examples --&gt;
+
+&lt;!-- GET: Data in URL (visible, bookmarkable) --&gt;
+&lt;form action="/search" method="GET"&gt;
+  &lt;input type="search" name="q" placeholder="Search..."&gt;
+  &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- Submits to: website.com/search?q=keyword --&gt;
+
+&lt;!-- POST: Data in request body (not visible, secure) --&gt;
+&lt;form action="/login" method="POST"&gt;
+  &lt;input type="email" name="email" required&gt;
+  &lt;input type="password" name="password" required&gt;
+  &lt;button type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- Data sent securely in HTTP request body --&gt;</code></pre>
+        
+        <p><strong>Form Attributes Summary:</strong></p>
+        <ul>
+            <li><code>action="/url"</code> - Where to send form data</li>
+            <li><code>method="GET|POST"</code> - How to send data</li>
+            <li><code>name="formName"</code> - Form identifier</li>
+            <li><code>target="_blank"</code> - Where to show response</li>
+            <li><code>autocomplete="on|off"</code> - Browser autocomplete</li>
+            <li><code>novalidate</code> - Skip browser validation</li>
+            <li><code>enctype</code> - Encoding type (for file uploads)</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Input Validation Attributes</h3>
+        <p>Control and validate user input with HTML5 attributes:</p>
+        <pre><code>&lt;form&gt;
+  &lt;h3&gt;Validation Attributes Demo&lt;/h3&gt;
+  
+  &lt;!-- Required field --&gt;
+  &lt;label for="name"&gt;Name (required):&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Min and max length --&gt;
+  &lt;label for="password"&gt;Password (8-20 characters):&lt;/label&gt;
+  &lt;input type="password" 
+         id="password" 
+         name="password" 
+         minlength="8" 
+         maxlength="20" 
+         required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Number range --&gt;
+  &lt;label for="age"&gt;Age (13-120):&lt;/label&gt;
+  &lt;input type="number" 
+         id="age" 
+         name="age" 
+         min="13" 
+         max="120" 
+         step="1" 
+         required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Pattern validation (regex) --&gt;
+  &lt;label for="phone"&gt;Phone (format: 123-456-7890):&lt;/label&gt;
+  &lt;input type="tel" 
+         id="phone" 
+         name="phone" 
+         pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" 
+         placeholder="123-456-7890" 
+         title="Format: 123-456-7890"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Email validation (built-in) --&gt;
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" 
+         id="email" 
+         name="email" 
+         required 
+         title="Enter a valid email address"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- URL validation --&gt;
+  &lt;label for="website"&gt;Website:&lt;/label&gt;
+  &lt;input type="url" 
+         id="website" 
+         name="website" 
+         placeholder="https://example.com"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Pattern for username (alphanumeric) --&gt;
+  &lt;label for="username"&gt;Username (letters and numbers only):&lt;/label&gt;
+  &lt;input type="text" 
+         id="username" 
+         name="username" 
+         pattern="[A-Za-z0-9]+" 
+         title="Letters and numbers only"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Pattern for zip code --&gt;
+  &lt;label for="zip"&gt;ZIP Code (5 digits):&lt;/label&gt;
+  &lt;input type="text" 
+         id="zip" 
+         name="zip" 
+         pattern="[0-9]{5}" 
+         title="5-digit ZIP code"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- File upload with restrictions --&gt;
+  &lt;label for="photo"&gt;Profile Photo (JPG/PNG only):&lt;/label&gt;
+  &lt;input type="file" 
+         id="photo" 
+         name="photo" 
+         accept="image/jpeg, image/png" 
+         required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Multiple file upload --&gt;
+  &lt;label for="documents"&gt;Upload Documents (multiple):&lt;/label&gt;
+  &lt;input type="file" 
+         id="documents" 
+         name="documents" 
+         accept=".pdf,.doc,.docx" 
+         multiple&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Common regex patterns --&gt;
+&lt;!--
+  Phone (US): pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+  ZIP Code: pattern="[0-9]{5}"
+  Username (alphanumeric): pattern="[A-Za-z0-9]+"
+  Only letters: pattern="[A-Za-z]+"
+  Credit card: pattern="[0-9]{13,16}"
+  Hex color: pattern="#[0-9A-Fa-f]{6}"
+--&gt;</code></pre>
+        
+        <p><strong>Validation Attributes:</strong></p>
+        <ul>
+            <li><code>required</code> - Field must be filled</li>
+            <li><code>minlength/maxlength</code> - String length range</li>
+            <li><code>min/max</code> - Number range</li>
+            <li><code>pattern="regex"</code> - Custom pattern matching</li>
+            <li><code>type="email|url|tel"</code> - Built-in validation</li>
+            <li><code>accept=".pdf,.jpg"</code> - File type restrictions</li>
+            <li><code>multiple</code> - Allow multiple files/selections</li>
+            <li><code>title="message"</code> - Custom error message hint</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Form Attributes</h3>
+        <p>Special attributes for enhanced functionality:</p>
+        <pre><code>&lt;!-- Form with autocomplete hints --&gt;
+&lt;form action="/checkout" method="POST" autocomplete="on"&gt;
+  &lt;h3&gt;Shipping Information&lt;/h3&gt;
+  
+  &lt;!-- Autocomplete attributes help browsers suggest values --&gt;
+  &lt;label for="fname"&gt;First Name:&lt;/label&gt;
+  &lt;input type="text" id="fname" name="fname" autocomplete="given-name"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="lname"&gt;Last Name:&lt;/label&gt;
+  &lt;input type="text" id="lname" name="lname" autocomplete="family-name"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" autocomplete="email"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="tel"&gt;Phone:&lt;/label&gt;
+  &lt;input type="tel" id="tel" name="tel" autocomplete="tel"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="address"&gt;Street Address:&lt;/label&gt;
+  &lt;input type="text" id="address" name="address" autocomplete="street-address"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="city"&gt;City:&lt;/label&gt;
+  &lt;input type="text" id="city" name="city" autocomplete="address-level2"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="state"&gt;State:&lt;/label&gt;
+  &lt;input type="text" id="state" name="state" autocomplete="address-level1"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="zip"&gt;ZIP:&lt;/label&gt;
+  &lt;input type="text" id="zip" name="zip" autocomplete="postal-code"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;label for="country"&gt;Country:&lt;/label&gt;
+  &lt;input type="text" id="country" name="country" autocomplete="country-name"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;button type="submit"&gt;Place Order&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Input with datalist for suggestions --&gt;
+&lt;form&gt;
+  &lt;label for="browser"&gt;Choose your browser:&lt;/label&gt;
+  &lt;input list="browsers" id="browser" name="browser"&gt;
+  &lt;datalist id="browsers"&gt;
+    &lt;option value="Chrome"&gt;
+    &lt;option value="Firefox"&gt;
+    &lt;option value="Safari"&gt;
+    &lt;option value="Edge"&gt;
+    &lt;option value="Opera"&gt;
+  &lt;/datalist&gt;
+&lt;/form&gt;
+
+&lt;!-- Form with custom validation message --&gt;
+&lt;form&gt;
+  &lt;input type="email" 
+         id="custom-email" 
+         name="email" 
+         required 
+         oninvalid="this.setCustomValidity('Please enter a valid email address like: user@example.com')"
+         oninput="this.setCustomValidity('')"&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Input with form attribute (input outside form) --&gt;
+&lt;form id="payment-form" action="/payment" method="POST"&gt;
+  &lt;label for="amount"&gt;Amount:&lt;/label&gt;
+  &lt;input type="number" id="amount" name="amount"&gt;
+&lt;/form&gt;
+
+&lt;!-- This input is OUTSIDE the form but belongs to it --&gt;
+&lt;label for="card-number"&gt;Card Number:&lt;/label&gt;
+&lt;input type="text" 
+       id="card-number" 
+       name="card" 
+       form="payment-form" 
+       pattern="[0-9]{16}" 
+       required&gt;
+
+&lt;!-- Submit button outside form --&gt;
+&lt;button type="submit" form="payment-form"&gt;Pay Now&lt;/button&gt;
+
+&lt;!-- Input modes for mobile keyboards --&gt;
+&lt;form&gt;
+  &lt;!-- Numeric keyboard --&gt;
+  &lt;label for="credit-card"&gt;Credit Card:&lt;/label&gt;
+  &lt;input type="text" 
+         id="credit-card" 
+         name="credit-card" 
+         inputmode="numeric" 
+         pattern="[0-9]*"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Email keyboard with @ symbol --&gt;
+  &lt;label for="user-email"&gt;Email:&lt;/label&gt;
+  &lt;input type="text" 
+         id="user-email" 
+         name="email" 
+         inputmode="email"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- URL keyboard with .com button --&gt;
+  &lt;label for="website"&gt;Website:&lt;/label&gt;
+  &lt;input type="text" 
+         id="website" 
+         name="website" 
+         inputmode="url"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Tel keyboard with number pad --&gt;
+  &lt;label for="phone-num"&gt;Phone:&lt;/label&gt;
+  &lt;input type="text" 
+         id="phone-num" 
+         name="phone" 
+         inputmode="tel"&gt;
+&lt;/form&gt;
+
+&lt;!-- Readonly vs Disabled --&gt;
+&lt;form&gt;
+  &lt;!-- Readonly: Value IS submitted, can be focused --&gt;
+  &lt;label for="user-id"&gt;User ID (readonly):&lt;/label&gt;
+  &lt;input type="text" id="user-id" name="user-id" value="12345" readonly&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Disabled: Value NOT submitted, can't be focused --&gt;
+  &lt;label for="status"&gt;Status (disabled):&lt;/label&gt;
+  &lt;input type="text" id="status" name="status" value="Inactive" disabled&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        
+        <p><strong>Autocomplete Values:</strong></p>
+        <ul>
+            <li><code>name</code> - Full name</li>
+            <li><code>given-name</code> - First name</li>
+            <li><code>family-name</code> - Last name</li>
+            <li><code>email</code> - Email address</li>
+            <li><code>tel</code> - Phone number</li>
+            <li><code>street-address</code> - Street address</li>
+            <li><code>postal-code</code> - ZIP/postal code</li>
+            <li><code>cc-number</code> - Credit card number</li>
+            <li><code>cc-exp</code> - Credit card expiry</li>
+        </ul>
+        
+        <p><strong>Input Modes (Mobile Keyboards):</strong></p>
+        <ul>
+            <li><code>inputmode="numeric"</code> - Number pad</li>
+            <li><code>inputmode="tel"</code> - Phone keypad</li>
+            <li><code>inputmode="email"</code> - Email keyboard</li>
+            <li><code>inputmode="url"</code> - URL keyboard</li>
+            <li><code>inputmode="decimal"</code> - Decimal number pad</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Master form attributes!</strong></p>
+        <ul>
+            <li>Create a registration form with required, minlength, and maxlength attributes</li>
+            <li>Build a form with pattern validation for phone, ZIP code, and email</li>
+            <li>Add autocomplete attributes to a checkout form (name, address, email, phone)</li>
+            <li>Create a file upload form that only accepts images (JPG, PNG)</li>
+            <li>Build a form with inputs outside the &lt;form&gt; tag using form="id" attribute</li>
+            <li>BONUS: Create a complete e-commerce checkout form with ALL validation attributes, autocomplete hints, and custom error messages!</li>
+        </ul>
+        <p><em>Pro tip: Test your forms on mobile devices to see how inputmode affects keyboards!</em></p>
+    </div>
+</body>
+</html>

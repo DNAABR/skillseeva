@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Web APIs - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-left: 5px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 15px;
+        }
+        .api-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .api-card h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Web APIs</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Web APIs?</strong></p>
+        <p>Web APIs (Application Programming Interfaces) are built-in browser features that let your HTML pages interact with the device, browser, and external services.</p>
+        <p>APIs add <strong>superpowers</strong> to your websites!</p>
+    </div>
+
+    <h2>What Can Web APIs Do?</h2>
+    <p>Web APIs allow your webpage to:</p>
+    <ul>
+        <li>Get the user's location (Geolocation API)</li>
+        <li>Store data in the browser (Web Storage API)</li>
+        <li>Draw graphics (Canvas API)</li>
+        <li>Play audio and video (Media APIs)</li>
+        <li>Enable drag and drop (Drag and Drop API)</li>
+        <li>Send/receive real-time data (WebSockets, SSE)</li>
+    </ul>
+
+    <!-- Example 1: Common Web APIs Overview -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Popular HTML5 Web APIs</div>
+        <div class="explanation">
+            <p>Here are the most useful Web APIs for beginners:</p>
+        </div>
+        <div class="api-grid">
+            <div class="api-card">
+                <h3>📍 Geolocation API</h3>
+                <p>Get user's location (latitude/longitude)</p>
+                <code>navigator.geolocation</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>💾 Web Storage API</h3>
+                <p>Store data in browser (localStorage/sessionStorage)</p>
+                <code>localStorage.setItem()</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>🎨 Canvas API</h3>
+                <p>Draw graphics, charts, animations</p>
+                <code>&lt;canvas&gt;</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>🎵 Web Audio API</h3>
+                <p>Process and synthesize audio</p>
+                <code>AudioContext</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>👆 Drag and Drop API</h3>
+                <p>Make elements draggable</p>
+                <code>draggable="true"</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>⚙️ Web Workers API</h3>
+                <p>Run JavaScript in background</p>
+                <code>new Worker()</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>📡 Fetch API</h3>
+                <p>Make HTTP requests to servers</p>
+                <code>fetch()</code>
+            </div>
+            
+            <div class="api-card">
+                <h3>🔔 Notification API</h3>
+                <p>Show desktop notifications</p>
+                <code>new Notification()</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example 2: Simple API Examples -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Using Web APIs in HTML</div>
+        <div class="explanation">
+            <p>Here's how to access different APIs with JavaScript:</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Web APIs Demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h2&gt;Web APIs Examples&lt;/h2&gt;
+  
+  &lt;!-- Geolocation API Example --&gt;
+  &lt;button onclick="getLocation()"&gt;Get My Location&lt;/button&gt;
+  &lt;p id="location"&gt;&lt;/p&gt;
+  
+  &lt;script&gt;
+    function getLocation() {
+      if (navigator.geolocation) {  // Check if API is available
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        document.getElementById("location").innerHTML = 
+          "Geolocation not supported";
+      }
+    }
+    
+    function showPosition(position) {
+      document.getElementById("location").innerHTML = 
+        "Latitude: " + position.coords.latitude + 
+        "&lt;br&gt;Longitude: " + position.coords.longitude;
+    }
+  &lt;/script&gt;
+  
+  &lt;hr&gt;
+  
+  &lt;!-- Web Storage API Example --&gt;
+  &lt;button onclick="saveName()"&gt;Save Name&lt;/button&gt;
+  &lt;button onclick="loadName()"&gt;Load Name&lt;/button&gt;
+  &lt;p id="output"&gt;&lt;/p&gt;
+  
+  &lt;script&gt;
+    function saveName() {
+      // Store data in browser
+      localStorage.setItem("username", "Ali");
+      alert("Name saved!");
+    }
+    
+    function loadName() {
+      // Retrieve data from browser
+      let name = localStorage.getItem("username");
+      document.getElementById("output").innerHTML = 
+        "Stored name: " + name;
+    }
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: API Feature Detection -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Checking API Support</div>
+        <div class="explanation">
+            <p>Always check if an API is supported before using it:</p>
+        </div>
+        <pre><code>&lt;script&gt;
+  // Check if Geolocation is supported
+  if ("geolocation" in navigator) {
+    console.log("Geolocation available");
+  } else {
+    console.log("Geolocation NOT available");
+  }
+  
+  // Check if LocalStorage is supported
+  if (typeof(Storage) !== "undefined") {
+    console.log("LocalStorage available");
+  } else {
+    console.log("LocalStorage NOT available");
+  }
+  
+  // Check if Notifications are supported
+  if ("Notification" in window) {
+    console.log("Notifications available");
+  } else {
+    console.log("Notifications NOT available");
+  }
+  
+  // Check if Service Workers are supported
+  if ("serviceWorker" in navigator) {
+    console.log("Service Workers available");
+  } else {
+    console.log("Service Workers NOT available");
+  }
+  
+  // Display results on page
+  function checkAPIs() {
+    let results = document.getElementById("results");
+    results.innerHTML = "&lt;h3&gt;API Support:&lt;/h3&gt;";
+    
+    results.innerHTML += "Geolocation: " + 
+      ("geolocation" in navigator ? "✅" : "❌") + "&lt;br&gt;";
+    
+    results.innerHTML += "LocalStorage: " + 
+      (typeof(Storage) !== "undefined" ? "✅" : "❌") + "&lt;br&gt;";
+    
+    results.innerHTML += "Notifications: " + 
+      ("Notification" in window ? "✅" : "❌") + "&lt;br&gt;";
+    
+    results.innerHTML += "Canvas: " + 
+      (!!document.createElement('canvas').getContext ? "✅" : "❌");
+  }
+&lt;/script&gt;
+
+&lt;button onclick="checkAPIs()"&gt;Check Browser API Support&lt;/button&gt;
+&lt;div id="results"&gt;&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>api_test.html</code> that demonstrates two Web APIs:</p>
+        <ol>
+            <li><strong>localStorage (Web Storage API):</strong>
+                <ul>
+                    <li>Create an input field for username</li>
+                    <li>Add a "Save" button that stores the username in localStorage</li>
+                    <li>Add a "Load" button that retrieves and displays the username</li>
+                    <li>Add a "Clear" button that removes the username from localStorage</li>
+                </ul>
+            </li>
+            <li><strong>Check API support:</strong>
+                <ul>
+                    <li>Create a function that checks if localStorage is supported</li>
+                    <li>Display a message showing if it's supported or not</li>
+                </ul>
+            </li>
+        </ol>
+        <p><em>Hint: Use <code>localStorage.setItem()</code>, <code>localStorage.getItem()</code>, and <code>localStorage.removeItem()</code></em></p>
+        <p><em>Test by saving a name, refreshing the page, and loading it again!</em></p>
+    </div>
+
+</body>
+</html>

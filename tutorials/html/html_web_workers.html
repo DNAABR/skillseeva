@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Web Workers - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Web Workers API</h1>
+    
+    <div class="intro-text">
+        <p>Web Workers let you run JavaScript in background threads! Perform heavy computations without freezing your webpage. Think of workers as helpers that do the hard work while your page stays smooth and responsive!</p>
+        <p><strong>Perfect for:</strong> Data processing, calculations, large file operations, and anything that takes time!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Web Worker</h3>
+        <p>Create and use a simple web worker:</p>
+        <pre><code>&lt;!-- Main HTML file --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h2&gt;Web Worker Demo&lt;/h2&gt;
+  &lt;button onclick="startWorker()"&gt;Start Worker&lt;/button&gt;
+  &lt;button onclick="stopWorker()"&gt;Stop Worker&lt;/button&gt;
+  &lt;p id="result"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    let worker;
+    
+    function startWorker() {
+      // Check if workers supported
+      if (typeof Worker !== 'undefined') {
+        // Create new worker
+        if (!worker) {
+          worker = new Worker('worker.js');
+        }
+        
+        // Listen for messages from worker
+        worker.onmessage = function(event) {
+          document.getElementById('result').textContent = event.data;
+        };
+        
+        // Send message to worker
+        worker.postMessage('Start counting!');
+        
+      } else {
+        document.getElementById('result').textContent = 
+          'Web Workers not supported in your browser';
+      }
+    }
+    
+    function stopWorker() {
+      if (worker) {
+        worker.terminate();
+        worker = undefined;
+        document.getElementById('result').textContent = 'Worker stopped';
+      }
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <p><strong>Worker file (worker.js):</strong></p>
+        <pre><code>// worker.js - This runs in the background
+
+let count = 0;
+
+// Listen for messages from main script
+self.onmessage = function(e) {
+  console.log('Worker received:', e.data);
+  
+  // Start counting
+  setInterval(function() {
+    count++;
+    // Send message back to main script
+    self.postMessage('Count: ' + count);
+  }, 1000);
+};
+
+// Alternative: addEventListener
+self.addEventListener('message', function(e) {
+  console.log('Message from main:', e.data);
+}, false);</code></pre>
+        
+        <p><strong>Inline Worker (No separate file needed):</strong></p>
+        <pre><code>&lt;script&gt;
+  // Create worker from blob (inline code)
+  const workerCode = `
+    let count = 0;
+    setInterval(() =&gt; {
+      count++;
+      self.postMessage({ count: count, timestamp: Date.now() });
+    }, 1000);
+  `;
+  
+  const blob = new Blob([workerCode], { type: 'application/javascript' });
+  const workerUrl = URL.createObjectURL(blob);
+  const worker = new Worker(workerUrl);
+  
+  worker.onmessage = function(e) {
+    console.log('Message from worker:', e.data);
+  };
+  
+  // Clean up
+  URL.revokeObjectURL(workerUrl);
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Key Points:</strong></p>
+        <ul>
+            <li>✅ Workers run in separate thread (don't block UI)</li>
+            <li>✅ No access to DOM inside workers</li>
+            <li>✅ Communicate via <code>postMessage()</code></li>
+            <li>✅ Use <code>onmessage</code> to receive data</li>
+            <li>✅ Call <code>terminate()</code> to stop worker</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Practical Applications</h3>
+        <p>Real-world uses for web workers:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .worker-demo {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .demo-section {
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 30px;
+      background-color: #ecf0f1;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+      width: 0%;
+      transition: width 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="worker-demo"&gt;
+    &lt;!-- Heavy Calculation Demo --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🔢 Heavy Calculation (Fibonacci)&lt;/h2&gt;
+      &lt;p&gt;Calculate large Fibonacci number without freezing UI&lt;/p&gt;
+      &lt;input type="number" id="fibInput" value="40" min="1" max="45" 
+             style="padding: 10px; width: 100px; border: 2px solid #ecf0f1; border-radius: 5px;"&gt;
+      &lt;button onclick="calculateFib()" 
+              style="padding: 12px 25px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Calculate
+      &lt;/button&gt;
+      &lt;button onclick="testWithoutWorker()" 
+              style="padding: 12px 25px; background-color: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;"&gt;
+        Without Worker (Freezes!)
+      &lt;/button&gt;
+      &lt;p id="fibResult" style="font-size: 18px; margin-top: 15px;"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      // Create inline worker for Fibonacci
+      const fibWorkerCode = `
+        self.onmessage = function(e) {
+          const n = e.data;
+          const result = fibonacci(n);
+          self.postMessage(result);
+        };
+        
+        function fibonacci(n) {
+          if (n &lt;= 1) return n;
+          return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+      `;
+      
+      const fibBlob = new Blob([fibWorkerCode], { type: 'application/javascript' });
+      const fibWorkerUrl = URL.createObjectURL(fibBlob);
+      let fibWorker;
+      
+      function calculateFib() {
+        const n = parseInt(document.getElementById('fibInput').value);
+        document.getElementById('fibResult').textContent = 'Calculating...';
+        
+        fibWorker = new Worker(fibWorkerUrl);
+        
+        fibWorker.onmessage = function(e) {
+          document.getElementById('fibResult').textContent = 
+            `Fibonacci(${n}) = ${e.data}`;
+          fibWorker.terminate();
+        };
+        
+        fibWorker.postMessage(n);
+      }
+      
+      function testWithoutWorker() {
+        const n = parseInt(document.getElementById('fibInput').value);
+        document.getElementById('fibResult').textContent = 'Calculating... (UI FROZEN!)';
+        
+        // This will freeze the UI
+        setTimeout(() =&gt; {
+          const result = fibonacci(n);
+          document.getElementById('fibResult').textContent = 
+            `Fibonacci(${n}) = ${result} (UI was frozen!)`;
+        }, 100);
+      }
+      
+      function fibonacci(n) {
+        if (n &lt;= 1) return n;
+        return fibonacci(n - 1) + fibonacci(n - 2);
+      }
+    &lt;/script&gt;
+    
+    &lt;!-- Image Processing --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🖼️ Image Processing&lt;/h2&gt;
+      &lt;button onclick="processImage()" 
+              style="padding: 12px 25px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Process Image
+      &lt;/button&gt;
+      &lt;div class="progress-bar" style="margin-top: 20px;"&gt;
+        &lt;div id="imageProgress" class="progress-fill"&gt;0%&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p id="imageStatus"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      const imageWorkerCode = `
+        self.onmessage = function(e) {
+          const { width, height } = e.data;
+          const totalPixels = width * height;
+          
+          for (let i = 0; i &lt; totalPixels; i++) {
+            // Simulate image processing
+            if (i % 10000 === 0) {
+              const progress = Math.floor((i / totalPixels) * 100);
+              self.postMessage({ type: 'progress', progress: progress });
+            }
+          }
+          
+          self.postMessage({ type: 'complete', message: 'Image processed!' });
+        };
+      `;
+      
+      const imageBlob = new Blob([imageWorkerCode], { type: 'application/javascript' });
+      const imageWorkerUrl = URL.createObjectURL(imageBlob);
+      
+      function processImage() {
+        const worker = new Worker(imageWorkerUrl);
+        
+        worker.onmessage = function(e) {
+          if (e.data.type === 'progress') {
+            const progressEl = document.getElementById('imageProgress');
+            progressEl.style.width = e.data.progress + '%';
+            progressEl.textContent = e.data.progress + '%';
+          } else if (e.data.type === 'complete') {
+            document.getElementById('imageStatus').textContent = e.data.message;
+            worker.terminate();
+          }
+        };
+        
+        worker.postMessage({ width: 1920, height: 1080 });
+      }
+    &lt;/script&gt;
+    
+    &lt;!-- Data Processing --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;📊 Large Dataset Processing&lt;/h2&gt;
+      &lt;button onclick="processData()" 
+              style="padding: 12px 25px; background-color: #9b59b6; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Process 100,000 Records
+      &lt;/button&gt;
+      &lt;p id="dataResult" style="margin-top: 15px;"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      const dataWorkerCode = `
+        self.onmessage = function(e) {
+          const count = e.data;
+          let sum = 0;
+          let average = 0;
+          
+          // Generate and process data
+          const data = [];
+          for (let i = 0; i &lt; count; i++) {
+            const value = Math.random() * 100;
+            data.push(value);
+            sum += value;
+          }
+          
+          average = sum / count;
+          const max = Math.max(...data);
+          const min = Math.min(...data);
+          
+          self.postMessage({
+            count: count,
+            sum: sum.toFixed(2),
+            average: average.toFixed(2),
+            max: max.toFixed(2),
+            min: min.toFixed(2)
+          });
+        };
+      `;
+      
+      const dataBlob = new Blob([dataWorkerCode], { type: 'application/javascript' });
+      const dataWorkerUrl = URL.createObjectURL(dataBlob);
+      
+      function processData() {
+        document.getElementById('dataResult').textContent = 'Processing...';
+        
+        const worker = new Worker(dataWorkerUrl);
+        
+        const startTime = performance.now();
+        
+        worker.onmessage = function(e) {
+          const endTime = performance.now();
+          const duration = (endTime - startTime).toFixed(2);
+          
+          document.getElementById('dataResult').innerHTML = `
+            &lt;strong&gt;Results:&lt;/strong&gt;&lt;br&gt;
+            Records Processed: ${e.data.count}&lt;br&gt;
+            Sum: ${e.data.sum}&lt;br&gt;
+            Average: ${e.data.average}&lt;br&gt;
+            Max: ${e.data.max}&lt;br&gt;
+            Min: ${e.data.min}&lt;br&gt;
+            &lt;em&gt;Processing time: ${duration}ms&lt;/em&gt;
+          `;
+          
+          worker.terminate();
+        };
+        
+        worker.postMessage(100000);
+      }
+    &lt;/script&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Perfect Uses for Web Workers:</strong></p>
+        <ul>
+            <li>🔢 Complex mathematical calculations</li>
+            <li>🖼️ Image/video processing</li>
+            <li>📊 Large dataset analysis</li>
+            <li>🔐 Encryption/decryption</li>
+            <li>📝 Text parsing and analysis</li>
+            <li>🎮 Game physics calculations</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Worker Patterns</h3>
+        <p>Advanced techniques and error handling:</p>
+        <pre><code>&lt;!-- Error Handling --&gt;
+&lt;script&gt;
+  const worker = new Worker('worker.js');
+  
+  // Handle errors
+  worker.onerror = function(error) {
+    console.error('Worker error:', error.message);
+    console.error('At line:', error.lineno);
+    console.error('In file:', error.filename);
+  };
+  
+  worker.onmessageerror = function(error) {
+    console.error('Message error:', error);
+  };
+&lt;/script&gt;
+
+&lt;!-- Multiple Workers --&gt;
+&lt;script&gt;
+  const workers = [];
+  const numWorkers = 4; // Use multiple workers
+  
+  // Create worker pool
+  for (let i = 0; i &lt; numWorkers; i++) {
+    const worker = new Worker('worker.js');
+    worker.onmessage = handleWorkerMessage;
+    workers.push(worker);
+  }
+  
+  // Distribute work among workers
+  function distributeWork(data) {
+    const chunkSize = Math.ceil(data.length / numWorkers);
+    
+    workers.forEach((worker, index) =&gt; {
+      const start = index * chunkSize;
+      const end = start + chunkSize;
+      const chunk = data.slice(start, end);
+      
+      worker.postMessage({ id: index, data: chunk });
+    });
+  }
+  
+  function handleWorkerMessage(e) {
+    console.log(`Worker ${e.data.id} finished:`, e.data.result);
+  }
+&lt;/script&gt;
+
+&lt;!-- Shared Worker (shares between tabs) --&gt;
+&lt;script&gt;
+  // Shared worker can be accessed by multiple pages/tabs
+  const sharedWorker = new SharedWorker('shared-worker.js');
+  
+  sharedWorker.port.start();
+  
+  sharedWorker.port.onmessage = function(e) {
+    console.log('Message from shared worker:', e.data);
+  };
+  
+  sharedWorker.port.postMessage('Hello from tab 1');
+&lt;/script&gt;
+
+&lt;!-- shared-worker.js --&gt;
+&lt;script&gt;
+  // Shared worker file
+  const connections = [];
+  
+  self.onconnect = function(e) {
+    const port = e.ports[0];
+    connections.push(port);
+    
+    port.onmessage = function(event) {
+      // Broadcast to all connected ports
+      connections.forEach(conn =&gt; {
+        conn.postMessage(event.data);
+      });
+    };
+    
+    port.start();
+  };
+&lt;/script&gt;
+
+&lt;!-- Transferable Objects (for performance) --&gt;
+&lt;script&gt;
+  const buffer = new ArrayBuffer(1024);
+  
+  // Transfer ownership to worker (faster than copying)
+  worker.postMessage({ buffer: buffer }, [buffer]);
+  
+  // buffer is now empty in main thread (transferred to worker)
+  console.log(buffer.byteLength); // 0
+&lt;/script&gt;
+
+&lt;!-- Import Scripts in Worker --&gt;
+&lt;script&gt;
+  // worker.js
+  // Import external libraries
+  importScripts('library1.js', 'library2.js');
+  
+  self.onmessage = function(e) {
+    // Now can use functions from imported scripts
+    const result = libraryFunction(e.data);
+    self.postMessage(result);
+  };
+&lt;/script&gt;
+
+&lt;!-- Background Sync Pattern --&gt;
+&lt;script&gt;
+  // Main thread
+  const syncWorkerCode = `
+    let queue = [];
+    
+    self.onmessage = function(e) {
+      if (e.data.type === 'add') {
+        queue.push(e.data.item);
+        processQueue();
+      }
+    };
+    
+    function processQueue() {
+      if (queue.length === 0) return;
+      
+      const item = queue.shift();
+      
+      // Simulate API call
+      setTimeout(() =&gt; {
+        console.log('Processed:', item);
+        self.postMessage({ type: 'complete', item: item });
+        processQueue(); // Process next item
+      }, 1000);
+    }
+  `;
+  
+  const syncBlob = new Blob([syncWorkerCode], { type: 'application/javascript' });
+  const syncWorkerUrl = URL.createObjectURL(syncBlob);
+  const syncWorker = new Worker(syncWorkerUrl);
+  
+  syncWorker.onmessage = function(e) {
+    if (e.data.type === 'complete') {
+      console.log('Item synced:', e.data.item);
+    }
+  };
+  
+  // Add items to sync queue
+  syncWorker.postMessage({ type: 'add', item: 'Task 1' });
+  syncWorker.postMessage({ type: 'add', item: 'Task 2' });
+&lt;/script&gt;
+
+&lt;!-- Worker with Timeout --&gt;
+&lt;script&gt;
+  function runWorkerWithTimeout(workerUrl, data, timeout = 5000) {
+    return new Promise((resolve, reject) =&gt; {
+      const worker = new Worker(workerUrl);
+      
+      const timer = setTimeout(() =&gt; {
+        worker.terminate();
+        reject(new Error('Worker timeout'));
+      }, timeout);
+      
+      worker.onmessage = function(e) {
+        clearTimeout(timer);
+        worker.terminate();
+        resolve(e.data);
+      };
+      
+      worker.onerror = function(error) {
+        clearTimeout(timer);
+        worker.terminate();
+        reject(error);
+      };
+      
+      worker.postMessage(data);
+    });
+  }
+  
+  // Usage
+  runWorkerWithTimeout('worker.js', { task: 'process' }, 3000)
+    .then(result =&gt; console.log('Success:', result))
+    .catch(error =&gt; console.error('Error:', error));
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Worker Limitations:</strong></p>
+        <ul>
+            <li>❌ No DOM access (can't use document or window)</li>
+            <li>❌ Can't access parent page variables directly</li>
+            <li>❌ Limited API access (no localStorage, etc.)</li>
+            <li>✅ CAN use: setTimeout, fetch, WebSockets, IndexedDB</li>
+        </ul>
+        
+        <p><strong>Best Practices:</strong></p>
+        <ul>
+            <li>✅ Use workers for CPU-intensive tasks only</li>
+            <li>✅ Keep worker files small and focused</li>
+            <li>✅ Always terminate workers when done</li>
+            <li>✅ Handle errors gracefully</li>
+            <li>✅ Use transferable objects for large data</li>
+            <li>✅ Consider worker pool for multiple tasks</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Master background processing!</strong></p>
+        <ul>
+            <li>Create a worker that counts to 100 and updates UI</li>
+            <li>Build a Fibonacci calculator using web workers</li>
+            <li>Process an array of 50,000 numbers and find statistics</li>
+            <li>Create an image processor with progress bar</li>
+            <li>Build a prime number finder that runs in background</li>
+            <li>BONUS: Create a multi-threaded data processing system with 4 workers that process chunks of data in parallel and combine results!</li>
+        </ul>
+        <p><em>Remember: Web Workers keep your UI smooth by doing heavy work in the background!</em></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Media - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #f3e5f5;
+            padding: 15px;
+            border-left: 5px solid #9c27b0;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .media-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .media-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .media-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .media-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Media</h1>
+
+    <div class="intro-text">
+        <p><strong>What is HTML Media?</strong></p>
+        <p>HTML media refers to <strong>audio, video, and multimedia content</strong> that can be embedded directly into web pages.</p>
+        <p>HTML5 made it easy to add media without external plugins!</p>
+    </div>
+
+    <h2>Types of Media in HTML</h2>
+    <p>HTML supports various types of media content:</p>
+    <ul>
+        <li><strong>Audio</strong> - Music, podcasts, sound effects</li>
+        <li><strong>Video</strong> - Movies, tutorials, clips</li>
+        <li><strong>Images</strong> - Photos, graphics, icons</li>
+        <li><strong>Embedded Content</strong> - YouTube videos, maps, widgets</li>
+    </ul>
+
+    <!-- Example 1: Media File Formats -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Common Media File Formats</div>
+        <div class="explanation">
+            <p>Different browsers support different media formats. Here are the most common:</p>
+            
+            <h3>Video Formats:</h3>
+            <table class="media-table">
+                <tr>
+                    <th>Format</th>
+                    <th>Extension</th>
+                    <th>Browser Support</th>
+                </tr>
+                <tr>
+                    <td><strong>MP4</strong></td>
+                    <td>.mp4</td>
+                    <td>Excellent (all modern browsers)</td>
+                </tr>
+                <tr>
+                    <td><strong>WebM</strong></td>
+                    <td>.webm</td>
+                    <td>Good (Chrome, Firefox, Edge)</td>
+                </tr>
+                <tr>
+                    <td><strong>Ogg</strong></td>
+                    <td>.ogg, .ogv</td>
+                    <td>Good (Firefox, Chrome)</td>
+                </tr>
+            </table>
+
+            <h3>Audio Formats:</h3>
+            <table class="media-table">
+                <tr>
+                    <th>Format</th>
+                    <th>Extension</th>
+                    <th>Browser Support</th>
+                </tr>
+                <tr>
+                    <td><strong>MP3</strong></td>
+                    <td>.mp3</td>
+                    <td>Excellent (all browsers)</td>
+                </tr>
+                <tr>
+                    <td><strong>WAV</strong></td>
+                    <td>.wav</td>
+                    <td>Good (most browsers)</td>
+                </tr>
+                <tr>
+                    <td><strong>Ogg</strong></td>
+                    <td>.ogg</td>
+                    <td>Good (Firefox, Chrome)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Example 2: Basic Media Elements -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Basic Audio and Video Elements</div>
+        <div class="explanation">
+            <p>HTML5 provides simple tags for embedding media:</p>
+        </div>
+        <pre><code>&lt;!-- Basic video element --&gt;
+&lt;video width="640" height="360" controls&gt;
+  &lt;!-- width and height set dimensions --&gt;
+  &lt;!-- controls adds play/pause buttons --&gt;
+  
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;!-- First format option --&gt;
+  
+  &lt;source src="movie.webm" type="video/webm"&gt;
+  &lt;!-- Backup format if MP4 not supported --&gt;
+  
+  Your browser does not support video.
+  &lt;!-- Fallback message for old browsers --&gt;
+&lt;/video&gt;
+
+&lt;!-- Basic audio element --&gt;
+&lt;audio controls&gt;
+  &lt;!-- controls shows play/pause buttons --&gt;
+  
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  &lt;!-- MP3 audio file --&gt;
+  
+  &lt;source src="song.ogg" type="audio/ogg"&gt;
+  &lt;!-- Backup OGG format --&gt;
+  
+  Your browser does not support audio.
+&lt;/audio&gt;
+
+&lt;!-- Video with more options --&gt;
+&lt;video width="100%" controls autoplay muted loop poster="thumbnail.jpg"&gt;
+  &lt;!-- autoplay = starts automatically --&gt;
+  &lt;!-- muted = no sound (required for autoplay) --&gt;
+  &lt;!-- loop = repeats forever --&gt;
+  &lt;!-- poster = thumbnail before playing --&gt;
+  
+  &lt;source src="background.mp4" type="video/mp4"&gt;
+  Your browser doesn't support HTML5 video.
+&lt;/video&gt;</code></pre>
+    </div>
+
+    <!-- Example 3: Embedding External Media -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Embedding External Media (YouTube, Vimeo)</div>
+        <div class="explanation">
+            <p>Use <code>&lt;iframe&gt;</code> to embed videos from platforms like YouTube:</p>
+        </div>
+        <pre><code>&lt;!-- Embedding YouTube video --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+&lt;!-- Replace VIDEO_ID with actual YouTube video ID --&gt;
+
+&lt;!-- Embedding Vimeo video --&gt;
+&lt;iframe src="https://player.vimeo.com/video/VIDEO_ID"
+        width="640" height="360"
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Responsive video container --&gt;
+&lt;div style="position: relative; padding-bottom: 56.25%; height: 0;"&gt;
+  &lt;!-- 56.25% creates 16:9 aspect ratio --&gt;
+  
+  &lt;iframe 
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    frameborder="0"
+    allowfullscreen&gt;
+  &lt;/iframe&gt;
+  &lt;!-- Makes video responsive across all screen sizes --&gt;
+&lt;/div&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Why use iframe for YouTube?</strong></p>
+            <ul>
+                <li>✅ YouTube handles all browser compatibility</li>
+                <li>✅ No need to host large video files</li>
+                <li>✅ Built-in player controls and features</li>
+                <li>✅ Video quality adjusts automatically</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>media_page.html</code> that includes:</p>
+        <ol>
+            <li>An <code>&lt;h1&gt;</code> with "My Media Gallery"</li>
+            <li>An <code>&lt;audio&gt;</code> element with:
+                <ul>
+                    <li>Controls enabled</li>
+                    <li>At least one <code>&lt;source&gt;</code> (you can use a sample audio URL)</li>
+                    <li>Fallback text for unsupported browsers</li>
+                </ul>
+            </li>
+            <li>A <code>&lt;video&gt;</code> element with:
+                <ul>
+                    <li>Width of 640px and height of 360px</li>
+                    <li>Controls enabled</li>
+                    <li>At least one <code>&lt;source&gt;</code></li>
+                </ul>
+            </li>
+            <li>An embedded YouTube video using <code>&lt;iframe&gt;</code></li>
+        </ol>
+        <p><em>Tip: Search for "sample video URL" or "sample audio URL" to find test media files!</em></p>
+        <p><em>For YouTube: Go to any video, click Share → Embed to get the iframe code!</em></p>
+    </div>
+
+</body>
+</html>

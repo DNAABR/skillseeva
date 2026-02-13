@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML SSE (Server-Sent Events) - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Server-Sent Events (SSE)</h1>
+    
+    <div class="intro-text">
+        <p>Server-Sent Events let servers push real-time updates to your webpage! Perfect for live notifications, stock prices, news feeds, chat messages, and any data that changes frequently!</p>
+        <p><strong>One-way communication:</strong> Server sends data → Client receives (simpler than WebSockets!)</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Server-Sent Events</h3>
+        <p>Receive real-time updates from a server:</p>
+        <pre><code>&lt;!-- Client-side HTML --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h2&gt;Real-Time Server Updates&lt;/h2&gt;
+  &lt;button onclick="startSSE()"&gt;Start Listening&lt;/button&gt;
+  &lt;button onclick="stopSSE()"&gt;Stop Listening&lt;/button&gt;
+  &lt;div id="messages"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    let eventSource;
+    
+    function startSSE() {
+      // Check if browser supports SSE
+      if (typeof EventSource !== 'undefined') {
+        // Create connection to server endpoint
+        eventSource = new EventSource('sse-server.php');
+        
+        // Listen for messages
+        eventSource.onmessage = function(event) {
+          const div = document.getElementById('messages');
+          div.innerHTML += `&lt;p&gt;${event.data}&lt;/p&gt;`;
+        };
+        
+        // Handle connection opened
+        eventSource.onopen = function() {
+          console.log('Connection opened');
+        };
+        
+        // Handle errors
+        eventSource.onerror = function(error) {
+          console.error('Error occurred:', error);
+          if (eventSource.readyState === EventSource.CLOSED) {
+            console.log('Connection was closed');
+          }
+        };
+        
+      } else {
+        document.getElementById('messages').innerHTML = 
+          'Server-Sent Events not supported in your browser';
+      }
+    }
+    
+    function stopSSE() {
+      if (eventSource) {
+        eventSource.close();
+        console.log('Connection closed');
+      }
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <p><strong>Server-side PHP example (sse-server.php):</strong></p>
+        <pre><code>&lt;?php
+header('Content-Type: text/event-stream');
+header('Cache-Control: no-cache');
+
+// Send timestamp every second
+while (true) {
+    $time = date('h:i:s');
+    echo "data: The server time is: {$time}\n\n";
+    
+    // Flush output buffer
+    ob_flush();
+    flush();
+    
+    // Wait 1 second
+    sleep(1);
+}
+?&gt;</code></pre>
+
+        <p><strong>Server-side Node.js example:</strong></p>
+        <pre><code>// server.js (Node.js)
+const http = require('http');
+
+http.createServer((req, res) =&gt; {
+  if (req.url === '/events') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive'
+    });
+    
+    // Send message every second
+    setInterval(() =&gt; {
+      const data = {
+        time: new Date().toLocaleTimeString(),
+        message: 'Update from server'
+      };
+      
+      res.write(`data: ${JSON.stringify(data)}\n\n`);
+    }, 1000);
+    
+  }
+}).listen(3000);
+
+console.log('SSE server running on port 3000');</code></pre>
+        
+        <p><strong>Event Format:</strong></p>
+        <pre><code>data: This is the message content\n\n
+
+// With ID
+id: 1\n
+data: Message with ID\n\n
+
+// With event type
+event: userJoined\n
+data: John Doe\n\n
+
+// With retry time (milliseconds)
+retry: 5000\n
+data: Retry in 5 seconds if connection lost\n\n
+
+// Multiple data lines
+data: Line 1\n
+data: Line 2\n
+data: Line 3\n\n
+
+// JSON data
+data: {"user": "Alice", "age": 25}\n\n</code></pre>
+        
+        <p><strong>EventSource Properties:</strong></p>
+        <ul>
+            <li><code>readyState</code> - 0=CONNECTING, 1=OPEN, 2=CLOSED</li>
+            <li><code>url</code> - The URL of the server endpoint</li>
+            <li><code>withCredentials</code> - Include cookies (boolean)</li>
+        </ul>
+        
+        <p><strong>EventSource Methods:</strong></p>
+        <ul>
+            <li><code>close()</code> - Close the connection</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Practical Applications</h3>
+        <p>Real-world SSE implementations:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .sse-demo {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .demo-section {
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .notification {
+      padding: 15px;
+      margin: 10px 0;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+      animation: slideIn 0.3s;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .stock-price {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .price-up { color: #2ecc71; }
+    .price-down { color: #e74c3c; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="sse-demo"&gt;
+    &lt;!-- Live Notifications --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🔔 Live Notifications&lt;/h2&gt;
+      &lt;button onclick="startNotifications()" 
+              style="padding: 12px 25px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Start Notifications
+      &lt;/button&gt;
+      &lt;button onclick="stopNotifications()" 
+              style="padding: 12px 25px; background-color: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;"&gt;
+        Stop
+      &lt;/button&gt;
+      &lt;div id="notifications" style="margin-top: 20px;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      let notificationSource;
+      
+      function startNotifications() {
+        // Simulate SSE connection
+        const messages = [
+          '📧 New email from team@company.com',
+          '💬 New message from Sarah',
+          '⭐ Task completed: Update documentation',
+          '👥 John mentioned you in a comment',
+          '📊 Weekly report is ready'
+        ];
+        
+        let index = 0;
+        
+        // Simulate receiving notifications
+        notificationSource = setInterval(() =&gt; {
+          if (index &lt; messages.length) {
+            addNotification(messages[index]);
+            index++;
+          }
+        }, 2000);
+      }
+      
+      function addNotification(message) {
+        const div = document.createElement('div');
+        div.className = 'notification';
+        div.textContent = message;
+        div.innerHTML += ` &lt;span style="float: right; cursor: pointer;" onclick="this.parentElement.remove()"&gt;✕&lt;/span&gt;`;
+        document.getElementById('notifications').prepend(div);
+      }
+      
+      function stopNotifications() {
+        if (notificationSource) {
+          clearInterval(notificationSource);
+        }
+      }
+    &lt;/script&gt;
+    
+    &lt;!-- Live Stock Prices --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;📈 Live Stock Price&lt;/h2&gt;
+      &lt;button onclick="startStockUpdates()" 
+              style="padding: 12px 25px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Start Updates
+      &lt;/button&gt;
+      &lt;div id="stockPrice" class="stock-price" style="margin-top: 20px;"&gt;$0.00&lt;/div&gt;
+      &lt;p style="text-align: center; color: #7f8c8d;" id="stockChange"&gt;--&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      let stockSource;
+      let currentPrice = 100.00;
+      
+      function startStockUpdates() {
+        stockSource = setInterval(() =&gt; {
+          const oldPrice = currentPrice;
+          // Random price change
+          const change = (Math.random() - 0.5) * 5;
+          currentPrice += change;
+          
+          const priceEl = document.getElementById('stockPrice');
+          const changeEl = document.getElementById('stockChange');
+          
+          priceEl.textContent = `$${currentPrice.toFixed(2)}`;
+          
+          if (currentPrice &gt; oldPrice) {
+            priceEl.className = 'stock-price price-up';
+            changeEl.textContent = `▲ +$${(currentPrice - oldPrice).toFixed(2)}`;
+            changeEl.style.color = '#2ecc71';
+          } else {
+            priceEl.className = 'stock-price price-down';
+            changeEl.textContent = `▼ -$${(oldPrice - currentPrice).toFixed(2)}`;
+            changeEl.style.color = '#e74c3c';
+          }
+        }, 1500);
+      }
+    &lt;/script&gt;
+    
+    &lt;!-- Live Activity Feed --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;📰 Live Activity Feed&lt;/h2&gt;
+      &lt;button onclick="startActivityFeed()" 
+              style="padding: 12px 25px; background-color: #9b59b6; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Start Feed
+      &lt;/button&gt;
+      &lt;div id="activityFeed" style="max-height: 300px; overflow-y: auto; margin-top: 20px; background-color: white; padding: 15px; border-radius: 5px;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      let activitySource;
+      
+      function startActivityFeed() {
+        const activities = [
+          { user: 'Alice', action: 'uploaded a file', time: 'Just now' },
+          { user: 'Bob', action: 'commented on your post', time: '1 min ago' },
+          { user: 'Charlie', action: 'liked your photo', time: '2 mins ago' },
+          { user: 'Diana', action: 'shared your article', time: '5 mins ago' },
+          { user: 'Eve', action: 'started following you', time: '10 mins ago' }
+        ];
+        
+        let index = 0;
+        
+        activitySource = setInterval(() =&gt; {
+          if (index &lt; activities.length) {
+            const activity = activities[index];
+            addActivity(activity);
+            index++;
+          } else {
+            clearInterval(activitySource);
+          }
+        }, 1500);
+      }
+      
+      function addActivity(activity) {
+        const feed = document.getElementById('activityFeed');
+        const item = document.createElement('div');
+        item.style.cssText = 'padding: 12px; margin: 8px 0; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 3px;';
+        item.innerHTML = `
+          &lt;strong&gt;${activity.user}&lt;/strong&gt; ${activity.action}
+          &lt;br&gt;
+          &lt;small style="color: #7f8c8d;"&gt;${activity.time}&lt;/small&gt;
+        `;
+        feed.prepend(item);
+      }
+    &lt;/script&gt;
+    
+    &lt;!-- Live Server Status --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🖥️ Server Status Monitor&lt;/h2&gt;
+      &lt;button onclick="startServerMonitor()" 
+              style="padding: 12px 25px; background-color: #f39c12; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Monitor Server
+      &lt;/button&gt;
+      &lt;div id="serverStatus" style="margin-top: 20px;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      let monitorSource;
+      
+      function startServerMonitor() {
+        monitorSource = setInterval(() =&gt; {
+          const cpu = Math.floor(Math.random() * 100);
+          const memory = Math.floor(Math.random() * 100);
+          const disk = Math.floor(Math.random() * 100);
+          
+          document.getElementById('serverStatus').innerHTML = `
+            &lt;div style="background-color: white; padding: 20px; border-radius: 5px;"&gt;
+              &lt;p&gt;&lt;strong&gt;CPU Usage:&lt;/strong&gt; ${cpu}%&lt;/p&gt;
+              &lt;div style="background-color: #ecf0f1; height: 20px; border-radius: 10px; overflow: hidden;"&gt;
+                &lt;div style="background-color: ${cpu &gt; 80 ? '#e74c3c' : '#3498db'}; height: 100%; width: ${cpu}%;"&gt;&lt;/div&gt;
+              &lt;/div&gt;
+              
+              &lt;p style="margin-top: 15px;"&gt;&lt;strong&gt;Memory:&lt;/strong&gt; ${memory}%&lt;/p&gt;
+              &lt;div style="background-color: #ecf0f1; height: 20px; border-radius: 10px; overflow: hidden;"&gt;
+                &lt;div style="background-color: ${memory &gt; 80 ? '#e74c3c' : '#2ecc71'}; height: 100%; width: ${memory}%;"&gt;&lt;/div&gt;
+              &lt;/div&gt;
+              
+              &lt;p style="margin-top: 15px;"&gt;&lt;strong&gt;Disk:&lt;/strong&gt; ${disk}%&lt;/p&gt;
+              &lt;div style="background-color: #ecf0f1; height: 20px; border-radius: 10px; overflow: hidden;"&gt;
+                &lt;div style="background-color: ${disk &gt; 80 ? '#e74c3c' : '#f39c12'}; height: 100%; width: ${disk}%;"&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          `;
+        }, 2000);
+      }
+    &lt;/script&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Perfect Uses for SSE:</strong></p>
+        <ul>
+            <li>📊 Real-time dashboards and analytics</li>
+            <li>💬 Live chat and messaging</li>
+            <li>🔔 Push notifications</li>
+            <li>📈 Stock market updates</li>
+            <li>🏃 Sports scores and updates</li>
+            <li>📰 News feeds</li>
+            <li>🎮 Game state updates</li>
+            <li>📡 Server monitoring</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced SSE Patterns</h3>
+        <p>Custom events, reconnection, and error handling:</p>
+        <pre><code>&lt;!-- Custom Named Events --&gt;
+&lt;script&gt;
+  const eventSource = new EventSource('/events');
+  
+  // Listen for specific event types
+  eventSource.addEventListener('userJoined', function(e) {
+    const data = JSON.parse(e.data);
+    console.log('User joined:', data.username);
+  });
+  
+  eventSource.addEventListener('userLeft', function(e) {
+    const data = JSON.parse(e.data);
+    console.log('User left:', data.username);
+  });
+  
+  eventSource.addEventListener('newMessage', function(e) {
+    const data = JSON.parse(e.data);
+    displayMessage(data.user, data.message);
+  });
+&lt;/script&gt;
+
+&lt;!-- Server sends custom events (PHP) --&gt;
+&lt;?php
+// Send custom event
+echo "event: userJoined\n";
+echo "data: {\"username\": \"Alice\"}\n\n";
+
+echo "event: newMessage\n";
+echo "data: {\"user\": \"Bob\", \"message\": \"Hello!\"}\n\n";
+?&gt;
+
+&lt;!-- Automatic Reconnection --&gt;
+&lt;script&gt;
+  let eventSource;
+  let reconnectInterval;
+  
+  function connectSSE() {
+    eventSource = new EventSource('/events');
+    
+    eventSource.onopen = function() {
+      console.log('Connected to server');
+      clearInterval(reconnectInterval);
+    };
+    
+    eventSource.onmessage = function(e) {
+      console.log('Message:', e.data);
+    };
+    
+    eventSource.onerror = function() {
+      console.log('Connection lost. Reconnecting...');
+      eventSource.close();
+      
+      // Try to reconnect every 5 seconds
+      reconnectInterval = setInterval(() =&gt; {
+        connectSSE();
+      }, 5000);
+    };
+  }
+  
+  connectSSE();
+&lt;/script&gt;
+
+&lt;!-- With Last-Event-ID (Resume from where left off) --&gt;
+&lt;script&gt;
+  const eventSource = new EventSource('/events');
+  let lastEventId = localStorage.getItem('lastEventId') || 0;
+  
+  eventSource.onmessage = function(e) {
+    // Save last event ID
+    if (e.lastEventId) {
+      lastEventId = e.lastEventId;
+      localStorage.setItem('lastEventId', lastEventId);
+    }
+    
+    console.log('Event ID:', e.lastEventId);
+    console.log('Data:', e.data);
+  };
+  
+  // Server can resume from this ID
+  const resumeSource = new EventSource(`/events?lastEventId=${lastEventId}`);
+&lt;/script&gt;
+
+&lt;!-- Heartbeat / Keep-Alive --&gt;
+&lt;script&gt;
+  const eventSource = new EventSource('/events');
+  let heartbeatTimeout;
+  
+  eventSource.onmessage = function(e) {
+    // Reset heartbeat timer
+    clearTimeout(heartbeatTimeout);
+    
+    if (e.data === 'heartbeat') {
+      // Just a keep-alive ping
+      console.log('Heartbeat received');
+    } else {
+      // Process actual data
+      processData(e.data);
+    }
+    
+    // Expect heartbeat every 30 seconds
+    heartbeatTimeout = setTimeout(() =&gt; {
+      console.error('Server unresponsive');
+      eventSource.close();
+      reconnect();
+    }, 35000);
+  };
+  
+  // Server sends heartbeat
+  // echo "data: heartbeat\n\n";
+&lt;/script&gt;
+
+&lt;!-- SSE vs WebSockets Comparison --&gt;
+&lt;script&gt;
+  /*
+  Server-Sent Events (SSE):
+  ✅ Simple one-way communication (server → client)
+  ✅ Built on HTTP (easier firewall/proxy handling)
+  ✅ Auto-reconnection built-in
+  ✅ Event IDs for resuming streams
+  ✅ Text-based (UTF-8)
+  ✅ Perfect for notifications, feeds, updates
+  ❌ Server to client only
+  ❌ Text data only (no binary)
+  
+  WebSockets:
+  ✅ Two-way communication
+  ✅ Binary data support
+  ✅ Lower latency
+  ❌ More complex setup
+  ❌ Manual reconnection logic
+  ❌ More firewall issues
+  
+  Use SSE when:
+  - Only server needs to send data
+  - Simple real-time updates
+  - Text-based data
+  
+  Use WebSockets when:
+  - Need two-way communication
+  - Binary data (images, files)
+  - Real-time games, video chat
+  */
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>SSE Best Practices:</strong></p>
+        <ul>
+            <li>✅ Implement automatic reconnection</li>
+            <li>✅ Use event IDs to resume streams</li>
+            <li>✅ Send heartbeats to detect disconnections</li>
+            <li>✅ Handle errors gracefully</li>
+            <li>✅ Close connections when not needed</li>
+            <li>✅ Use named events for different message types</li>
+            <li>✅ Limit connection count per client</li>
+        </ul>
+        
+        <p><strong>Browser Support:</strong></p>
+        <ul>
+            <li>✅ Chrome, Firefox, Safari, Edge - Full support</li>
+            <li>❌ IE - Not supported (use polyfill or WebSockets)</li>
+            <li>✅ Mobile browsers - Supported</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build real-time applications with SSE!</strong></p>
+        <ul>
+            <li>Create a live notification system</li>
+            <li>Build a real-time activity feed</li>
+            <li>Make a live dashboard with updating statistics</li>
+            <li>Create a stock price ticker</li>
+            <li>Build a server status monitor</li>
+            <li>BONUS: Create a complete live chat application with user presence, typing indicators, and message notifications using SSE!</li>
+        </ul>
+        <p><em>Remember: SSE is perfect for server-to-client updates. For two-way communication, use WebSockets!</em></p>
+    </div>
+</body>
+</html>

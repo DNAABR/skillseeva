@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Web Storage - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Web Storage API</h1>
+    
+    <div class="intro-text">
+        <p>Web Storage lets you save data in the user's browser! Store preferences, save game progress, remember user choices, and more - all without needing a database or server!</p>
+        <p><strong>Two types:</strong> LocalStorage (permanent) and SessionStorage (temporary).</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: LocalStorage vs SessionStorage Basics</h3>
+        <p>Save and retrieve data in the browser:</p>
+        <pre><code>&lt;!-- LOCAL STORAGE (Stays Forever) --&gt;
+&lt;script&gt;
+  // Store data (persists even after closing browser)
+  localStorage.setItem('username', 'JohnDoe');
+  localStorage.setItem('theme', 'dark');
+  localStorage.setItem('score', '1500');
+  
+  // Retrieve data
+  const username = localStorage.getItem('username');
+  console.log(username); // "JohnDoe"
+  
+  // Remove specific item
+  localStorage.removeItem('score');
+  
+  // Clear all localStorage
+  localStorage.clear();
+  
+  // Check if key exists
+  if (localStorage.getItem('username')) {
+    console.log('User is logged in');
+  }
+  
+  // Alternative bracket notation
+  localStorage['theme'] = 'light';
+  console.log(localStorage['theme']);
+&lt;/script&gt;
+
+&lt;!-- SESSION STORAGE (Deleted When Tab Closes) --&gt;
+&lt;script&gt;
+  // Store data (only for current tab session)
+  sessionStorage.setItem('tempData', 'temporary');
+  sessionStorage.setItem('cartItems', '5');
+  
+  // Retrieve data
+  const tempData = sessionStorage.getItem('tempData');
+  
+  // Same methods as localStorage
+  sessionStorage.removeItem('cartItems');
+  sessionStorage.clear();
+&lt;/script&gt;
+
+&lt;!-- Simple example: Save and display username --&gt;
+&lt;input type="text" id="nameInput" placeholder="Enter your name"&gt;
+&lt;button onclick="saveName()"&gt;Save Name&lt;/button&gt;
+&lt;button onclick="loadName()"&gt;Load Name&lt;/button&gt;
+&lt;p id="display"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function saveName() {
+    const name = document.getElementById('nameInput').value;
+    localStorage.setItem('savedName', name);
+    alert('Name saved!');
+  }
+  
+  function loadName() {
+    const savedName = localStorage.getItem('savedName');
+    if (savedName) {
+      document.getElementById('display').textContent = `Welcome back, ${savedName}!`;
+    } else {
+      document.getElementById('display').textContent = 'No name saved yet.';
+    }
+  }
+  
+  // Load name automatically when page loads
+  window.addEventListener('load', loadName);
+&lt;/script&gt;
+
+&lt;!-- Store complex data (convert to JSON) --&gt;
+&lt;script&gt;
+  // Store objects and arrays
+  const user = {
+    name: 'Alice',
+    age: 25,
+    preferences: {
+      theme: 'dark',
+      language: 'en'
+    }
+  };
+  
+  // Convert object to string
+  localStorage.setItem('user', JSON.stringify(user));
+  
+  // Retrieve and parse back to object
+  const storedUser = JSON.parse(localStorage.getItem('user'));
+  console.log(storedUser.name); // "Alice"
+  console.log(storedUser.preferences.theme); // "dark"
+  
+  // Store arrays
+  const todoList = ['Learn HTML', 'Practice CSS', 'Build project'];
+  localStorage.setItem('todos', JSON.stringify(todoList));
+  
+  const savedTodos = JSON.parse(localStorage.getItem('todos'));
+  console.log(savedTodos); // ["Learn HTML", "Practice CSS", "Build project"]
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Key Differences:</strong></p>
+        <ul>
+            <li><strong>localStorage:</strong> Data persists forever (until cleared)</li>
+            <li><strong>sessionStorage:</strong> Data deleted when tab/browser closes</li>
+            <li>Both: Limited to ~5-10MB, same-origin only</li>
+            <li>Both: Store only strings (use JSON for objects)</li>
+        </ul>
+        
+        <p><strong>Common Methods:</strong></p>
+        <ul>
+            <li><code>setItem(key, value)</code> - Store data</li>
+            <li><code>getItem(key)</code> - Retrieve data</li>
+            <li><code>removeItem(key)</code> - Delete specific item</li>
+            <li><code>clear()</code> - Delete all items</li>
+            <li><code>key(index)</code> - Get key by index</li>
+            <li><code>length</code> - Number of stored items</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Practical Applications</h3>
+        <p>Real-world uses of web storage:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .storage-demo {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .demo-section {
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .button {
+      padding: 12px 25px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    
+    .button:hover {
+      background-color: #2980b9;
+    }
+    
+    body.dark-theme {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+    }
+    
+    body.dark-theme .storage-demo {
+      background-color: #34495e;
+      color: #ecf0f1;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="storage-demo"&gt;
+    &lt;!-- Theme Switcher --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🎨 Theme Preference&lt;/h2&gt;
+      &lt;button class="button" onclick="setTheme('light')"&gt;☀️ Light Theme&lt;/button&gt;
+      &lt;button class="button" onclick="setTheme('dark')"&gt;🌙 Dark Theme&lt;/button&gt;
+      &lt;p&gt;Theme choice is saved and remembered!&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      function setTheme(theme) {
+        localStorage.setItem('theme', theme);
+        applyTheme(theme);
+      }
+      
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.body.classList.add('dark-theme');
+        } else {
+          document.body.classList.remove('dark-theme');
+        }
+      }
+      
+      // Load saved theme on page load
+      window.addEventListener('load', () =&gt; {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+      });
+    &lt;/script&gt;
+    
+    &lt;!-- Shopping Cart --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;🛒 Shopping Cart&lt;/h2&gt;
+      &lt;div style="margin: 20px 0;"&gt;
+        &lt;button class="button" onclick="addToCart('Laptop', 999)"&gt;Add Laptop ($999)&lt;/button&gt;
+        &lt;button class="button" onclick="addToCart('Mouse', 25)"&gt;Add Mouse ($25)&lt;/button&gt;
+        &lt;button class="button" onclick="addToCart('Keyboard', 75)"&gt;Add Keyboard ($75)&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id="cart"&gt;&lt;/div&gt;
+      &lt;button class="button" onclick="clearCart()" style="background-color: #e74c3c;"&gt;Clear Cart&lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      function addToCart(product, price) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push({ product, price });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        displayCart();
+      }
+      
+      function displayCart() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartEl = document.getElementById('cart');
+        
+        if (cart.length === 0) {
+          cartEl.innerHTML = '&lt;p&gt;Cart is empty&lt;/p&gt;';
+          return;
+        }
+        
+        let total = 0;
+        let html = '&lt;h3&gt;Your Cart:&lt;/h3&gt;&lt;ul&gt;';
+        
+        cart.forEach((item, index) =&gt; {
+          html += `&lt;li&gt;${item.product} - $${item.price} 
+                   &lt;button onclick="removeFromCart(${index})"&gt;Remove&lt;/button&gt;
+                  &lt;/li&gt;`;
+          total += item.price;
+        });
+        
+        html += `&lt;/ul&gt;&lt;p&gt;&lt;strong&gt;Total: $${total}&lt;/strong&gt;&lt;/p&gt;`;
+        cartEl.innerHTML = html;
+      }
+      
+      function removeFromCart(index) {
+        let cart = JSON.parse(localStorage.getItem('cart'));
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        displayCart();
+      }
+      
+      function clearCart() {
+        localStorage.removeItem('cart');
+        displayCart();
+      }
+      
+      // Load cart on page load
+      window.addEventListener('load', displayCart);
+    &lt;/script&gt;
+    
+    &lt;!-- To-Do List with Storage --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;✅ To-Do List (Saved Automatically)&lt;/h2&gt;
+      &lt;div style="margin: 20px 0;"&gt;
+        &lt;input type="text" id="todoInput" placeholder="Add new task..." style="padding: 10px; width: 300px; border: 2px solid #ecf0f1; border-radius: 5px;"&gt;
+        &lt;button class="button" onclick="addTodo()"&gt;Add&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul id="todoList" style="list-style: none; padding: 0;"&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      function addTodo() {
+        const input = document.getElementById('todoInput');
+        const task = input.value.trim();
+        
+        if (!task) return;
+        
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        todos.push({ task, completed: false, id: Date.now() });
+        localStorage.setItem('todos', JSON.stringify(todos));
+        
+        input.value = '';
+        displayTodos();
+      }
+      
+      function displayTodos() {
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const list = document.getElementById('todoList');
+        
+        list.innerHTML = todos.map(todo =&gt; `
+          &lt;li style="padding: 12px; margin: 8px 0; background-color: ${todo.completed ? '#d5f4e6' : 'white'}; border-radius: 5px; display: flex; align-items: center; justify-content: space-between;"&gt;
+            &lt;div&gt;
+              &lt;input type="checkbox" 
+                     ${todo.completed ? 'checked' : ''} 
+                     onchange="toggleTodo(${todo.id})"
+                     style="margin-right: 10px;"&gt;
+              &lt;span style="text-decoration: ${todo.completed ? 'line-through' : 'none'};"&gt;
+                ${todo.task}
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button onclick="deleteTodo(${todo.id})" style="background-color: #e74c3c; color: white; border: none; padding: 5px 12px; border-radius: 3px; cursor: pointer;"&gt;
+              Delete
+            &lt;/button&gt;
+          &lt;/li&gt;
+        `).join('');
+      }
+      
+      function toggleTodo(id) {
+        let todos = JSON.parse(localStorage.getItem('todos'));
+        todos = todos.map(todo =&gt; 
+          todo.id === id ? { ...todo, completed: !todo.completed } : todo
+        );
+        localStorage.setItem('todos', JSON.stringify(todos));
+        displayTodos();
+      }
+      
+      function deleteTodo(id) {
+        let todos = JSON.parse(localStorage.getItem('todos'));
+        todos = todos.filter(todo =&gt; todo.id !== id);
+        localStorage.setItem('todos', JSON.stringify(todos));
+        displayTodos();
+      }
+      
+      // Load todos on page load
+      window.addEventListener('load', displayTodos);
+    &lt;/script&gt;
+    
+    &lt;!-- Form Auto-Save --&gt;
+    &lt;div class="demo-section"&gt;
+      &lt;h2&gt;📝 Form Auto-Save&lt;/h2&gt;
+      &lt;p&gt;Form data is saved as you type!&lt;/p&gt;
+      &lt;form&gt;
+        &lt;div style="margin: 15px 0;"&gt;
+          &lt;label&gt;Name:&lt;/label&gt;&lt;br&gt;
+          &lt;input type="text" id="autoName" oninput="autoSave()" style="padding: 10px; width: 300px; border: 2px solid #ecf0f1; border-radius: 5px;"&gt;
+        &lt;/div&gt;
+        &lt;div style="margin: 15px 0;"&gt;
+          &lt;label&gt;Email:&lt;/label&gt;&lt;br&gt;
+          &lt;input type="email" id="autoEmail" oninput="autoSave()" style="padding: 10px; width: 300px; border: 2px solid #ecf0f1; border-radius: 5px;"&gt;
+        &lt;/div&gt;
+        &lt;div style="margin: 15px 0;"&gt;
+          &lt;label&gt;Message:&lt;/label&gt;&lt;br&gt;
+          &lt;textarea id="autoMessage" oninput="autoSave()" rows="4" style="padding: 10px; width: 300px; border: 2px solid #ecf0f1; border-radius: 5px;"&gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;button type="button" class="button" onclick="clearForm()" style="background-color: #95a5a6;"&gt;Clear Form&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+      function autoSave() {
+        const formData = {
+          name: document.getElementById('autoName').value,
+          email: document.getElementById('autoEmail').value,
+          message: document.getElementById('autoMessage').value
+        };
+        localStorage.setItem('formDraft', JSON.stringify(formData));
+      }
+      
+      function loadForm() {
+        const saved = localStorage.getItem('formDraft');
+        if (saved) {
+          const data = JSON.parse(saved);
+          document.getElementById('autoName').value = data.name || '';
+          document.getElementById('autoEmail').value = data.email || '';
+          document.getElementById('autoMessage').value = data.message || '';
+        }
+      }
+      
+      function clearForm() {
+        localStorage.removeItem('formDraft');
+        document.getElementById('autoName').value = '';
+        document.getElementById('autoEmail').value = '';
+        document.getElementById('autoMessage').value = '';
+      }
+      
+      // Load saved form data
+      window.addEventListener('load', loadForm);
+    &lt;/script&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Common Use Cases:</strong></p>
+        <ul>
+            <li>🎨 User preferences (theme, language, layout)</li>
+            <li>🛒 Shopping carts</li>
+            <li>✅ To-do lists and notes</li>
+            <li>📝 Form auto-save drafts</li>
+            <li>🎮 Game progress and high scores</li>
+            <li>📊 User settings and configurations</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Storage Techniques</h3>
+        <p>Advanced patterns and techniques:</p>
+        <pre><code>&lt;!-- Storage Helper Functions --&gt;
+&lt;script&gt;
+  // Safe storage wrapper with error handling
+  const storage = {
+    set: function(key, value) {
+      try {
+        const data = typeof value === 'object' ? JSON.stringify(value) : value;
+        localStorage.setItem(key, data);
+        return true;
+      } catch (e) {
+        console.error('Storage error:', e);
+        return false;
+      }
+    },
+    
+    get: function(key) {
+      try {
+        const item = localStorage.getItem(key);
+        try {
+          return JSON.parse(item);
+        } catch (e) {
+          return item;
+        }
+      } catch (e) {
+        console.error('Retrieval error:', e);
+        return null;
+      }
+    },
+    
+    remove: function(key) {
+      try {
+        localStorage.removeItem(key);
+        return true;
+      } catch (e) {
+        console.error('Removal error:', e);
+        return false;
+      }
+    },
+    
+    clear: function() {
+      try {
+        localStorage.clear();
+        return true;
+      } catch (e) {
+        console.error('Clear error:', e);
+        return false;
+      }
+    },
+    
+    exists: function(key) {
+      return localStorage.getItem(key) !== null;
+    }
+  };
+  
+  // Usage
+  storage.set('user', { name: 'Alice', age: 25 });
+  const user = storage.get('user');
+&lt;/script&gt;
+
+&lt;!-- Storage with Expiration (TTL - Time To Live) --&gt;
+&lt;script&gt;
+  const storageWithExpiry = {
+    set: function(key, value, ttlMinutes) {
+      const now = new Date();
+      
+      const item = {
+        value: value,
+        expiry: now.getTime() + (ttlMinutes * 60 * 1000)
+      };
+      
+      localStorage.setItem(key, JSON.stringify(item));
+    },
+    
+    get: function(key) {
+      const itemStr = localStorage.getItem(key);
+      
+      if (!itemStr) return null;
+      
+      const item = JSON.parse(itemStr);
+      const now = new Date();
+      
+      // Check if expired
+      if (now.getTime() &gt; item.expiry) {
+        localStorage.removeItem(key);
+        return null;
+      }
+      
+      return item.value;
+    }
+  };
+  
+  // Store data that expires in 30 minutes
+  storageWithExpiry.set('sessionToken', 'abc123', 30);
+  
+  // Retrieve (automatically deleted if expired)
+  const token = storageWithExpiry.get('sessionToken');
+&lt;/script&gt;
+
+&lt;!-- Storage Size Calculator --&gt;
+&lt;script&gt;
+  function getStorageSize() {
+    let total = 0;
+    
+    for (let key in localStorage) {
+      if (localStorage.hasOwnProperty(key)) {
+        total += localStorage[key].length + key.length;
+      }
+    }
+    
+    // Convert to KB
+    return (total / 1024).toFixed(2) + ' KB';
+  }
+  
+  console.log('Storage used:', getStorageSize());
+&lt;/script&gt;
+
+&lt;!-- List All Stored Items --&gt;
+&lt;script&gt;
+  function listAllStorageItems() {
+    console.log('=== LocalStorage Contents ===');
+    
+    for (let i = 0; i &lt; localStorage.length; i++) {
+      const key = localStorage.key(i);
+      const value = localStorage.getItem(key);
+      console.log(`${key}: ${value}`);
+    }
+  }
+  
+  listAllStorageItems();
+&lt;/script&gt;
+
+&lt;!-- Sync Between Tabs --&gt;
+&lt;script&gt;
+  // Listen for storage changes in other tabs
+  window.addEventListener('storage', function(e) {
+    console.log('Storage changed in another tab!');
+    console.log('Key:', e.key);
+    console.log('Old Value:', e.oldValue);
+    console.log('New Value:', e.newValue);
+    console.log('URL:', e.url);
+    
+    // Update UI based on changes
+    if (e.key === 'cart') {
+      displayCart(); // Refresh cart display
+    }
+  });
+&lt;/script&gt;
+
+&lt;!-- Storage Quota Check --&gt;
+&lt;script&gt;
+  async function checkStorageQuota() {
+    if (navigator.storage &amp;&amp; navigator.storage.estimate) {
+      const estimate = await navigator.storage.estimate();
+      const percentUsed = (estimate.usage / estimate.quota * 100).toFixed(2);
+      
+      console.log(`Storage used: ${(estimate.usage / 1024 / 1024).toFixed(2)} MB`);
+      console.log(`Storage available: ${(estimate.quota / 1024 / 1024).toFixed(2)} MB`);
+      console.log(`Percent used: ${percentUsed}%`);
+    }
+  }
+  
+  checkStorageQuota();
+&lt;/script&gt;
+
+&lt;!-- Versioned Storage (Handle Data Migrations) --&gt;
+&lt;script&gt;
+  const VERSION = 2;
+  
+  function migrateStorage() {
+    const currentVersion = parseInt(localStorage.getItem('version')) || 1;
+    
+    if (currentVersion &lt; 2) {
+      // Migrate from v1 to v2
+      const oldData = localStorage.getItem('userData');
+      if (oldData) {
+        const newData = transformDataV1toV2(oldData);
+        localStorage.setItem('userData', JSON.stringify(newData));
+      }
+    }
+    
+    localStorage.setItem('version', VERSION);
+  }
+  
+  migrateStorage();
+&lt;/script&gt;
+
+&lt;!-- Fallback for Safari Private Mode --&gt;
+&lt;script&gt;
+  function isStorageAvailable() {
+    try {
+      const test = '__storage_test__';
+      localStorage.setItem(test, test);
+      localStorage.removeItem(test);
+      return true;
+    } catch(e) {
+      return false;
+    }
+  }
+  
+  if (!isStorageAvailable()) {
+    console.warn('LocalStorage not available. Using in-memory storage.');
+    // Implement fallback in-memory storage
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Best Practices:</strong></p>
+        <ul>
+            <li>✅ Always use try-catch for storage operations</li>
+            <li>✅ Check if storage is available before using</li>
+            <li>✅ Don't store sensitive data (passwords, tokens)</li>
+            <li>✅ Use JSON for complex data structures</li>
+            <li>✅ Implement expiration for temporary data</li>
+            <li>✅ Handle storage quota exceeded errors</li>
+            <li>✅ Use meaningful, namespaced keys</li>
+            <li>✅ Regular cleanup of old data</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build storage-powered applications!</strong></p>
+        <ul>
+            <li>Create a theme switcher that saves preference</li>
+            <li>Build a shopping cart with localStorage</li>
+            <li>Make a to-do list that persists across sessions</li>
+            <li>Create a form with auto-save functionality</li>
+            <li>Build a notes app with categories and search</li>
+            <li>BONUS: Create a complete task management app with categories, priorities, due dates, and search - all saved in localStorage!</li>
+        </ul>
+        <p><em>Remember: Web Storage is great for preferences and small datasets, but use databases for large amounts of data!</em></p>
+    </div>
+</body>
+</html>

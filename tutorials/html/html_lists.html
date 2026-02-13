@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Lists - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Lists</h1>
+    
+    <div class="intro-text">
+        <p>Lists organize related items in an easy-to-read format! HTML has three types of lists: unordered lists (bullet points), ordered lists (numbered), and description lists (term-definition pairs).</p>
+        <p><strong>When to use lists:</strong> Navigation menus, steps in a process, shopping carts, feature lists, and anywhere you need organized information!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Unordered and Ordered Lists</h3>
+        <p>The two most common list types:</p>
+        <pre><code>&lt;!-- Unordered List (bullets) --&gt;
+&lt;h3&gt;My Favorite Foods:&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;!-- Each li creates a list item --&gt;
+  &lt;li&gt;Pizza&lt;/li&gt;
+  &lt;li&gt;Tacos&lt;/li&gt;
+  &lt;li&gt;Ice Cream&lt;/li&gt;
+  &lt;li&gt;Sushi&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered List (numbers) --&gt;
+&lt;h3&gt;Steps to Make a Sandwich:&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;!-- Numbers are added automatically --&gt;
+  &lt;li&gt;Get two slices of bread&lt;/li&gt;
+  &lt;li&gt;Add your favorite spreads&lt;/li&gt;
+  &lt;li&gt;Add toppings (cheese, lettuce, tomato)&lt;/li&gt;
+  &lt;li&gt;Put the slices together&lt;/li&gt;
+  &lt;li&gt;Enjoy your sandwich!&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Nested list (list inside a list) --&gt;
+&lt;h3&gt;School Subjects:&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Math
+    &lt;!-- Sub-list nested inside --&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Algebra&lt;/li&gt;
+      &lt;li&gt;Geometry&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Science
+    &lt;ul&gt;
+      &lt;li&gt;Biology&lt;/li&gt;
+      &lt;li&gt;Chemistry&lt;/li&gt;
+      &lt;li&gt;Physics&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;English&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <h3>My Favorite Foods:</h3>
+            <ul>
+                <li>Pizza</li>
+                <li>Tacos</li>
+                <li>Ice Cream</li>
+                <li>Sushi</li>
+            </ul>
+            <h3>Steps to Make a Sandwich:</h3>
+            <ol>
+                <li>Get two slices of bread</li>
+                <li>Add your favorite spreads</li>
+                <li>Add toppings (cheese, lettuce, tomato)</li>
+                <li>Put the slices together</li>
+                <li>Enjoy your sandwich!</li>
+            </ol>
+            <h3>School Subjects:</h3>
+            <ul>
+                <li>Math
+                    <ul>
+                        <li>Algebra</li>
+                        <li>Geometry</li>
+                    </ul>
+                </li>
+                <li>Science
+                    <ul>
+                        <li>Biology</li>
+                        <li>Chemistry</li>
+                        <li>Physics</li>
+                    </ul>
+                </li>
+                <li>English</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Description Lists and Custom Styling</h3>
+        <p>Description lists are perfect for glossaries and term-definition pairs:</p>
+        <pre><code>&lt;!-- Description List --&gt;
+&lt;h3&gt;HTML Glossary:&lt;/h3&gt;
+&lt;dl&gt;
+  &lt;!-- dt = definition term --&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;!-- dd = definition description --&gt;
+  &lt;dd&gt;HyperText Markup Language - the structure of web pages&lt;/dd&gt;
+  
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Cascading Style Sheets - makes websites look beautiful&lt;/dd&gt;
+  
+  &lt;dt&gt;JavaScript&lt;/dt&gt;
+  &lt;dd&gt;Programming language that makes websites interactive&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;!-- Styled ordered list with different number styles --&gt;
+&lt;h3&gt;List Style Types:&lt;/h3&gt;
+
+&lt;!-- Roman numerals --&gt;
+&lt;ol type="I"&gt;
+  &lt;li&gt;First item (I)&lt;/li&gt;
+  &lt;li&gt;Second item (II)&lt;/li&gt;
+  &lt;li&gt;Third item (III)&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Lowercase letters --&gt;
+&lt;ol type="a"&gt;
+  &lt;li&gt;First item (a)&lt;/li&gt;
+  &lt;li&gt;Second item (b)&lt;/li&gt;
+  &lt;li&gt;Third item (c)&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Custom starting number --&gt;
+&lt;ol start="5"&gt;
+  &lt;li&gt;This is item 5&lt;/li&gt;
+  &lt;li&gt;This is item 6&lt;/li&gt;
+  &lt;li&gt;This is item 7&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Styled unordered list --&gt;
+&lt;ul style="list-style-type: square;"&gt;
+  &lt;li&gt;Square bullets&lt;/li&gt;
+  &lt;li&gt;Instead of circles&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <h3>HTML Glossary:</h3>
+            <dl>
+                <dt><strong>HTML</strong></dt>
+                <dd>HyperText Markup Language - the structure of web pages</dd>
+                <dt><strong>CSS</strong></dt>
+                <dd>Cascading Style Sheets - makes websites look beautiful</dd>
+                <dt><strong>JavaScript</strong></dt>
+                <dd>Programming language that makes websites interactive</dd>
+            </dl>
+            <h3>List Style Types:</h3>
+            <ol type="I">
+                <li>First item (I)</li>
+                <li>Second item (II)</li>
+                <li>Third item (III)</li>
+            </ol>
+            <ol type="a">
+                <li>First item (a)</li>
+                <li>Second item (b)</li>
+                <li>Third item (c)</li>
+            </ol>
+            <ol start="5">
+                <li>This is item 5</li>
+                <li>This is item 6</li>
+                <li>This is item 7</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Styled Navigation and Custom Lists</h3>
+        <p>Transform lists into beautiful navigation menus and custom designs:</p>
+        <pre><code>&lt;!-- Horizontal navigation menu --&gt;
+&lt;nav&gt;
+  &lt;ul style="list-style: none; padding: 0; margin: 0; background-color: #2c3e50; overflow: hidden;"&gt;
+    &lt;li style="float: left;"&gt;
+      &lt;a href="#home" style="display: block; color: white; text-decoration: none; padding: 15px 20px; background-color: #2c3e50;"&gt;
+        Home
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li style="float: left;"&gt;
+      &lt;a href="#about" style="display: block; color: white; text-decoration: none; padding: 15px 20px; background-color: #2c3e50;"&gt;
+        About
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li style="float: left;"&gt;
+      &lt;a href="#services" style="display: block; color: white; text-decoration: none; padding: 15px 20px; background-color: #2c3e50;"&gt;
+        Services
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li style="float: left;"&gt;
+      &lt;a href="#contact" style="display: block; color: white; text-decoration: none; padding: 15px 20px; background-color: #2c3e50;"&gt;
+        Contact
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;!-- Styled checklist --&gt;
+&lt;h3&gt;✅ My To-Do List:&lt;/h3&gt;
+&lt;ul style="list-style: none; padding: 0;"&gt;
+  &lt;li style="padding: 10px; background-color: #e8f5e9; margin: 5px 0; border-left: 4px solid #4caf50; border-radius: 3px;"&gt;
+    ✅ Complete homework
+  &lt;/li&gt;
+  &lt;li style="padding: 10px; background-color: #e8f5e9; margin: 5px 0; border-left: 4px solid #4caf50; border-radius: 3px;"&gt;
+    ✅ Practice guitar
+  &lt;/li&gt;
+  &lt;li style="padding: 10px; background-color: #fff3e0; margin: 5px 0; border-left: 4px solid #ff9800; border-radius: 3px;"&gt;
+    ⏰ Call grandma
+  &lt;/li&gt;
+  &lt;li style="padding: 10px; background-color: #fff3e0; margin: 5px 0; border-left: 4px solid #ff9800; border-radius: 3px;"&gt;
+    ⏰ Read 20 pages
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Feature list with icons --&gt;
+&lt;h3&gt;🌟 Product Features:&lt;/h3&gt;
+&lt;ul style="list-style: none; padding: 0;"&gt;
+  &lt;li style="padding: 12px; background: white; margin: 8px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"&gt;
+    🚀 &lt;strong&gt;Fast Performance&lt;/strong&gt; - Lightning quick load times
+  &lt;/li&gt;
+  &lt;li style="padding: 12px; background: white; margin: 8px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"&gt;
+    🔒 &lt;strong&gt;Secure&lt;/strong&gt; - Your data is protected
+  &lt;/li&gt;
+  &lt;li style="padding: 12px; background: white; margin: 8px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"&gt;
+    📱 &lt;strong&gt;Mobile Friendly&lt;/strong&gt; - Works on all devices
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <nav>
+                <ul style="list-style: none; padding: 0; margin: 0; background-color: #2c3e50; overflow: hidden;">
+                    <li style="float: left;"><a href="#home" style="display: block; color: white; text-decoration: none; padding: 15px 20px;">Home</a></li>
+                    <li style="float: left;"><a href="#about" style="display: block; color: white; text-decoration: none; padding: 15px 20px;">About</a></li>
+                    <li style="float: left;"><a href="#services" style="display: block; color: white; text-decoration: none; padding: 15px 20px;">Services</a></li>
+                    <li style="float: left;"><a href="#contact" style="display: block; color: white; text-decoration: none; padding: 15px 20px;">Contact</a></li>
+                </ul>
+                <div style="clear: both;"></div>
+            </nav>
+            <h3>✅ My To-Do List:</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 10px; background-color: #e8f5e9; margin: 5px 0; border-left: 4px solid #4caf50; border-radius: 3px;">✅ Complete homework</li>
+                <li style="padding: 10px; background-color: #e8f5e9; margin: 5px 0; border-left: 4px solid #4caf50; border-radius: 3px;">✅ Practice guitar</li>
+                <li style="padding: 10px; background-color: #fff3e0; margin: 5px 0; border-left: 4px solid #ff9800; border-radius: 3px;">⏰ Call grandma</li>
+                <li style="padding: 10px; background-color: #fff3e0; margin: 5px 0; border-left: 4px solid #ff9800; border-radius: 3px;">⏰ Read 20 pages</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Master HTML lists!</strong></p>
+        <ul>
+            <li>Create an unordered list of your top 5 favorite movies or games</li>
+            <li>Create an ordered list with step-by-step instructions for something you know how to do</li>
+            <li>Make a nested list (a list within a list) for organizing topics and subtopics</li>
+            <li>Create a description list for 5 vocabulary words and their definitions</li>
+            <li>Style a list to look like a navigation menu</li>
+            <li>BONUS: Create a styled to-do list with completed and pending items using different colors!</li>
+        </ul>
+        <p><em>Remember: Lists make information scannable and easy to digest - use them often!</em></p>
+    </div>
+</body>
+</html>

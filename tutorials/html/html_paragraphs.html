@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Paragraphs - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Paragraphs</h1>
+    
+    <div class="intro-text">
+        <p>Paragraphs are the building blocks of text content on your webpage! The <code>&lt;p&gt;</code> tag creates a paragraph with automatic spacing above and below.</p>
+        <p><strong>Key Facts:</strong> Browsers automatically remove extra spaces and line breaks in your HTML code. If you press Enter 10 times in your code, it only shows as one space! To control spacing, you need to use HTML tags.</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Paragraphs</h3>
+        <p>The simplest way to add text to your page is with the paragraph tag:</p>
+        <pre><code>&lt;!-- Each p tag creates a separate paragraph with spacing --&gt;
+&lt;p&gt;This is my first paragraph. It contains one sentence.&lt;/p&gt;
+
+&lt;!-- HTML ignores extra spaces and line breaks in your code --&gt;
+&lt;p&gt;This is my second paragraph.
+   Even though this text
+   spans multiple lines in the code,
+   it will display as one continuous line!&lt;/p&gt;
+
+&lt;!-- Empty lines between tags in code don't affect the display --&gt;
+
+
+&lt;p&gt;This third paragraph appears with normal spacing, even though there were blank lines above it in the code.&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>This is my first paragraph. It contains one sentence.</p>
+            <p>This is my second paragraph. Even though this text spans multiple lines in the code, it will display as one continuous line!</p>
+            <p>This third paragraph appears with normal spacing, even though there were blank lines above it in the code.</p>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Line Breaks and Horizontal Rules</h3>
+        <p>Sometimes you want a line break without starting a new paragraph, or you want to add a visual divider:</p>
+        <pre><code>&lt;!-- Use &lt;br&gt; for a line break within a paragraph --&gt;
+&lt;p&gt;
+  123 Main Street&lt;br&gt;
+  New York, NY 10001&lt;br&gt;
+  United States
+&lt;/p&gt;
+
+&lt;!-- The &lt;hr&gt; tag creates a horizontal rule (dividing line) --&gt;
+&lt;hr&gt;
+
+&lt;!-- This is useful for separating sections of content --&gt;
+&lt;p&gt;This paragraph appears after the dividing line.&lt;/p&gt;
+
+&lt;!-- You can use multiple br tags for more space --&gt;
+&lt;p&gt;First line of text&lt;br&gt;&lt;br&gt;This line has extra space above it!&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>123 Main Street<br>New York, NY 10001<br>United States</p>
+            <hr>
+            <p>This paragraph appears after the dividing line.</p>
+            <p>First line of text<br><br>This line has extra space above it!</p>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Styled Paragraphs with CSS</h3>
+        <p>Make your paragraphs more interesting with CSS styling!</p>
+        <pre><code>&lt;!-- HTML with inline styles --&gt;
+&lt;style&gt;
+  /* Style for a highlighted paragraph */
+  .highlight {
+    background-color: #fff3cd;
+    padding: 15px;
+    border-left: 5px solid #ffc107;
+    font-size: 18px;
+  }
+  
+  /* Style for a quote-style paragraph */
+  .quote-style {
+    font-style: italic;
+    color: #555;
+    border-left: 3px solid #3498db;
+    padding-left: 20px;
+    margin: 20px 0;
+  }
+  
+  /* First letter styling (drop cap) */
+  .drop-cap::first-letter {
+    font-size: 3em;
+    font-weight: bold;
+    color: #e74c3c;
+    float: left;
+    margin-right: 5px;
+    line-height: 1;
+  }
+&lt;/style&gt;
+
+&lt;!-- Apply the custom styles --&gt;
+&lt;p class="highlight"&gt;
+  ⚠️ Important: This paragraph stands out with a yellow background!
+&lt;/p&gt;
+
+&lt;p class="quote-style"&gt;
+  "This paragraph looks like a quote with its italic text and blue border."
+&lt;/p&gt;
+
+&lt;p class="drop-cap"&gt;
+  Once upon a time, there was a paragraph with a fancy first letter. 
+  This is called a drop cap and it's often used in books and magazines!
+&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p style="background-color: #fff3cd; padding: 15px; border-left: 5px solid #ffc107; font-size: 18px;">
+                ⚠️ Important: This paragraph stands out with a yellow background!
+            </p>
+            <p style="font-style: italic; color: #555; border-left: 3px solid #3498db; padding-left: 20px; margin: 20px 0;">
+                "This paragraph looks like a quote with its italic text and blue border."
+            </p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create an "About Me" page with paragraphs!</strong></p>
+        <ul>
+            <li>Write 3 paragraphs about yourself (your name, hobbies, favorite things)</li>
+            <li>Use a <code>&lt;br&gt;</code> tag to add your address in a paragraph (street, city, country on separate lines)</li>
+            <li>Add an <code>&lt;hr&gt;</code> tag to separate different sections</li>
+            <li>Try styling one paragraph with a background color using inline CSS</li>
+            <li>BONUS: Create a "fun fact" paragraph with special styling to make it stand out!</li>
+        </ul>
+        <p><em>Remember: Paragraphs automatically add spacing, making your content easy to read!</em></p>
+    </div>
+</body>
+</html>

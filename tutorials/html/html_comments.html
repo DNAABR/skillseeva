@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Comments - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Comments</h1>
+    
+    <div class="intro-text">
+        <p>Comments are notes in your code that browsers ignore - they're only for you and other developers! Think of them like sticky notes on your code that explain what's happening.</p>
+        <p><strong>Why use comments?</strong> They help you remember what your code does, make it easier for others to understand, and let you temporarily disable code without deleting it!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Comment Syntax</h3>
+        <p>Comments start with <code>&lt;!--</code> and end with <code>--&gt;</code>. Everything between these markers is invisible to visitors:</p>
+        <pre><code>&lt;!-- This is a single-line comment --&gt;
+&lt;p&gt;This paragraph is visible to users.&lt;/p&gt;
+
+&lt;!-- 
+  This is a multi-line comment.
+  You can write as many lines as you want!
+  Great for longer explanations.
+--&gt;
+
+&lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+&lt;!-- TODO: Add more content here later --&gt;
+
+&lt;!-- Comments can appear anywhere in your HTML --&gt;
+&lt;div&gt;
+  &lt;!-- This div contains user information --&gt;
+  &lt;p&gt;Name: John Doe&lt;/p&gt;
+  &lt;p&gt;Age: 25&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Important:</strong> Comments are NOT visible on the webpage, but anyone can see them by viewing the page source (right-click → View Page Source). Never put passwords or sensitive info in comments!</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Commenting Out Code</h3>
+        <p>Use comments to temporarily disable code without deleting it - super useful when debugging!</p>
+        <pre><code>&lt;!-- Commenting out old header while testing new one --&gt;
+&lt;!--
+&lt;header style="background: red;"&gt;
+  &lt;h1&gt;Old Header Design&lt;/h1&gt;
+&lt;/header&gt;
+--&gt;
+
+&lt;!-- New header design being tested --&gt;
+&lt;header style="background: blue;"&gt;
+  &lt;h1&gt;New Header Design&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;!-- Section markers for organization --&gt;
+&lt;!-- ==================== --&gt;
+&lt;!--     NAVIGATION       --&gt;
+&lt;!-- ==================== --&gt;
+&lt;nav&gt;
+  &lt;a href="#home"&gt;Home&lt;/a&gt;
+  &lt;a href="#about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- ==================== --&gt;
+&lt;!--    MAIN CONTENT      --&gt;
+&lt;!-- ==================== --&gt;
+&lt;main&gt;
+  &lt;p&gt;This is the main content area.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;!-- Temporarily disabled feature --&gt;
+&lt;!--
+&lt;button onclick="shareOnSocial()"&gt;Share&lt;/button&gt;
+Note: Commenting this out until the function is ready
+--&gt;</code></pre>
+        
+        <p><strong>Pro Tip:</strong> Most code editors let you comment out selected code with a keyboard shortcut (usually Ctrl+/ or Cmd+/)!</p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Documentation and Best Practices</h3>
+        <p>Use comments to document your code like a pro developer:</p>
+        <pre><code>&lt;!--
+========================================
+  STUDENT PORTFOLIO WEBSITE
+  Author: Alex Johnson
+  Last Updated: February 13, 2026
+  Description: Personal portfolio showcasing projects
+========================================
+--&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;!-- Meta tags for SEO and responsiveness --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+  &lt;!-- 
+    HERO SECTION
+    Full-screen welcome banner with animated background
+    Dependencies: CSS animation in styles.css
+  --&gt;
+  &lt;section class="hero"&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;
+    &lt;!-- FIXME: Animation stutters on mobile devices --&gt;
+  &lt;/section&gt;
+  
+  &lt;!-- 
+    PROJECT SHOWCASE
+    Grid layout displaying 6 recent projects
+    Each card links to project details page
+  --&gt;
+  &lt;section class="projects"&gt;
+    &lt;div class="project-card"&gt;
+      &lt;!-- Project 1: Weather App --&gt;
+      &lt;h3&gt;Weather App&lt;/h3&gt;
+      &lt;p&gt;Built with HTML, CSS, and JavaScript&lt;/p&gt;
+      &lt;!-- NOTE: Add screenshot when project is deployed --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- More project cards... --&gt;
+  &lt;/section&gt;
+  
+  &lt;!-- 
+    CONTACT FORM
+    TODO: Add email validation
+    TODO: Connect to backend API
+    TODO: Add success message
+  --&gt;
+  &lt;section class="contact"&gt;
+    &lt;h2&gt;Get in Touch&lt;/h2&gt;
+    &lt;!-- Form code here --&gt;
+  &lt;/section&gt;
+  
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- 
+  COMMON COMMENT PREFIXES:
+  TODO: Feature to be added later
+  FIXME: Known bug that needs fixing
+  NOTE: Important information
+  HACK: Temporary workaround
+  WARNING: Potential issue
+--&gt;</code></pre>
+        
+        <p><strong>Comment Best Practices:</strong></p>
+        <ul>
+            <li>✅ <strong>DO:</strong> Explain WHY code exists, not WHAT it does (code shows what)</li>
+            <li>✅ <strong>DO:</strong> Use TODO, FIXME, NOTE markers for easy searching</li>
+            <li>✅ <strong>DO:</strong> Keep comments up-to-date when code changes</li>
+            <li>❌ <strong>DON'T:</strong> Leave old commented code forever - clean it up!</li>
+            <li>❌ <strong>DON'T:</strong> State the obvious: <code>&lt;!-- This is a paragraph --&gt; &lt;p&gt;Text&lt;/p&gt;</code></li>
+            <li>❌ <strong>DON'T:</strong> Put sensitive information in comments</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Practice commenting your code!</strong></p>
+        <ul>
+            <li>Create a simple webpage about your favorite hobby</li>
+            <li>Add a multi-line comment at the top with your name and the date</li>
+            <li>Use section comments to organize different parts (header, main, footer)</li>
+            <li>Add at least 3 inline comments explaining specific elements</li>
+            <li>Comment out one element and add a note explaining why it's disabled</li>
+            <li>BONUS: Use TODO comments to mark 3 improvements you plan to make!</li>
+        </ul>
+        <p><em>Remember: Good comments make you a better developer and help others understand your code!</em></p>
+    </div>
+</body>
+</html>

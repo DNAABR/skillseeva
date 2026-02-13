@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Forms - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Forms</h1>
+    
+    <div class="intro-text">
+        <p>Forms are how users send information to websites! They collect data like names, emails, passwords, comments, and more. Every time you log in, sign up, or search online, you're using a form!</p>
+        <p><strong>Forms are essential for:</strong> Login pages, contact forms, surveys, search boxes, and user feedback!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Form Elements</h3>
+        <p>Essential form inputs and their usage:</p>
+        <pre><code>&lt;!-- Basic form structure --&gt;
+&lt;form action="/submit" method="POST"&gt;
+  &lt;!-- Text input --&gt;
+  &lt;label for="username"&gt;Username:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username" required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Email input (validates email format) --&gt;
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Password input (hides characters) --&gt;
+  &lt;label for="password"&gt;Password:&lt;/label&gt;
+  &lt;input type="password" id="password" name="password" required&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Number input --&gt;
+  &lt;label for="age"&gt;Age:&lt;/label&gt;
+  &lt;input type="number" id="age" name="age" min="13" max="120"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Date input --&gt;
+  &lt;label for="birthday"&gt;Birthday:&lt;/label&gt;
+  &lt;input type="date" id="birthday" name="birthday"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Color picker --&gt;
+  &lt;label for="color"&gt;Favorite Color:&lt;/label&gt;
+  &lt;input type="color" id="color" name="color" value="#3498db"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Range slider --&gt;
+  &lt;label for="volume"&gt;Volume:&lt;/label&gt;
+  &lt;input type="range" id="volume" name="volume" min="0" max="100" value="50"&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Checkbox (single) --&gt;
+  &lt;input type="checkbox" id="subscribe" name="subscribe"&gt;
+  &lt;label for="subscribe"&gt;Subscribe to newsletter&lt;/label&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Radio buttons (only one selection) --&gt;
+  &lt;label&gt;Gender:&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" id="male" name="gender" value="male"&gt;
+  &lt;label for="male"&gt;Male&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" id="female" name="gender" value="female"&gt;
+  &lt;label for="female"&gt;Female&lt;/label&gt;&lt;br&gt;
+  &lt;input type="radio" id="other" name="gender" value="other"&gt;
+  &lt;label for="other"&gt;Other&lt;/label&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Dropdown select --&gt;
+  &lt;label for="country"&gt;Country:&lt;/label&gt;
+  &lt;select id="country" name="country"&gt;
+    &lt;option value=""&gt;-- Select Country --&lt;/option&gt;
+    &lt;option value="usa"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+    &lt;option value="canada"&gt;Canada&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Textarea (multi-line text) --&gt;
+  &lt;label for="message"&gt;Message:&lt;/label&gt;&lt;br&gt;
+  &lt;textarea id="message" name="message" rows="4" cols="50" placeholder="Enter your message here..."&gt;&lt;/textarea&gt;
+  &lt;br&gt;&lt;br&gt;
+  
+  &lt;!-- Submit button --&gt;
+  &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+  
+  &lt;!-- Reset button (clears form) --&gt;
+  &lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        
+        <p><strong>Input Types:</strong></p>
+        <ul>
+            <li><code>type="text"</code> - Single-line text</li>
+            <li><code>type="email"</code> - Email address</li>
+            <li><code>type="password"</code> - Hidden password</li>
+            <li><code>type="number"</code> - Numeric input</li>
+            <li><code>type="date"</code> - Date picker</li>
+            <li><code>type="color"</code> - Color picker</li>
+            <li><code>type="range"</code> - Slider</li>
+            <li><code>type="checkbox"</code> - Multiple choices</li>
+            <li><code>type="radio"</code> - Single choice from options</li>
+            <li><code>type="file"</code> - File upload</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Styled Contact Form</h3>
+        <p>Professional form with styling and validation:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .contact-form {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .contact-form h2 {
+      color: white;
+      text-align: center;
+      margin-top: 0;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .contact-form label {
+      display: block;
+      color: white;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    .contact-form input:focus,
+    .contact-form select:focus, 
+    .contact-form textarea:focus {
+      outline: 2px solid #f39c12;
+    }
+    
+    .contact-form button {
+      width: 100%;
+      padding: 15px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .contact-form button:hover {
+      background-color: #27ae60;
+    }
+    
+    .error {
+      color: #ffebee;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class="contact-form" action="/submit-contact" method="POST"&gt;
+    &lt;h2&gt;📧 Contact Us&lt;/h2&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;label for="name"&gt;Full Name *&lt;/label&gt;
+      &lt;input type="text" 
+             id="name" 
+             name="name" 
+             placeholder="John Doe" 
+             required 
+             minlength="2"&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;label for="email"&gt;Email Address *&lt;/label&gt;
+      &lt;input type="email" 
+             id="email" 
+             name="email" 
+             placeholder="john@example.com" 
+             required&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;label for="phone"&gt;Phone Number&lt;/label&gt;
+      &lt;input type="tel" 
+             id="phone" 
+             name="phone" 
+             placeholder="(555) 123-4567" 
+             pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;label for="subject"&gt;Subject&lt;/label&gt;
+      &lt;select id="subject" name="subject" required&gt;
+        &lt;option value=""&gt;-- Select a topic --&lt;/option&gt;
+        &lt;option value="general"&gt;General Inquiry&lt;/option&gt;
+        &lt;option value="support"&gt;Technical Support&lt;/option&gt;
+        &lt;option value="sales"&gt;Sales Question&lt;/option&gt;
+        &lt;option value="feedback"&gt;Feedback&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;label for="message"&gt;Message *&lt;/label&gt;
+      &lt;textarea id="message" 
+                name="message" 
+                rows="5" 
+                placeholder="How can we help you?" 
+                required 
+                minlength="10"&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+      &lt;input type="checkbox" 
+             id="agree" 
+             name="agree" 
+             required 
+             style="width: auto; margin-right: 10px;"&gt;
+      &lt;label for="agree" style="display: inline;"&gt;
+        I agree to the &lt;a href="/privacy" style="color: #fff;"&gt;Privacy Policy&lt;/a&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    
+    &lt;button type="submit"&gt;Send Message 📨&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Form Validation Attributes:</strong></p>
+        <ul>
+            <li><code>required</code> - Field must be filled</li>
+            <li><code>minlength="5"</code> - Minimum character count</li>
+            <li><code>maxlength="100"</code> - Maximum character count</li>
+            <li><code>min="0" max="100"</code> - Number range</li>
+            <li><code>pattern="[A-Z]{3}"</code> - Regex validation</li>
+            <li><code>placeholder="text"</code> - Hint text</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced Form Features</h3>
+        <p>Multi-step forms, file uploads, and dynamic features:</p>
+        <pre><code>&lt;!-- Registration form with file upload --&gt;
+&lt;form action="/register" method="POST" enctype="multipart/form-data"&gt;
+  &lt;h2&gt;Create Account&lt;/h2&gt;
+  
+  &lt;!-- Fieldset groups related inputs --&gt;
+  &lt;fieldset style="border: 2px solid #3498db; border-radius: 5px; padding: 20px; margin-bottom: 20px;"&gt;
+    &lt;legend style="color: #3498db; font-weight: bold; padding: 0 10px;"&gt;Personal Information&lt;/legend&gt;
+    
+    &lt;label for="first-name"&gt;First Name:&lt;/label&gt;
+    &lt;input type="text" id="first-name" name="first-name" required&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="last-name"&gt;Last Name:&lt;/label&gt;
+    &lt;input type="text" id="last-name" name="last-name" required&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="dob"&gt;Date of Birth:&lt;/label&gt;
+    &lt;input type="date" id="dob" name="dob" required&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- File upload --&gt;
+    &lt;label for="profile-pic"&gt;Profile Picture:&lt;/label&gt;
+    &lt;input type="file" id="profile-pic" name="profile-pic" accept="image/*"&gt;&lt;br&gt;&lt;br&gt;
+  &lt;/fieldset&gt;
+  
+  &lt;fieldset style="border: 2px solid #2ecc71; border-radius: 5px; padding: 20px; margin-bottom: 20px;"&gt;
+    &lt;legend style="color: #2ecc71; font-weight: bold; padding: 0 10px;"&gt;Account Details&lt;/legend&gt;
+    
+    &lt;label for="reg-email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="reg-email" name="email" required autocomplete="email"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="reg-password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="reg-password" name="password" required minlength="8"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="confirm-password"&gt;Confirm Password:&lt;/label&gt;
+    &lt;input type="password" id="confirm-password" name="confirm-password" required&gt;&lt;br&gt;&lt;br&gt;
+  &lt;/fieldset&gt;
+  
+  &lt;fieldset style="border: 2px solid #9b59b6; border-radius: 5px; padding: 20px; margin-bottom: 20px;"&gt;
+    &lt;legend style="color: #9b59b6; font-weight: bold; padding: 0 10px;"&gt;Preferences&lt;/legend&gt;
+    
+    &lt;label&gt;Interests (select multiple):&lt;/label&gt;&lt;br&gt;
+    &lt;input type="checkbox" id="tech" name="interests" value="technology"&gt;
+    &lt;label for="tech"&gt;Technology&lt;/label&gt;&lt;br&gt;
+    
+    &lt;input type="checkbox" id="sports" name="interests" value="sports"&gt;
+    &lt;label for="sports"&gt;Sports&lt;/label&gt;&lt;br&gt;
+    
+    &lt;input type="checkbox" id="music" name="interests" value="music"&gt;
+    &lt;label for="music"&gt;Music&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- Datalist for autocomplete --&gt;
+    &lt;label for="city"&gt;City:&lt;/label&gt;
+    &lt;input list="cities" id="city" name="city"&gt;
+    &lt;datalist id="cities"&gt;
+      &lt;option value="New York"&gt;
+      &lt;option value="Los Angeles"&gt;
+      &lt;option value="Chicago"&gt;
+      &lt;option value="Houston"&gt;
+      &lt;option value="Phoenix"&gt;
+    &lt;/datalist&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- Multiple select --&gt;
+    &lt;label for="languages"&gt;Languages (hold Ctrl to select multiple):&lt;/label&gt;
+    &lt;select id="languages" name="languages" multiple size="4"&gt;
+      &lt;option value="english"&gt;English&lt;/option&gt;
+      &lt;option value="spanish"&gt;Spanish&lt;/option&gt;
+      &lt;option value="french"&gt;French&lt;/option&gt;
+      &lt;option value="german"&gt;German&lt;/option&gt;
+    &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+  &lt;/fieldset&gt;
+  
+  &lt;button type="submit" style="padding: 15px 40px; background-color: #3498db; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;"&gt;
+    Create Account
+  &lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Search form with GET method --&gt;
+&lt;form action="/search" method="GET" style="margin-top: 40px; text-align: center;"&gt;
+  &lt;input type="search" 
+         name="q" 
+         placeholder="Search..." 
+         style="padding: 12px; width: 300px; border: 2px solid #3498db; border-radius: 25px 0 0 25px; border-right: none;"&gt;
+  &lt;button type="submit" 
+          style="padding: 12px 25px; background-color: #3498db; color: white; border: 2px solid #3498db; border-radius: 0 25px 25px 0; cursor: pointer;"&gt;
+    🔍 Search
+  &lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Form with JavaScript validation --&gt;
+&lt;script&gt;
+  function validatePassword() {
+    const password = document.getElementById('reg-password').value;
+    const confirm = document.getElementById('confirm-password').value;
+    
+    if (password !== confirm) {
+      alert('Passwords do not match!');
+      return false;
+    }
+    
+    if (password.length &lt; 8) {
+      alert('Password must be at least 8 characters!');
+      return false;
+    }
+    
+    return true;
+  }
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Advanced Form Elements:</strong></p>
+        <ul>
+            <li><code>&lt;fieldset&gt; & &lt;legend&gt;</code> - Group related inputs</li>
+            <li><code>&lt;datalist&gt;</code> - Autocomplete suggestions</li>
+            <li><code>type="file" accept="image/*"</code> - File uploads</li>
+            <li><code>type="search"</code> - Search input with clear button</li>
+            <li><code>multiple</code> - Multiple selections in select</li>
+            <li><code>autocomplete</code> - Browser autocomplete hints</li>
+            <li><code>autofocus</code> - Auto-focus first field</li>
+            <li><code>enctype="multipart/form-data"</code> - Required for file uploads</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build functional forms!</strong></p>
+        <ul>
+            <li>Create a simple login form with email and password fields</li>
+            <li>Build a contact form with name, email, subject dropdown, and message textarea</li>
+            <li>Design a registration form with validation (required fields, min/max length)</li>
+            <li>Add styling to make your forms beautiful with colors, borders, and spacing</li>
+            <li>Create a survey form with radio buttons, checkboxes, and dropdowns</li>
+            <li>BONUS: Build a multi-step registration wizard with 3 pages using fieldsets and JavaScript to show/hide sections!</li>
+        </ul>
+        <p><em>Remember: Always use labels with inputs for accessibility, and validate user input!</em></p>
+    </div>
+</body>
+</html>

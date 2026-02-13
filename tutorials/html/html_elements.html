@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Elements - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .visual-demo {
+            border: 2px dashed #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            background: white;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Elements</h1>
+
+    <div class="intro-text">
+        <p><strong>What is an HTML Element?</strong></p>
+        <p>An HTML element is everything from the opening tag to the closing tag, including the content in between.</p>
+        <p>Think of elements as building blocks - each one has a specific job!</p>
+    </div>
+
+    <h2>Anatomy of an HTML Element</h2>
+    <p>An element has three parts:</p>
+    <ul>
+        <li><strong>Opening tag:</strong> <code>&lt;tagname&gt;</code></li>
+        <li><strong>Content:</strong> The text or other elements inside</li>
+        <li><strong>Closing tag:</strong> <code>&lt;/tagname&gt;</code></li>
+    </ul>
+
+    <!-- Example 1: Basic Elements -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Understanding Element Structure</div>
+        <div class="explanation">
+            <p>Let's break down a simple paragraph element:</p>
+        </div>
+        <pre><code>&lt;!-- A complete paragraph element --&gt;
+&lt;p&gt;This is my content&lt;/p&gt;
+
+&lt;!-- Let's label the parts: --&gt;
+&lt;p&gt;           &lt;!-- Opening tag --&gt;
+  This is my content  &lt;!-- Content (what users see) --&gt;
+&lt;/p&gt;          &lt;!-- Closing tag (note the / slash) --&gt;
+
+
+&lt;!-- More examples of different elements: --&gt;
+
+&lt;h1&gt;Big Heading&lt;/h1&gt;        &lt;!-- Heading element --&gt;
+&lt;h2&gt;Smaller Heading&lt;/h2&gt;   &lt;!-- Subheading element --&gt;
+&lt;p&gt;A paragraph&lt;/p&gt;         &lt;!-- Paragraph element --&gt;
+&lt;strong&gt;Bold text&lt;/strong&gt; &lt;!-- Bold element --&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>This is what the code above looks like in a browser:</strong></p>
+            <h1 style="margin: 10px 0;">Big Heading</h1>
+            <h2 style="margin: 10px 0;">Smaller Heading</h2>
+            <p>A paragraph</p>
+            <p><strong>Bold text</strong></p>
+        </div>
+    </div>
+
+    <!-- Example 2: Nested Elements -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Nested Elements (Elements Inside Elements)</div>
+        <div class="explanation">
+            <p>Elements can contain other elements! This is called <strong>nesting</strong>.</p>
+            <p>Think of it like Russian dolls - smaller dolls fit inside bigger ones.</p>
+        </div>
+        <pre><code>&lt;!-- Paragraph containing bold and italic elements --&gt;
+&lt;p&gt;                                    &lt;!-- Parent element --&gt;
+  I &lt;strong&gt;really&lt;/strong&gt; love       &lt;!-- Child element (bold) --&gt;
+  learning &lt;em&gt;HTML&lt;/em&gt;!              &lt;!-- Child element (italic) --&gt;
+&lt;/p&gt;
+
+&lt;!-- Division containing multiple elements --&gt;
+&lt;div&gt;                                 &lt;!-- Container element --&gt;
+  &lt;h2&gt;My Favorite Foods&lt;/h2&gt;          &lt;!-- Heading inside div --&gt;
+  &lt;p&gt;I love &lt;strong&gt;pizza&lt;/strong&gt; and &lt;strong&gt;burgers&lt;/strong&gt;.&lt;/p&gt;
+  &lt;!-- Paragraph with bold elements inside --&gt;
+&lt;/div&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>Browser displays:</strong></p>
+            <p>I <strong>really</strong> love learning <em>HTML</em>!</p>
+            <div style="border: 1px solid #ddd; padding: 10px; margin-top: 10px;">
+                <h2 style="margin-top: 0;">My Favorite Foods</h2>
+                <p>I love <strong>pizza</strong> and <strong>burgers</strong>.</p>
+            </div>
+        </div>
+        <div class="explanation">
+            <p><strong>Nesting Rule:</strong> Elements must be closed in the reverse order they were opened!</p>
+            <p>✅ Correct: <code>&lt;p&gt;&lt;strong&gt;text&lt;/strong&gt;&lt;/p&gt;</code></p>
+            <p>❌ Wrong: <code>&lt;p&gt;&lt;strong&gt;text&lt;/p&gt;&lt;/strong&gt;</code></p>
+        </div>
+    </div>
+
+    <!-- Example 3: Empty Elements -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Empty Elements (No Closing Tag Needed)</div>
+        <div class="explanation">
+            <p>Some elements don't have content, so they don't need a closing tag. These are called <strong>empty elements</strong> or <strong>self-closing tags</strong>.</p>
+        </div>
+        <pre><code>&lt;!-- Line break - creates a new line --&gt;
+&lt;p&gt;Line one&lt;br&gt;Line two&lt;/p&gt;  &lt;!-- &lt;br&gt; has no closing tag --&gt;
+
+&lt;!-- Horizontal line - draws a line across page --&gt;
+&lt;p&gt;Section 1&lt;/p&gt;
+&lt;hr&gt;  &lt;!-- &lt;hr&gt; creates a divider line --&gt;
+&lt;p&gt;Section 2&lt;/p&gt;
+
+&lt;!-- Image - displays a picture --&gt;
+&lt;img src="photo.jpg" alt="My photo"&gt;  &lt;!-- No closing tag needed --&gt;
+
+&lt;!-- Input field - text box for user input --&gt;
+&lt;input type="text" placeholder="Enter name"&gt;  &lt;!-- Self-closing --&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>How these render:</strong></p>
+            <p>Line one<br>Line two</p>
+            <p>Section 1</p>
+            <hr>
+            <p>Section 2</p>
+            <p style="color: #666; font-style: italic;">(Image would appear here if photo.jpg existed)</p>
+            <input type="text" placeholder="Enter name" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div class="explanation">
+            <p><strong>Common empty elements:</strong></p>
+            <ul>
+                <li><code>&lt;br&gt;</code> - Line break</li>
+                <li><code>&lt;hr&gt;</code> - Horizontal rule (divider line)</li>
+                <li><code>&lt;img&gt;</code> - Image</li>
+                <li><code>&lt;input&gt;</code> - Form input field</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create a file called <code>elements_practice.html</code> and build a page with:</p>
+        <ol>
+            <li>An <code>&lt;h1&gt;</code> element with text "My Element Practice"</li>
+            <li>A <code>&lt;p&gt;</code> element with a sentence that contains:
+                <ul>
+                    <li>One word inside <code>&lt;strong&gt;</code> tags (makes it bold)</li>
+                    <li>One word inside <code>&lt;em&gt;</code> tags (makes it italic)</li>
+                </ul>
+            </li>
+            <li>A <code>&lt;br&gt;</code> tag to create a line break</li>
+            <li>An <code>&lt;hr&gt;</code> tag to draw a horizontal line</li>
+            <li>Another <code>&lt;h2&gt;</code> element below the line</li>
+            <li>A <code>&lt;div&gt;</code> containing two <code>&lt;p&gt;</code> elements inside it</li>
+        </ol>
+        <p><em>Hint: Remember that nested elements must be properly closed in reverse order!</em></p>
+    </div>
+
+</body>
+</html>

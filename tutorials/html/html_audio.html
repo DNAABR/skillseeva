@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Audio - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Audio</h1>
+    
+    <div class="intro-text">
+        <p>The HTML5 &lt;audio&gt; element lets you embed sound files directly in your webpage! Play music, podcasts, sound effects, and more without any plugins.</p>
+        <p><strong>Supported formats:</strong> MP3, WAV, and Ogg for maximum browser compatibility!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Audio Player</h3>
+        <p>Simple audio embedding with controls:</p>
+        <pre><code>&lt;!-- Basic audio with controls --&gt;
+&lt;audio controls&gt;
+  &lt;source src="music.mp3" type="audio/mpeg"&gt;
+  &lt;source src="music.ogg" type="audio/ogg"&gt;
+  Your browser doesn't support the audio element.
+&lt;/audio&gt;
+
+&lt;!-- Audio attributes explained --&gt;
+&lt;audio controls          &lt;!-- Show play/pause controls --&gt;
+       autoplay          &lt;!-- Auto-play on load (often blocked) --&gt;
+       muted             &lt;!-- Start muted --&gt;
+       loop              &lt;!-- Loop forever --&gt;
+       preload="auto"&gt;   &lt;!-- auto, metadata, or none --&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  &lt;source src="song.wav" type="audio/wav"&gt;
+  &lt;p&gt;Your browser doesn't support HTML5 audio. 
+     &lt;a href="song.mp3"&gt;Download the audio&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/audio&gt;
+
+&lt;!-- Audio with autoplay (must be muted) --&gt;
+&lt;audio autoplay muted loop&gt;
+  &lt;source src="background-music.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;!-- Multiple format sources for compatibility --&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  &lt;source src="audio.wav" type="audio/wav"&gt;
+  &lt;source src="audio.ogg" type="audio/ogg"&gt;
+  Your browser doesn't support any of these audio formats.
+&lt;/audio&gt;
+
+&lt;!-- Audio without controls (for background music) --&gt;
+&lt;audio id="bgMusic" loop&gt;
+  &lt;source src="background.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+&lt;button onclick="document.getElementById('bgMusic').play()"&gt;Play Music&lt;/button&gt;
+&lt;button onclick="document.getElementById('bgMusic').pause()"&gt;Pause Music&lt;/button&gt;</code></pre>
+        
+        <p><strong>Audio Attributes:</strong></p>
+        <ul>
+            <li><code>controls</code> - Show play/pause/volume controls</li>
+            <li><code>autoplay</code> - Auto-play (usually requires muted)</li>
+            <li><code>muted</code> - Start without sound</li>
+            <li><code>loop</code> - Repeat forever</li>
+            <li><code>preload="auto|metadata|none"</code> - Loading strategy</li>
+        </ul>
+        
+        <p><strong>Audio Formats:</strong></p>
+        <ul>
+            <li><strong>MP3:</strong> Most compatible, works everywhere</li>
+            <li><strong>WAV:</strong> Uncompressed, high quality, large files</li>
+            <li><strong>Ogg (Vorbis):</strong> Open format, good quality</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Styled Audio Player & Playlist</h3>
+        <p>Custom styling and music player layouts:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    /* Styled audio container */
+    .audio-player {
+      max-width: 500px;
+      margin: 20px auto;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .audio-player h3 {
+      color: white;
+      text-align: center;
+      margin-top: 0;
+    }
+    
+    .audio-player audio {
+      width: 100%;
+      border-radius: 10px;
+    }
+    
+    .track-info {
+      color: white;
+      text-align: center;
+      margin-top: 15px;
+    }
+    
+    /* Music playlist */
+    .playlist {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .playlist-header {
+      background-color: #3498db;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .track {
+      padding: 15px 20px;
+      border-bottom: 1px solid #ecf0f1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .track:hover {
+      background-color: #f8f9fa;
+    }
+    
+    .track.playing {
+      background-color: #e8f5e9;
+    }
+    
+    .track-title {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    
+    .track-duration {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+    
+    .play-btn {
+      padding: 8px 15px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Styled audio player --&gt;
+  &lt;div class="audio-player"&gt;
+    &lt;h3&gt;🎵 Now Playing&lt;/h3&gt;
+    &lt;audio id="mainPlayer" controls&gt;
+      &lt;source src="song1.mp3" type="audio/mpeg"&gt;
+    &lt;/audio&gt;
+    &lt;div class="track-info"&gt;
+      &lt;p id="trackTitle"&gt;&lt;strong&gt;Song Title&lt;/strong&gt;&lt;/p&gt;
+      &lt;p id="artistName"&gt;Artist Name&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Music playlist --&gt;
+  &lt;div class="playlist"&gt;
+    &lt;div class="playlist-header"&gt;
+      &lt;h2&gt;My Playlist&lt;/h2&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="track" onclick="playTrack('song1.mp3', 'Summer Vibes', 'DJ Cool')"&gt;
+      &lt;div&gt;
+        &lt;div class="track-title"&gt;Summer Vibes&lt;/div&gt;
+        &lt;div style="color: #7f8c8d; font-size: 14px;"&gt;DJ Cool&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="track-duration"&gt;3:45&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="track" onclick="playTrack('song2.mp3', 'Chill Beats', 'Lo-Fi Master')"&gt;
+      &lt;div&gt;
+        &lt;div class="track-title"&gt;Chill Beats&lt;/div&gt;
+        &lt;div style="color: #7f8c8d; font-size: 14px;"&gt;Lo-Fi Master&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="track-duration"&gt;4:20&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="track" onclick="playTrack('song3.mp3', 'Night Drive', 'Synthwave')"&gt;
+      &lt;div&gt;
+        &lt;div class="track-title"&gt;Night Drive&lt;/div&gt;
+        &lt;div style="color: #7f8c8d; font-size: 14px;"&gt;Synthwave&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="track-duration"&gt;5:10&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function playTrack(src, title, artist) {
+      const player = document.getElementById('mainPlayer');
+      const trackTitle = document.getElementById('trackTitle');
+      const artistName = document.getElementById('artistName');
+      
+      player.src = src;
+      player.play();
+      trackTitle.innerHTML = `&lt;strong&gt;${title}&lt;/strong&gt;`;
+      artistName.textContent = artist;
+      
+      // Highlight playing track
+      document.querySelectorAll('.track').forEach(t =&gt; {
+        t.classList.remove('playing');
+      });
+      event.currentTarget.classList.add('playing');
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Sound effect buttons --&gt;
+  &lt;div style="text-align: center; margin: 40px 0;"&gt;
+    &lt;h3&gt;Sound Effects&lt;/h3&gt;
+    &lt;button onclick="playSound('click.mp3')" 
+            style="padding: 12px 25px; background-color: #3498db; color: white; border: none; border-radius: 5px; margin: 5px; cursor: pointer;"&gt;
+      🔘 Click Sound
+    &lt;/button&gt;
+    &lt;button onclick="playSound('success.mp3')" 
+            style="padding: 12px 25px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; margin: 5px; cursor: pointer;"&gt;
+      ✓ Success Sound
+    &lt;/button&gt;
+    &lt;button onclick="playSound('error.mp3')" 
+            style="padding: 12px 25px; background-color: #e74c3c; color: white; border: none; border-radius: 5px; margin: 5px; cursor: pointer;"&gt;
+      ✗ Error Sound
+    &lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function playSound(src) {
+      const sound = new Audio(src);
+      sound.play();
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Use Cases for Audio:</strong></p>
+        <ul>
+            <li>🎵 Music players and podcasts</li>
+            <li>🔊 Sound effects for buttons/interactions</li>
+            <li>📢 Audio notifications and alerts</li>
+            <li>🎙️ Voice messages and recordings</li>
+            <li>🎮 Game sound effects and music</li>
+            <li>📚 Audiobooks and educational content</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: JavaScript Audio Control & Visualization</h3>
+        <p>Control audio with JavaScript and create interactive features:</p>
+        <pre><code>&lt;!-- Custom audio player with JavaScript --&gt;
+&lt;div style="max-width: 600px; margin: 20px auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"&gt;
+  &lt;h2 style="text-align: center; color: #2c3e50;"&gt;🎧 Custom Audio Player&lt;/h2&gt;
+  
+  &lt;audio id="customAudio"&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+  &lt;/audio&gt;
+  
+  &lt;!-- Progress bar --&gt;
+  &lt;div style="background-color: #ecf0f1; height: 8px; border-radius: 4px; margin: 20px 0; cursor: pointer;" 
+       id="progressBar" 
+       onclick="seek(event)"&gt;
+    &lt;div id="progress" style="background-color: #3498db; height: 100%; width: 0%; border-radius: 4px;"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Time display --&gt;
+  &lt;div style="display: flex; justify-content: space-between; color: #7f8c8d; font-size: 14px; margin-bottom: 20px;"&gt;
+    &lt;span id="currentTime"&gt;0:00&lt;/span&gt;
+    &lt;span id="duration"&gt;0:00&lt;/span&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Control buttons --&gt;
+  &lt;div style="text-align: center;"&gt;
+    &lt;button onclick="skipTime(-10)" style="padding: 10px 15px; margin: 0 5px; background-color: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+      ⏮ -10s
+    &lt;/button&gt;
+    
+    &lt;button id="playPauseBtn" onclick="togglePlay()" style="padding: 15px 30px; margin: 0 5px; background-color: #3498db; color: white; border: none; border-radius: 50%; font-size: 20px; cursor: pointer;"&gt;
+      ▶
+    &lt;/button&gt;
+    
+    &lt;button onclick="skipTime(10)" style="padding: 10px 15px; margin: 0 5px; background-color: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+      ⏭ +10s
+    &lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Volume control --&gt;
+  &lt;div style="margin-top: 20px; text-align: center;"&gt;
+    &lt;label style="color: #2c3e50; margin-right: 10px;"&gt;🔊 Volume:&lt;/label&gt;
+    &lt;input type="range" id="volumeControl" min="0" max="100" value="100" oninput="setVolume(this.value)" style="width: 200px;"&gt;
+    &lt;span id="volumePercent" style="margin-left: 10px; color: #7f8c8d;"&gt;100%&lt;/span&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Playback speed --&gt;
+  &lt;div style="margin-top: 15px; text-align: center;"&gt;
+    &lt;label style="color: #2c3e50; margin-right: 10px;"&gt;⚡ Speed:&lt;/label&gt;
+    &lt;select onchange="setSpeed(this.value)" style="padding: 5px; border-radius: 3px;"&gt;
+      &lt;option value="0.5"&gt;0.5x&lt;/option&gt;
+      &lt;option value="0.75"&gt;0.75x&lt;/option&gt;
+      &lt;option value="1" selected&gt;1x&lt;/option&gt;
+      &lt;option value="1.25"&gt;1.25x&lt;/option&gt;
+      &lt;option value="1.5"&gt;1.5x&lt;/option&gt;
+      &lt;option value="2"&gt;2x&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const audio = document.getElementById('customAudio');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const progress = document.getElementById('progress');
+  const currentTimeEl = document.getElementById('currentTime');
+  const durationEl = document.getElementById('duration');
+  const volumePercent = document.getElementById('volumePercent');
+  
+  // Toggle play/pause
+  function togglePlay() {
+    if (audio.paused) {
+      audio.play();
+      playPauseBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playPauseBtn.textContent = '▶';
+    }
+  }
+  
+  // Update progress bar and time
+  audio.addEventListener('timeupdate', () =&gt; {
+    const percent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = percent + '%';
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+  });
+  
+  // Set duration when loaded
+  audio.addEventListener('loadedmetadata', () =&gt; {
+    durationEl.textContent = formatTime(audio.duration);
+  });
+  
+  // Format seconds to MM:SS
+  function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+  
+  // Seek to position
+  function seek(e) {
+    const progressBar = document.getElementById('progressBar');
+    const clickX = e.offsetX;
+    const width = progressBar.offsetWidth;
+    audio.currentTime = (clickX / width) * audio.duration;
+  }
+  
+  // Skip time
+  function skipTime(seconds) {
+    audio.currentTime += seconds;
+  }
+  
+  // Set volume
+  function setVolume(value) {
+    audio.volume = value / 100;
+    volumePercent.textContent = value + '%';
+  }
+  
+  // Set playback speed
+  function setSpeed(speed) {
+    audio.playbackRate = parseFloat(speed);
+  }
+  
+  // Reset when audio ends
+  audio.addEventListener('ended', () =&gt; {
+    playPauseBtn.textContent = '▶';
+  });
+&lt;/script&gt;
+
+&lt;!-- Audio Web API example (advanced) --&gt;
+&lt;canvas id="visualizer" width="800" height="200" style="border: 1px solid #ddd; display: block; margin: 20px auto; background: black;"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  // Audio visualization (requires AudioContext API)
+  const canvas = document.getElementById('visualizer');
+  const ctx = canvas.getContext('2d');
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const analyser = audioContext.createAnalyser();
+  const source = audioContext.createMediaElementSource(audio);
+  
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+  analyser.fftSize = 256;
+  
+  const bufferLength = analyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+  
+  function draw() {
+    requestAnimationFrame(draw);
+    analyser.getByteFrequencyData(dataArray);
+    
+    ctx.fillStyle = 'rgb(0, 0, 0)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    const barWidth = (canvas.width / bufferLength) * 2.5;
+    let x = 0;
+    
+    for (let i = 0; i &lt; bufferLength; i++) {
+      const barHeight = dataArray[i] / 2;
+      
+      const r = barHeight + (25 * (i / bufferLength));
+      const g = 250 * (i / bufferLength);
+      const b = 50;
+      
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+      
+      x += barWidth + 1;
+    }
+  }
+  
+  draw();
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>JavaScript Audio Properties:</strong></p>
+        <ul>
+            <li><code>audio.play()</code> - Start playback</li>
+            <li><code>audio.pause()</code> - Pause playback</li>
+            <li><code>audio.currentTime</code> - Get/set position (seconds)</li>
+            <li><code>audio.duration</code> - Total length (seconds)</li>
+            <li><code>audio.volume</code> - Volume (0 to 1)</li>
+            <li><code>audio.playbackRate</code> - Speed (1 = normal)</li>
+            <li><code>audio.muted</code> - Mute state</li>
+        </ul>
+        
+        <p><strong>Audio Events:</strong></p>
+        <ul>
+            <li><code>play</code> - Playback started</li>
+            <li><code>pause</code> - Playback paused</li>
+            <li><code>ended</code> - Playback finished</li>
+            <li><code>timeupdate</code> - Time position changed</li>
+            <li><code>volumechange</code> - Volume changed</li>
+            <li><code>loadedmetadata</code> - Duration available</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create audio experiences!</strong></p>
+        <ul>
+            <li>Embed an audio file with controls</li>
+            <li>Create a playlist with 3-5 songs and buttons to play each</li>
+            <li>Build custom play/pause and volume controls</li>
+            <li>Add sound effects to button clicks on your webpage</li>
+            <li>Create a simple music player with progress bar and time display</li>
+            <li>BONUS: Build a complete podcast player with playlist, episode descriptions, and playback speed control!</li>
+        </ul>
+        <p><em>Remember: Most browsers block autoplay unless the audio is muted!</em></p>
+    </div>
+</body>
+</html>

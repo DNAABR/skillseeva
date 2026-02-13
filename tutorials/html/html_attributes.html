@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Attributes - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fce4ec;
+            padding: 15px;
+            border-left: 5px solid #e91e63;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #e74c3c; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .visual-demo {
+            border: 2px dashed #9b59b6;
+            padding: 15px;
+            margin: 15px;
+            background: white;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+        .attribute-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .attribute-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .attribute-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .attribute-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Attributes</h1>
+
+    <div class="intro-text">
+        <p><strong>What are HTML Attributes?</strong></p>
+        <p>Attributes provide <strong>extra information</strong> about HTML elements.</p>
+        <p>Think of them like adjectives - they describe or modify the element!</p>
+        <p>Attributes always go in the <strong>opening tag</strong> and usually come in name/value pairs like: <code>name="value"</code></p>
+    </div>
+
+    <h2>How Attributes Work</h2>
+    <p>The syntax (pattern) for attributes:</p>
+    <pre style="background: #ecf0f1; color: #2c3e50; padding: 15px;"><code>&lt;tagname attributeName="value"&gt;content&lt;/tagname&gt;</code></pre>
+
+    <!-- Example 1: Common Attributes -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: The Most Common Attributes</div>
+        <div class="explanation">
+            <p>Let's see attributes in action with real examples:</p>
+        </div>
+        <pre><code>&lt;!-- The 'href' attribute tells a link where to go --&gt;
+&lt;a href="https://google.com"&gt;Go to Google&lt;/a&gt;
+   ↑
+   attribute name="value"
+
+&lt;!-- The 'src' attribute tells what image to show --&gt;
+&lt;img src="cat.jpg" alt="A cute cat"&gt;
+     ↑             ↑
+     src attribute  alt attribute
+
+&lt;!-- The 'id' attribute gives an element a unique name --&gt;
+&lt;h1 id="main-title"&gt;Welcome&lt;/h1&gt;
+
+&lt;!-- The 'class' attribute groups elements for styling --&gt;
+&lt;p class="important"&gt;This is important text&lt;/p&gt;
+
+&lt;!-- The 'style' attribute adds inline CSS styling --&gt;
+&lt;p style="color: blue; font-size: 20px;"&gt;Blue text!&lt;/p&gt;</code></pre>
+        <div class="visual-demo">
+            <p><strong>How these look in a browser:</strong></p>
+            <a href="https://google.com" style="color: #1a73e8;">Go to Google</a>
+            <p style="margin: 10px 0; font-style: italic; color: #666;">[Image of a cute cat would appear here]</p>
+            <h1 id="main-title" style="margin: 10px 0;">Welcome</h1>
+            <p class="important" style="font-weight: bold;">This is important text</p>
+            <p style="color: blue; font-size: 20px;">Blue text!</p>
+        </div>
+    </div>
+
+    <!-- Example 2: Multiple Attributes -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Using Multiple Attributes Together</div>
+        <div class="explanation">
+            <p>One element can have many attributes! Just separate them with spaces.</p>
+        </div>
+        <pre><code>&lt;!-- Image with 3 attributes --&gt;
+&lt;img src="logo.png" alt="Company Logo" width="200"&gt;
+     ↑              ↑                   ↑
+     1st attribute  2nd attribute       3rd attribute
+
+&lt;!-- Link with 3 attributes --&gt;
+&lt;a href="contact.html" class="btn" id="contact-link"&gt;
+  Contact Us
+&lt;/a&gt;
+
+&lt;!-- Input field with 4 attributes --&gt;
+&lt;input type="text" name="username" placeholder="Enter your name" required&gt;
+       ↑           ↑               ↑                             ↑
+       input type  name sent       hint text                     must fill</code></pre>
+        <div class="visual-demo">
+            <p><strong>Rendered result:</strong></p>
+            <p style="font-style: italic; color: #666;">[200px wide Company Logo would appear]</p>
+            <a href="contact.html" style="background: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; display: inline-block;">Contact Us</a>
+            <p style="margin-top: 15px;"><input type="text" name="username" placeholder="Enter your name" required style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px;"></p>
+        </div>
+    </div>
+
+    <!-- Example 3: Attribute Reference Table -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Important Attributes You Should Know</div>
+        <div class="explanation">
+            <p>Here's a cheat sheet of the most useful attributes:</p>
+            
+            <table class="attribute-table">
+                <tr>
+                    <th>Attribute</th>
+                    <th>Used On</th>
+                    <th>What It Does</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><strong>href</strong></td>
+                    <td>&lt;a&gt;</td>
+                    <td>Link destination URL</td>
+                    <td><code>href="page.html"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>src</strong></td>
+                    <td>&lt;img&gt;, &lt;script&gt;</td>
+                    <td>Source file location</td>
+                    <td><code>src="pic.jpg"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>alt</strong></td>
+                    <td>&lt;img&gt;</td>
+                    <td>Alternative text for images</td>
+                    <td><code>alt="Dog photo"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>id</strong></td>
+                    <td>Any element</td>
+                    <td>Unique identifier (use once per page)</td>
+                    <td><code>id="header"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>class</strong></td>
+                    <td>Any element</td>
+                    <td>Group name (can reuse)</td>
+                    <td><code>class="button"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>style</strong></td>
+                    <td>Any element</td>
+                    <td>Inline CSS styling</td>
+                    <td><code>style="color:red"</code></td>
+                </tr>
+                <tr>
+                    <td><strong>title</strong></td>
+                    <td>Any element</td>
+                    <td>Tooltip on hover</td>
+                    <td><code>title="Click me"</code></td>
+                </tr>
+            </table>
+        </div>
+        <pre><code>&lt;!-- Practical example using various attributes --&gt;
+&lt;div id="profile-card" class="card" style="border: 2px solid gray; padding: 20px;"&gt;
+  
+  &lt;img src="avatar.jpg" 
+       alt="User profile picture" 
+       width="100" 
+       title="Hover to see this tooltip!"&gt;
+  
+  &lt;h2 class="username"&gt;Ali Ahmed&lt;/h2&gt;
+  
+  &lt;a href="mailto:ali@example.com" class="email-link"&gt;
+    Email Me
+  &lt;/a&gt;
+  
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>my_card.html</code> with a personal profile card:</p>
+        <ol>
+            <li>Create a <code>&lt;div&gt;</code> with:
+                <ul>
+                    <li><code>id="profile"</code></li>
+                    <li><code>style="border: 3px solid blue; padding: 15px;"</code></li>
+                </ul>
+            </li>
+            <li>Inside the div, add:
+                <ul>
+                    <li>An <code>&lt;h2&gt;</code> with <code>class="name"</code> containing your name</li>
+                    <li>A <code>&lt;p&gt;</code> with <code>class="bio"</code> describing yourself</li>
+                    <li>An <code>&lt;a&gt;</code> tag with:
+                        <ul>
+                            <li><code>href="https://github.com/yourusername"</code></li>
+                            <li><code>title="Visit my GitHub"</code></li>
+                            <li>Text: "My GitHub"</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+        <p><em>Bonus: Add a <code>style</code> attribute to make your name a different color!</em></p>
+    </div>
+
+</body>
+</html>

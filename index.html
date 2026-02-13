@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillseeva DOJO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <button class="toggle-btn" onclick="toggleSidebar()" style="display:none; background:none; border:none; font-size:1.5rem; margin-right:15px; cursor:pointer;">☰</button>
+        <a href="index.html" class="logo">Skillseeva DOJO</a>
+    </header>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="search-box">
+                <input type="text" id="searchBox" placeholder="Search topics...">
+            </div>
+            
+            <div class="nav-section">
+                <h3>HTML Tutorial</h3>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_home.html', this)">HTML Home</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_introduction.html', this)">HTML Introduction</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_editors.html', this)">HTML Editors</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_basic.html', this)">HTML Basic</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_elements.html', this)">HTML Elements</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_attributes.html', this)">HTML Attributes</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_headings.html', this)">HTML Headings</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_paragraphs.html', this)">HTML Paragraphs</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_styles.html', this)">HTML Styles</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_formatting.html', this)">HTML Formatting</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_quotations.html', this)">HTML Quotations</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_comments.html', this)">HTML Comments</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_colors.html', this)">HTML Colors</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_css.html', this)">HTML CSS</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_links.html', this)">HTML Links</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_images.html', this)">HTML Images</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_favicon.html', this)">HTML Favicon</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_page_title.html', this)">HTML Page Title</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_tables.html', this)">HTML Tables</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_lists.html', this)">HTML Lists</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_block_inline.html', this)">HTML Block & Inline</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_div.html', this)">HTML Div</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_classes.html', this)">HTML Classes</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_id.html', this)">HTML Id</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_buttons.html', this)">HTML Buttons</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_iframes.html', this)">HTML Iframes</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_javascript.html', this)">HTML JavaScript</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_file_paths.html', this)">HTML File Paths</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_head.html', this)">HTML Head</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_layout.html', this)">HTML Layout</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_responsive.html', this)">HTML Responsive</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_computercode.html', this)">HTML Computercode</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_semantics.html', this)">HTML Semantics</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_style_guide.html', this)">HTML Style Guide</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_entities.html', this)">HTML Entities</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_symbols.html', this)">HTML Symbols</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_emojis.html', this)">HTML Emojis</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_charsets.html', this)">HTML Charsets</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_url_encode.html', this)">HTML URL Encode</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_vs_xhtml.html', this)">HTML vs. XHTML</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>HTML Forms</h3>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_forms.html', this)">HTML Forms</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_form_attributes.html', this)">HTML Form Attributes</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_form_elements.html', this)">HTML Form Elements</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_input_types.html', this)">HTML Input Types</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_input_attributes.html', this)">HTML Input Attributes</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/input_form_attributes.html', this)">Input Form Attributes</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>HTML Graphics</h3>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_canvas.html', this)">HTML Canvas</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_svg.html', this)">HTML SVG</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>HTML Media</h3>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_media.html', this)">HTML Media</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_video.html', this)">HTML Video</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_audio.html', this)">HTML Audio</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_plugins.html', this)">HTML Plug-ins</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_youtube.html', this)">HTML YouTube</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>HTML APIs</h3>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_web_apis.html', this)">HTML Web APIs</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_geolocation.html', this)">HTML Geolocation</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_drag_and_drop.html', this)">HTML Drag and Drop</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_web_storage.html', this)">HTML Web Storage</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_web_workers.html', this)">HTML Web Workers</a>
+                <a class="nav-link" onclick="loadPage('tutorials/html/html_sse.html', this)">HTML SSE</a>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <iframe id="contentFrame" src="welcome.html" name="content-frame"></iframe>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

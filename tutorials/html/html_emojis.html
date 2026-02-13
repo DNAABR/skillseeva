@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Emojis - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff9c4;
+            padding: 15px;
+            border-left: 5px solid #fbc02d;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        .explanation {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            padding: 15px;
+        }
+        .emoji-card {
+            text-align: center;
+            font-size: 2em;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Emojis</h1>
+
+    <div class="intro-text">
+        <p><strong>What are Emojis?</strong></p>
+        <p>Emojis are fun symbols and icons like 😊 🎉 💻 that make your website more expressive!</p>
+        <p>With UTF-8 encoding, you can use emojis directly in HTML.</p>
+    </div>
+
+    <!-- Example 1: Using Emojis Directly -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Adding Emojis Directly</div>
+        <div class="explanation">
+            <p>The easiest way: Just type or copy-paste emojis into your HTML!</p>
+            <p><strong>Important:</strong> Your HTML file must use UTF-8 encoding.</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;!-- This meta tag is REQUIRED for emojis to work --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Emoji Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    
+    &lt;!-- Type emojis directly in your code --&gt;
+    &lt;h1&gt;Welcome! 👋&lt;/h1&gt;
+    &lt;p&gt;I love coding! 💻&lt;/p&gt;
+    &lt;p&gt;This is awesome! 🎉&lt;/p&gt;
+    &lt;p&gt;Learning is fun! 📚&lt;/p&gt;
+    
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Result in browser:</strong></p>
+            <h1 style="margin: 10px 0;">Welcome! 👋</h1>
+            <p>I love coding! 💻</p>
+            <p>This is awesome! 🎉</p>
+            <p>Learning is fun! 📚</p>
+        </div>
+    </div>
+
+    <!-- Example 2: Emojis Using HTML Codes -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Emojis Using Decimal/Hex Codes</div>
+        <div class="explanation">
+            <p>You can also use HTML entity numbers to display emojis:</p>
+        </div>
+        <pre><code>&lt;!-- Using decimal codes --&gt;
+&lt;p&gt;Happy face: &amp;#128512;&lt;/p&gt;  &lt;!-- Result: 😀 --&gt;
+&lt;p&gt;Heart: &amp;#10084;&lt;/p&gt;  &lt;!-- Result: ❤ --&gt;
+&lt;p&gt;Star: &amp;#11088;&lt;/p&gt;  &lt;!-- Result: ⭐ --&gt;
+
+&lt;!-- Using hexadecimal codes (with x) --&gt;
+&lt;p&gt;Fire: &amp;#x1F525;&lt;/p&gt;  &lt;!-- Result: 🔥 --&gt;
+&lt;p&gt;Rocket: &amp;#x1F680;&lt;/p&gt;  &lt;!-- Result: 🚀 --&gt;
+&lt;p&gt;Trophy: &amp;#x1F3C6;&lt;/p&gt;  &lt;!-- Result: 🏆 --&gt;
+
+&lt;!-- Mixed with text --&gt;
+&lt;button&gt;&amp;#128077; Like&lt;/button&gt;  &lt;!-- 👍 Like button --&gt;
+&lt;a href="#"&gt;Home &amp;#127968;&lt;/a&gt;  &lt;!-- Home 🏠 link --&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Common decimal codes:</strong></p>
+            <ul>
+                <li>&amp;#128512; = 😀 (Grinning Face)</li>
+                <li>&amp;#128077; = 👍 (Thumbs Up)</li>
+                <li>&amp;#10084; = ❤ (Red Heart)</li>
+                <li>&amp;#127881; = 🎉 (Party Popper)</li>
+                <li>&amp;#128293; = 🔥 (Fire)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Example 3: Practical Emoji Use Cases -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: Creative Ways to Use Emojis</div>
+        <div class="explanation">
+            <p>Make your website more engaging with strategic emoji usage:</p>
+        </div>
+        <pre><code>&lt;!-- Navigation with emojis --&gt;
+&lt;nav&gt;
+  &lt;a href="home.html"&gt;🏠 Home&lt;/a&gt;
+  &lt;a href="about.html"&gt;👤 About&lt;/a&gt;
+  &lt;a href="contact.html"&gt;📧 Contact&lt;/a&gt;
+  &lt;a href="blog.html"&gt;📝 Blog&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- Status indicators --&gt;
+&lt;p&gt;✅ Task completed&lt;/p&gt;
+&lt;p&gt;⚠️ Warning message&lt;/p&gt;
+&lt;p&gt;❌ Error occurred&lt;/p&gt;
+&lt;p&gt;ℹ️ Information&lt;/p&gt;
+
+&lt;!-- Social media links --&gt;
+&lt;footer&gt;
+  &lt;p&gt;Follow me:&lt;/p&gt;
+  &lt;a href="#"&gt;📘 Facebook&lt;/a&gt;
+  &lt;a href="#"&gt;🐦 Twitter&lt;/a&gt;
+  &lt;a href="#"&gt;📸 Instagram&lt;/a&gt;
+&lt;/footer&gt;
+
+&lt;!-- Feature list --&gt;
+&lt;ul&gt;
+  &lt;li&gt;⚡ Fast performance&lt;/li&gt;
+  &lt;li&gt;🔒 Secure&lt;/li&gt;
+  &lt;li&gt;💰 Affordable&lt;/li&gt;
+  &lt;li&gt;🌍 Global reach&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Weather display --&gt;
+&lt;div&gt;
+  &lt;h3&gt;Weather Today&lt;/h3&gt;
+  &lt;p&gt;☀️ Sunny - 25°C&lt;/p&gt;
+  &lt;p&gt;🌧️ Chance of rain: 20%&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <div class="explanation">
+            <p><strong>Emoji categories:</strong></p>
+            <div class="emoji-grid">
+                <div class="emoji-card" title="Smiley">😀</div>
+                <div class="emoji-card" title="Heart">❤️</div>
+                <div class="emoji-card" title="Fire">🔥</div>
+                <div class="emoji-card" title="Star">⭐</div>
+                <div class="emoji-card" title="Rocket">🚀</div>
+                <div class="emoji-card" title="Trophy">🏆</div>
+                <div class="emoji-card" title="Pizza">🍕</div>
+                <div class="emoji-card" title="Book">📚</div>
+                <div class="emoji-card" title="Computer">💻</div>
+                <div class="emoji-card" title="Music">🎵</div>
+                <div class="emoji-card" title="Camera">📷</div>
+                <div class="emoji-card" title="Gift">🎁</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Create <code>emoji_profile.html</code> with emojis for visual appeal:</p>
+        <ol>
+            <li>Add <code>&lt;meta charset="UTF-8"&gt;</code> in the head</li>
+            <li>Create a heading with a wave emoji (👋)</li>
+            <li>Make a navigation menu with:
+                <ul>
+                    <li>🏠 Home</li>
+                    <li>📝 Blog</li>
+                    <li>📧 Contact</li>
+                </ul>
+            </li>
+            <li>Create a hobbies list using emojis:
+                <ul>
+                    <li>💻 Coding</li>
+                    <li>📚 Reading</li>
+                    <li>🎮 Gaming</li>
+                </ul>
+            </li>
+            <li>Add a status message with checkmark (✅) or fire (🔥) emoji</li>
+        </ol>
+        <p><em>Tip: You can copy emojis from websites like emojipedia.org!</em></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML YouTube - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML YouTube Videos</h1>
+    
+    <div class="intro-text">
+        <p>Want to add YouTube videos to your website? It's super easy with iframe embedding! No downloads, no hosting - just embed and play.</p>
+        <p><strong>Why YouTube embedding rocks:</strong> Free hosting, automatic mobile optimization, and billions of videos at your fingertips!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic YouTube Embedding</h3>
+        <p>The simplest way to embed a YouTube video:</p>
+        <pre><code>&lt;!-- Step 1: Get the Video ID from YouTube URL --&gt;
+&lt;!-- Example: https://www.youtube.com/watch?v=dQw4w9WgXcQ --&gt;
+&lt;!-- Video ID is: dQw4w9WgXcQ (everything after "v=") --&gt;
+
+&lt;!-- Step 2: Embed with iframe --&gt;
+&lt;iframe width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Simple embed --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Embed with autoplay (muted) --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&amp;mute=1"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Embed starting at specific time (30 seconds) --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?start=30"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Embed with loop --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?loop=1&amp;playlist=VIDEO_ID"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Hide controls --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?controls=0"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Hide related videos at end --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?rel=0"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Combine multiple parameters --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=VIDEO_ID&amp;controls=0"&gt;
+&lt;/iframe&gt;</code></pre>
+        
+        <p><strong>YouTube URL Parameters:</strong></p>
+        <ul>
+            <li><code>autoplay=1</code> - Auto-play video (must be muted)</li>
+            <li><code>mute=1</code> - Start muted</li>
+            <li><code>loop=1</code> - Loop video (needs playlist parameter)</li>
+            <li><code>controls=0</code> - Hide player controls</li>
+            <li><code>start=30</code> - Start at 30 seconds</li>
+            <li><code>end=60</code> - End at 60 seconds</li>
+            <li><code>rel=0</code> - Don't show related videos</li>
+            <li><code>modestbranding=1</code> - Minimal YouTube branding</li>
+            <li><code>playlist=VIDEO_ID</code> - Required for loop to work</li>
+        </ul>
+        
+        <p><strong>Getting the Video ID:</strong></p>
+        <ul>
+            <li>From <code>youtube.com/watch?v=<strong>VIDEO_ID</strong></code></li>
+            <li>From <code>youtu.be/<strong>VIDEO_ID</strong></code></li>
+            <li>It's the unique code after v= or after youtu.be/</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Responsive YouTube Embeds</h3>
+        <p>Make YouTube videos responsive and mobile-friendly:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    /* Responsive YouTube embed container */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    
+    /* Styled video card */
+    .video-card {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .video-card h3 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      margin: 0;
+      text-align: center;
+    }
+    
+    .video-card .video-container {
+      margin: 0;
+    }
+    
+    .video-description {
+      padding: 20px;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+    
+    /* Video grid layout */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+    
+    .video-item {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    
+    .video-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .video-title {
+      padding: 15px;
+      background-color: #f8f9fa;
+      font-weight: bold;
+      text-align: center;
+      color: #2c3e50;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Responsive video card --&gt;
+  &lt;div class="video-card"&gt;
+    &lt;h3&gt;📺 Featured Tutorial&lt;/h3&gt;
+    &lt;div class="video-container"&gt;
+      &lt;iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+              title="YouTube video player" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen&gt;
+      &lt;/iframe&gt;
+    &lt;/div&gt;
+    &lt;div class="video-description"&gt;
+      &lt;p&gt;&lt;strong&gt;Learn HTML in 10 Minutes!&lt;/strong&gt;&lt;/p&gt;
+      &lt;p&gt;This comprehensive tutorial covers everything you need to know about HTML basics, from tags to elements and beyond.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Video grid --&gt;
+  &lt;h2 style="text-align: center; color: #2c3e50; margin-top: 60px;"&gt;More Tutorials&lt;/h2&gt;
+  &lt;div class="video-grid"&gt;
+    &lt;div class="video-item"&gt;
+      &lt;div class="video-container"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID_1" 
+                frameborder="0" 
+                allowfullscreen&gt;
+        &lt;/iframe&gt;
+      &lt;/div&gt;
+      &lt;div class="video-title"&gt;HTML Basics&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="video-item"&gt;
+      &lt;div class="video-container"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID_2" 
+                frameborder="0" 
+                allowfullscreen&gt;
+        &lt;/iframe&gt;
+      &lt;/div&gt;
+      &lt;div class="video-title"&gt;CSS Styling&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="video-item"&gt;
+      &lt;div class="video-container"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID_3" 
+                frameborder="0" 
+                allowfullscreen&gt;
+        &lt;/iframe&gt;
+      &lt;/div&gt;
+      &lt;div class="video-title"&gt;JavaScript Magic&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Video playlist section --&gt;
+  &lt;div style="max-width: 900px; margin: 60px auto; background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"&gt;
+    &lt;h2 style="color: #2c3e50; text-align: center;"&gt;🎬 Complete Course Playlist&lt;/h2&gt;
+    
+    &lt;!-- Embed a YouTube playlist --&gt;
+    &lt;div class="video-container"&gt;
+      &lt;iframe src="https://www.youtube.com/embed/videoseries?list=PLAYLIST_ID" 
+              frameborder="0" 
+              allowfullscreen&gt;
+      &lt;/iframe&gt;
+    &lt;/div&gt;
+    
+    &lt;p style="text-align: center; margin-top: 20px; color: #7f8c8d;"&gt;
+      Watch all 25 videos in sequence!
+    &lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Background video (muted autoplay) --&gt;
+  &lt;div style="position: relative; height: 400px; overflow: hidden; margin: 60px 0;"&gt;
+    &lt;div style="position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%);"&gt;
+      &lt;div class="video-container"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=VIDEO_ID&amp;controls=0" 
+                frameborder="0"&gt;
+        &lt;/iframe&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; text-align: center; color: white;"&gt;
+      &lt;h1 style="font-size: 48px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);"&gt;Learn Web Development&lt;/h1&gt;
+      &lt;button style="padding: 15px 30px; background-color: #e74c3c; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer;"&gt;
+        Start Learning
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Aspect Ratio Formula:</strong></p>
+        <ul>
+            <li><strong>16:9 (Standard):</strong> <code>padding-bottom: 56.25%;</code></li>
+            <li><strong>4:3:</strong> <code>padding-bottom: 75%;</code></li>
+            <li><strong>21:9 (Ultrawide):</strong> <code>padding-bottom: 42.86%;</code></li>
+        </ul>
+        
+        <p><strong>Why Responsive Matters:</strong></p>
+        <ul>
+            <li>📱 Works perfectly on mobile devices</li>
+            <li>💻 Scales to any screen size</li>
+            <li>🎯 Maintains aspect ratio (no stretching!)</li>
+            <li>✨ Professional appearance</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Advanced YouTube Features</h3>
+        <p>JavaScript control and creative implementations:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .youtube-player {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .control-btn {
+      padding: 12px 25px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    
+    .control-btn:hover {
+      background-color: #2980b9;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- YouTube Player with JavaScript API --&gt;
+  &lt;div class="youtube-player"&gt;
+    &lt;h2 style="text-align: center; color: #2c3e50;"&gt;🎮 Interactive YouTube Player&lt;/h2&gt;
+    
+    &lt;div class="video-container"&gt;
+      &lt;iframe id="ytPlayer" 
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1" 
+              frameborder="0" 
+              allowfullscreen&gt;
+      &lt;/iframe&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="controls"&gt;
+      &lt;button class="control-btn" onclick="playVideo()"&gt;▶️ Play&lt;/button&gt;
+      &lt;button class="control-btn" onclick="pauseVideo()"&gt;⏸️ Pause&lt;/button&gt;
+      &lt;button class="control-btn" onclick="stopVideo()"&gt;⏹️ Stop&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Load YouTube IFrame API --&gt;
+  &lt;script src="https://www.youtube.com/iframe_api"&gt;&lt;/script&gt;
+  
+  &lt;script&gt;
+    let player;
+    
+    // Initialize YouTube player when API is ready
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytPlayer', {
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+    
+    function onPlayerReady(event) {
+      console.log('Player is ready!');
+    }
+    
+    function onPlayerStateChange(event) {
+      if (event.data == YT.PlayerState.PLAYING) {
+        console.log('Video is playing');
+      }
+    }
+    
+    function playVideo() {
+      player.playVideo();
+    }
+    
+    function pauseVideo() {
+      player.pauseVideo();
+    }
+    
+    function stopVideo() {
+      player.stopVideo();
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Multiple video selector --&gt;
+  &lt;div style="max-width: 800px; margin: 60px auto; background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"&gt;
+    &lt;h2 style="text-align: center; color: #2c3e50;"&gt;🎞️ Video Selector&lt;/h2&gt;
+    
+    &lt;div class="video-container" id="mainVideo"&gt;
+      &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID_1" 
+              frameborder="0" 
+              allowfullscreen&gt;
+      &lt;/iframe&gt;
+    &lt;/div&gt;
+    
+    &lt;div style="display: flex; justify-content: center; gap: 15px; margin-top: 25px;"&gt;
+      &lt;button onclick="changeVideo('VIDEO_ID_1', 'Tutorial 1')" 
+              style="padding: 12px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Tutorial 1
+      &lt;/button&gt;
+      &lt;button onclick="changeVideo('VIDEO_ID_2', 'Tutorial 2')" 
+              style="padding: 12px 20px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Tutorial 2
+      &lt;/button&gt;
+      &lt;button onclick="changeVideo('VIDEO_ID_3', 'Tutorial 3')" 
+              style="padding: 12px 20px; background-color: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;"&gt;
+        Tutorial 3
+      &lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;p id="videoTitle" style="text-align: center; margin-top: 20px; color: #7f8c8d; font-weight: bold;"&gt;
+      Now Playing: Tutorial 1
+    &lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function changeVideo(videoId, title) {
+      const container = document.getElementById('mainVideo');
+      const titleEl = document.getElementById('videoTitle');
+      
+      container.innerHTML = `
+        &lt;iframe src="https://www.youtube.com/embed/${videoId}" 
+                frameborder="0" 
+                allowfullscreen 
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"&gt;
+        &lt;/iframe&gt;
+      `;
+      
+      titleEl.textContent = `Now Playing: ${title}`;
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Thumbnail with custom play button --&gt;
+  &lt;div style="max-width: 600px; margin: 60px auto;"&gt;
+    &lt;h3 style="text-align: center; color: #2c3e50;"&gt;Custom Thumbnail Play Button&lt;/h3&gt;
+    
+    &lt;div id="thumbnailContainer" 
+         style="position: relative; cursor: pointer; border-radius: 10px; overflow: hidden;"
+         onclick="loadVideo()"&gt;
+      &lt;img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" 
+           alt="Video thumbnail" 
+           style="width: 100%; display: block;"&gt;
+      &lt;div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background-color: rgba(255,0,0,0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center;"&gt;
+        &lt;div style="width: 0; height: 0; border-left: 25px solid white; border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 5px;"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function loadVideo() {
+      const container = document.getElementById('thumbnailContainer');
+      container.innerHTML = `
+        &lt;div class="video-container"&gt;
+          &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1" 
+                  frameborder="0" 
+                  allowfullscreen&gt;
+          &lt;/iframe&gt;
+        &lt;/div&gt;
+      `;
+    }
+  &lt;/script&gt;
+  
+  &lt;!-- Course module with timestamps --&gt;
+  &lt;div style="max-width: 900px; margin: 60px auto; background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"&gt;
+    &lt;h2 style="color: #2c3e50; text-align: center;"&gt;📚 Video Course Chapters&lt;/h2&gt;
+    
+    &lt;div class="video-container" id="courseVideo"&gt;
+      &lt;iframe id="chapterPlayer" 
+              src="https://www.youtube.com/embed/VIDEO_ID" 
+              frameborder="0" 
+              allowfullscreen&gt;
+      &lt;/iframe&gt;
+    &lt;/div&gt;
+    
+    &lt;div style="margin-top: 30px;"&gt;
+      &lt;h3 style="color: #2c3e50;"&gt;Chapters:&lt;/h3&gt;
+      &lt;div style="display: flex; flex-direction: column; gap: 10px;"&gt;
+        &lt;button onclick="jumpToTime(0)" 
+                style="padding: 15px; background-color: #f8f9fa; border: 2px solid #ecf0f1; border-radius: 5px; text-align: left; cursor: pointer;"&gt;
+          &lt;strong&gt;0:00&lt;/strong&gt; - Introduction
+        &lt;/button&gt;
+        &lt;button onclick="jumpToTime(120)" 
+                style="padding: 15px; background-color: #f8f9fa; border: 2px solid #ecf0f1; border-radius: 5px; text-align: left; cursor: pointer;"&gt;
+          &lt;strong&gt;2:00&lt;/strong&gt; - HTML Basics
+        &lt;/button&gt;
+        &lt;button onclick="jumpToTime(300)" 
+                style="padding: 15px; background-color: #f8f9fa; border: 2px solid #ecf0f1; border-radius: 5px; text-align: left; cursor: pointer;"&gt;
+          &lt;strong&gt;5:00&lt;/strong&gt; - CSS Styling
+        &lt;/button&gt;
+        &lt;button onclick="jumpToTime(480)" 
+                style="padding: 15px; background-color: #f8f9fa; border: 2px solid #ecf0f1; border-radius: 5px; text-align: left; cursor: pointer;"&gt;
+          &lt;strong&gt;8:00&lt;/strong&gt; - JavaScript Basics
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;script&gt;
+    function jumpToTime(seconds) {
+      const iframe = document.getElementById('chapterPlayer');
+      iframe.src = `https://www.youtube.com/embed/VIDEO_ID?start=${seconds}&amp;autoplay=1`;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>YouTube Thumbnail URLs:</strong></p>
+        <ul>
+            <li><code>https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg</code> - High quality</li>
+            <li><code>https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg</code> - Medium quality</li>
+            <li><code>https://img.youtube.com/vi/VIDEO_ID/mqdefault.jpg</code> - Lower quality</li>
+        </ul>
+        
+        <p><strong>Pro Tips:</strong></p>
+        <ul>
+            <li>✅ Use lazy loading for better performance</li>
+            <li>✅ Show thumbnails first, load iframe on click</li>
+            <li>✅ Add chapter markers for long videos</li>
+            <li>✅ Use playlists for course content</li>
+            <li>✅ Test autoplay (usually requires mute)</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Master YouTube embedding!</strong></p>
+        <ul>
+            <li>Embed a YouTube video with responsive design</li>
+            <li>Create a video grid with 4-6 tutorial videos</li>
+            <li>Build a video selector that switches between 3 different videos</li>
+            <li>Add custom thumbnail that loads video on click</li>
+            <li>Create a video course page with chapter timestamps</li>
+            <li>BONUS: Build a complete video learning platform with playlist, progress tracking, and interactive chapters!</li>
+        </ul>
+        <p><em>Remember: Always use responsive containers for mobile-friendly videos!</em></p>
+    </div>
+</body>
+</html>

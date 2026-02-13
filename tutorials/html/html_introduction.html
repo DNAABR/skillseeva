@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Introduction - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 5px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            background-color: #eee;
+            padding: 10px 15px;
+            font-weight: bold;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+        }
+        .example-header.basic { background-color: #e3f2fd; color: #1565c0; }
+        .example-header.practical { background-color: #e8f5e9; color: #2e7d32; }
+        .example-header.challenge { background-color: #fff3e0; color: #ef6c00; }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #d63384;
+        }
+        .explanation {
+            margin: 15px 0;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Introduction</h1>
+
+    <div class="intro-text">
+        <p><strong>HTML</strong> stands for <strong>H</strong>yper<strong>T</strong>ext <strong>M</strong>arkup <strong>L</strong>anguage.</p>
+        <p>It is the standard language for creating web pages. Think of HTML as the skeleton or structure of a website.</p>
+        <p>Just like a house has a frame before you add paint (CSS) and electricity (JavaScript), a website needs HTML to define its content.</p>
+    </div>
+
+    <h2>How HTML Works</h2>
+    <p>HTML uses "tags" to tell the browser how to display content. Tags are surrounded by angle brackets, like <code>&lt;tagname&gt;</code>.</p>
+    <p>Most tags come in pairs: an <strong>opening tag</strong> (like <code>&lt;p&gt;</code>) and a <strong>closing tag</strong> (like <code>&lt;/p&gt;</code>).</p>
+
+    <!-- Example 1: Basic Structure -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: The Smallest Web Page</div>
+        <div class="explanation" style="padding: 0 15px;">
+            <p>This is the absolute minimum code you need to create a valid web page.</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt; &lt;!-- Tells the browser this is an HTML5 document --&gt;
+&lt;html&gt;          &lt;!-- The root element of our page --&gt;
+  &lt;body&gt;        &lt;!-- Contains everything visible on the screen --&gt;
+    
+    &lt;h1&gt;Hello World!&lt;/h1&gt;  &lt;!-- A large heading --&gt;
+    
+    &lt;p&gt;This is my first website.&lt;/p&gt; &lt;!-- A paragraph of text --&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <p>Let's break down the parts:</p>
+    <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code>: Must be the very first line. It's not an HTML tag; it's an instruction to the web browser about what version of HTML the page is written in.</li>
+        <li><code>&lt;html&gt;</code>: This tag wraps the entire page content.</li>
+        <li><code>&lt;body&gt;</code>: Only content inside this tag is shown to the user.</li>
+    </ul>
+
+    <!-- Example 2: A Real Page -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: A Complete Page Structure</div>
+        <div class="explanation" style="padding: 0 15px;">
+            <p>Real websites usually have a <code>&lt;head&gt;</code> section for settings and a <code>&lt;title&gt;</code>.</p>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt; &lt;!-- lang="en" helps search engines know this is English --&gt;
+  
+  &lt;head&gt; &lt;!-- This section is for computer settings, not visible content --&gt;
+    &lt;meta charset="UTF-8"&gt; &lt;!-- Allows special characters and emojis --&gt;
+    &lt;title&gt;My Awesome Page&lt;/title&gt; &lt;!-- Shown in the browser tab --&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt; &lt;!-- Visible content starts here --&gt;
+    
+    &lt;h1&gt;Welcome to My Profile&lt;/h1&gt;
+
+    &lt;h2&gt;About Me&lt;/h2&gt;
+    &lt;p&gt;I am learning to code HTML! It is fun and easy.&lt;/p&gt;
+
+    &lt;h2&gt;My Hobbies&lt;/h2&gt;
+    &lt;p&gt;Coding, Gaming, and Reading.&lt;/p&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p>Copy the code from Example 2 into a new file on your computer.</p>
+        <p><strong>Try to change the following:</strong></p>
+        <ol>
+            <li>Change the browser tab title (<code>&lt;title&gt;</code>) to your own name.</li>
+            <li>Change the main heading (<code>&lt;h1&gt;</code>) to "My First Webpage".</li>
+            <li>Add a new <code>&lt;h2&gt;</code> heading for "My Favorite Foods".</li>
+            <li>Add a <code>&lt;p&gt;</code> paragraph below it listing 3 foods you like.</li>
+        </ol>
+        <p><em>Hint: Make sure you put your new code inside the <code>&lt;body&gt;</code> tags!</em></p>
+    </div>
+
+</body>
+</html>

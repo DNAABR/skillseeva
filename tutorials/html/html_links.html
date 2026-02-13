@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Links - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Links</h1>
+    
+    <div class="intro-text">
+        <p>Links are the foundation of the web! The <code>&lt;a&gt;</code> (anchor) tag creates clickable links that take you to other pages, sections, or even trigger actions like sending emails.</p>
+        <p><strong>Essential attribute:</strong> The <code>href</code> (hypertext reference) tells the link where to go!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Links</h3>
+        <p>Creating simple links to websites and pages:</p>
+        <pre><code>&lt;!-- Link to an external website --&gt;
+&lt;a href="https://www.google.com"&gt;Visit Google&lt;/a&gt;
+
+&lt;!-- Link to another page on your site --&gt;
+&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+
+&lt;!-- Link to a page in a subfolder --&gt;
+&lt;a href="pages/contact.html"&gt;Contact Page&lt;/a&gt;
+
+&lt;!-- Link that opens in a new tab using target="_blank" --&gt;
+&lt;a href="https://www.youtube.com" target="_blank"&gt;
+  Open YouTube in New Tab
+&lt;/a&gt;
+
+&lt;!-- Multiple links in a list --&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <a href="https://www.google.com">Visit Google</a><br>
+            <a href="about.html">About Us</a><br>
+            <a href="https://www.youtube.com" target="_blank">Open YouTube in New Tab</a>
+        </div>
+        <p><strong>Pro Tip:</strong> Always use target="_blank" for external links so users don't lose your site!</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Special Link Types</h3>
+        <p>Links can do more than just navigate - they can jump to sections, send emails, and make calls:</p>
+        <pre><code>&lt;!-- Anchor link jumps to a section with id="top" --&gt;
+&lt;a href="#top"&gt;Back to Top&lt;/a&gt;
+
+&lt;!-- Create the target section --&gt;
+&lt;h2 id="top"&gt;Top of Page&lt;/h2&gt;
+
+&lt;!-- Email link opens the user's email program --&gt;
+&lt;a href="mailto:contact@example.com"&gt;Send us an Email&lt;/a&gt;
+
+&lt;!-- Email with subject and body pre-filled --&gt;
+&lt;a href="mailto:help@example.com?subject=Help Request&body=I need help with..."&gt;
+  Email Support Team
+&lt;/a&gt;
+
+&lt;!-- Phone link (clickable on mobile devices) --&gt;
+&lt;a href="tel:+1234567890"&gt;Call Us: (123) 456-7890&lt;/a&gt;
+
+&lt;!-- Download link --&gt;
+&lt;a href="files/resume.pdf" download&gt;Download My Resume&lt;/a&gt;
+
+&lt;!-- Link to nothing (useful for JavaScript) --&gt;
+&lt;a href="#" onclick="alert('Hello!')"&gt;Click Me&lt;/a&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <a href="#top">Back to Top</a><br>
+            <a href="mailto:contact@example.com">Send us an Email</a><br>
+            <a href="tel:+1234567890">Call Us: (123) 456-7890</a><br>
+            <a href="#" onclick="alert('Hello!')">Click Me</a>
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Styled Link Buttons</h3>
+        <p>Transform boring links into beautiful buttons:</p>
+        <pre><code>&lt;!-- Simple button link --&gt;
+&lt;a href="signup.html" style="background-color: #3498db; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;"&gt;
+  Sign Up Now!
+&lt;/a&gt;
+
+&lt;!-- Gradient button --&gt;
+&lt;a href="learn-more.html" style="background: linear-gradient(to right, #667eea, #764ba2); color: white; padding: 15px 40px; text-decoration: none; border-radius: 25px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.2);"&gt;
+  Learn More 🚀
+&lt;/a&gt;
+
+&lt;!-- Icon button --&gt;
+&lt;a href="download.html" style="background-color: #27ae60; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;"&gt;
+  📥 Download Now
+&lt;/a&gt;
+
+&lt;!-- Outline button --&gt;
+&lt;a href="contact.html" style="border: 2px solid #e74c3c; color: #e74c3c; padding: 10px 25px; text-decoration: none; border-radius: 5px; display: inline-block; transition: 0.3s;"&gt;
+  Contact Us
+&lt;/a&gt;
+
+&lt;!-- Social media link buttons --&gt;
+&lt;div style="display: flex; gap: 10px; margin-top: 20px;"&gt;
+  &lt;a href="https://facebook.com" style="background-color: #1877f2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;"&gt;
+    Facebook
+  &lt;/a&gt;
+  &lt;a href="https://twitter.com" style="background-color: #1da1f2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;"&gt;
+    Twitter
+  &lt;/a&gt;
+  &lt;a href="https://instagram.com" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;"&gt;
+    Instagram
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <a href="#" style="background-color: #3498db; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 5px;">Sign Up Now!</a>
+            <a href="#" style="background: linear-gradient(to right, #667eea, #764ba2); color: white; padding: 15px 40px; text-decoration: none; border-radius: 25px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.2); margin: 5px;">Learn More 🚀</a>
+            <a href="#" style="background-color: #27ae60; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; margin: 5px;">📥 Download Now</a>
+            <a href="#" style="border: 2px solid #e74c3c; color: #e74c3c; padding: 10px 25px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 5px;">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Build a navigation system!</strong></p>
+        <ul>
+            <li>Create a navigation menu with at least 4 links</li>
+            <li>Add an email link with a pre-filled subject line</li>
+            <li>Create anchor links that jump to different sections of your page</li>
+            <li>Style at least one link to look like a button</li>
+            <li>Add external links that open in new tabs</li>
+            <li>BONUS: Create a "Back to Top" button that appears at the bottom of a long page!</li>
+        </ul>
+        <p><em>Remember: Links are what make the web connected - use them wisely!</em></p>
+    </div>
+</body>
+</html>

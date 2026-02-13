@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Images - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Images</h1>
+    
+    <div class="intro-text">
+        <p>Images make websites come alive! The <code>&lt;img&gt;</code> tag embeds images in your webpage. Unlike most HTML tags, <code>&lt;img&gt;</code> is self-closing (no closing tag needed).</p>
+        <p><strong>Important attributes:</strong> <code>src</code> (source - where the image is) and <code>alt</code> (alternative text - describes the image for accessibility).</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Image Syntax</h3>
+        <p>The essential elements of displaying an image:</p>
+        <pre><code>&lt;!-- Basic image with src and alt --&gt;
+&lt;img src="puppy.jpg" alt="A cute golden retriever puppy"&gt;
+
+&lt;!-- Image from a folder --&gt;
+&lt;img src="images/sunset.jpg" alt="Beautiful sunset over the ocean"&gt;
+
+&lt;!-- Image from the web (absolute URL) --&gt;
+&lt;img src="https://via.placeholder.com/300x200" alt="Placeholder image"&gt;
+
+&lt;!-- Image with width and height (in pixels) --&gt;
+&lt;img src="logo.png" alt="Company logo" width="200" height="100"&gt;
+
+&lt;!-- Image with just width (height adjusts automatically) --&gt;
+&lt;img src="banner.jpg" alt="Website banner" width="600"&gt;
+
+&lt;!-- Always include alt text for accessibility! --&gt;
+&lt;img src="cat.jpg" alt="Orange tabby cat sleeping on a couch"&gt;</code></pre>
+        
+        <p><strong>Demo with placeholder images:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <img src="https://via.placeholder.com/300x200/3498db/ffffff?text=Sample+Image" alt="Sample blue image" style="display: block; margin: 10px 0;">
+            <img src="https://via.placeholder.com/400x150/27ae60/ffffff?text=Banner+Image" alt="Sample banner" width="400" style="display: block; margin: 10px 0;">
+        </div>
+        <p><strong>Why alt text matters:</strong> Screen readers use it for visually impaired users, and it shows if the image doesn't load!</p>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Responsive and Styled Images</h3>
+        <p>Make images look great on all devices and add visual flair:</p>
+        <pre><code>&lt;!-- Responsive image (scales with screen size) --&gt;
+&lt;img src="photo.jpg" alt="Landscape photo" style="max-width: 100%; height: auto;"&gt;
+
+&lt;!-- Image with rounded corners --&gt;
+&lt;img src="profile.jpg" alt="Profile picture" style="width: 200px; border-radius: 10px;"&gt;
+
+&lt;!-- Circular image (perfect for avatars) --&gt;
+&lt;img src="avatar.jpg" alt="User avatar" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;"&gt;
+
+&lt;!-- Image with border and shadow --&gt;
+&lt;img src="product.jpg" alt="Product photo" style="width: 300px; border: 3px solid #3498db; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 8px;"&gt;
+
+&lt;!-- Image as a link (clickable) --&gt;
+&lt;a href="gallery.html"&gt;
+  &lt;img src="thumbnail.jpg" alt="Click to view gallery" style="width: 200px; cursor: pointer;"&gt;
+&lt;/a&gt;
+
+&lt;!-- Image with caption using figure --&gt;
+&lt;figure style="margin: 0; text-align: center;"&gt;
+  &lt;img src="artwork.jpg" alt="Digital artwork" style="width: 400px; border-radius: 10px;"&gt;
+  &lt;figcaption style="margin-top: 10px; color: #666; font-style: italic;"&gt;
+    "Sunset Dreams" - Digital Art, 2026
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        
+        <p><strong>Demo:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <img src="https://via.placeholder.com/200/e74c3c/ffffff?text=Rounded" alt="Rounded image" style="width: 200px; border-radius: 10px; margin: 10px;">
+            <img src="https://via.placeholder.com/150/9b59b6/ffffff?text=Circle" alt="Circular image" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin: 10px;">
+            <img src="https://via.placeholder.com/250/27ae60/ffffff?text=Shadow" alt="Image with shadow" style="width: 250px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 8px; margin: 10px;">
+        </div>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Image Gallery and Effects</h3>
+        <p>Create professional image layouts and hover effects:</p>
+        <pre><code>&lt;!-- Simple image gallery with grid layout --&gt;
+&lt;div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;"&gt;
+  &lt;!-- Each image in the grid --&gt;
+  &lt;img src="photo1.jpg" alt="Gallery image 1" style="width: 100%; border-radius: 8px;"&gt;
+  &lt;img src="photo2.jpg" alt="Gallery image 2" style="width: 100%; border-radius: 8px;"&gt;
+  &lt;img src="photo3.jpg" alt="Gallery image 3" style="width: 100%; border-radius: 8px;"&gt;
+  &lt;img src="photo4.jpg" alt="Gallery image 4" style="width: 100%; border-radius: 8px;"&gt;
+  &lt;img src="photo5.jpg" alt="Gallery image 5" style="width: 100%; border-radius: 8px;"&gt;
+  &lt;img src="photo6.jpg" alt="Gallery image 6" style="width: 100%; border-radius: 8px;"&gt;
+&lt;/div&gt;
+
+&lt;!-- Image card with overlay text --&gt;
+&lt;div style="position: relative; display: inline-block;"&gt;
+  &lt;img src="hero-bg.jpg" alt="Hero background" style="width: 600px; display: block;"&gt;
+  &lt;div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px;"&gt;
+    &lt;h2&gt;Welcome to Our Site&lt;/h2&gt;
+    &lt;p&gt;Discover Amazing Content&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Image with CSS filter effects --&gt;
+&lt;img src="photo.jpg" alt="Grayscale" style="width: 200px; filter: grayscale(100%);"&gt;
+&lt;img src="photo.jpg" alt="Sepia tone" style="width: 200px; filter: sepia(100%);"&gt;
+&lt;img src="photo.jpg" alt="Blur effect" style="width: 200px; filter: blur(2px);"&gt;
+&lt;img src="photo.jpg" alt="Brightness" style="width: 200px; filter: brightness(150%);"&gt;
+
+&lt;!-- Polaroid-style image frame --&gt;
+&lt;div style="background: white; padding: 15px 15px 60px 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); display: inline-block; transform: rotate(-3deg);"&gt;
+  &lt;img src="memory.jpg" alt="Polaroid photo" style="width: 250px; display: block;"&gt;
+  &lt;p style="text-align: center; margin-top: 20px; font-family: 'Courier New', monospace;"&gt;
+    Summer 2026 ☀️
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Gallery Demo:</strong></p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 1px solid #ddd; padding: 15px; background: white;">
+            <img src="https://via.placeholder.com/200/FF6B6B/ffffff?text=1" alt="Gallery 1" style="width: 100%; border-radius: 8px;">
+            <img src="https://via.placeholder.com/200/4ECDC4/ffffff?text=2" alt="Gallery 2" style="width: 100%; border-radius: 8px;">
+            <img src="https://via.placeholder.com/200/45B7D1/ffffff?text=3" alt="Gallery 3" style="width: 100%; border-radius: 8px;">
+            <img src="https://via.placeholder.com/200/FFA07A/ffffff?text=4" alt="Gallery 4" style="width: 100%; border-radius: 8px;">
+            <img src="https://via.placeholder.com/200/98D8C8/ffffff?text=5" alt="Gallery 5" style="width: 100%; border-radius: 8px;">
+            <img src="https://via.placeholder.com/200/F7DC6F/333333?text=6" alt="Gallery 6" style="width: 100%; border-radius: 8px;">
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create an image showcase!</strong></p>
+        <ul>
+            <li>Add 5 images to a page (can use placeholder images from placeholder.com)</li>
+            <li>Make at least one image circular (border-radius: 50%)</li>
+            <li>Create a clickable image that links to another page</li>
+            <li>Use the &lt;figure&gt; and &lt;figcaption&gt; tags for one image</li>
+            <li>Make a simple 2x2 or 3x3 photo grid</li>
+            <li>BONUS: Add hover effects that make images slightly larger or add a shadow!</li>
+        </ul>
+        <p><em>Remember: Always use alt text, and optimize image sizes for faster loading!</em></p>
+    </div>
+</body>
+</html>

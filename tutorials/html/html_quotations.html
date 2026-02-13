@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Quotations - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Quotations and Citations</h1>
+    
+    <div class="intro-text">
+        <p>When you quote someone or cite a source, HTML has special tags to mark that text properly! These tags help distinguish quotes from regular text and give credit where it's due.</p>
+        <p><strong>Why it matters:</strong> Using proper quotation tags helps search engines understand your content better and makes your page more accessible to screen readers.</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Blockquotes and Inline Quotes</h3>
+        <p>The two main ways to show quotations:</p>
+        <pre><code>&lt;!-- &lt;blockquote&gt; for longer quotes that should be displayed as a block --&gt;
+&lt;blockquote&gt;
+  The only way to do great work is to love what you do. 
+  If you haven't found it yet, keep looking. Don't settle.
+&lt;/blockquote&gt;
+&lt;p&gt;- Steve Jobs&lt;/p&gt;
+
+&lt;!-- You can add the cite attribute to show the source --&gt;
+&lt;blockquote cite="https://www.apple.com"&gt;
+  Innovation distinguishes between a leader and a follower.
+&lt;/blockquote&gt;
+
+&lt;!-- &lt;q&gt; for short inline quotes (adds quotation marks automatically) --&gt;
+&lt;p&gt;
+  As Albert Einstein said, &lt;q&gt;Imagination is more important than knowledge.&lt;/q&gt;
+&lt;/p&gt;
+
+&lt;!-- Regular quotes vs q tag comparison --&gt;
+&lt;p&gt;With regular quotes: "This needs manual quote marks"&lt;/p&gt;
+&lt;p&gt;With q tag: &lt;q&gt;This gets quotes automatically&lt;/q&gt;&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <blockquote>
+                The only way to do great work is to love what you do. 
+                If you haven't found it yet, keep looking. Don't settle.
+            </blockquote>
+            <p>- Steve Jobs</p>
+            <blockquote cite="https://www.apple.com">
+                Innovation distinguishes between a leader and a follower.
+            </blockquote>
+            <p>As Albert Einstein said, <q>Imagination is more important than knowledge.</q></p>
+            <p>With regular quotes: "This needs manual quote marks"</p>
+            <p>With q tag: <q>This gets quotes automatically</q></p>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Abbreviations and Citations</h3>
+        <p>Mark abbreviations and cite sources properly:</p>
+        <pre><code>&lt;!-- &lt;abbr&gt; shows the full meaning when you hover over it --&gt;
+&lt;p&gt;
+  I love &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;! 
+  It's the foundation of the &lt;abbr title="World Wide Web"&gt;WWW&lt;/abbr&gt;.
+&lt;/p&gt;
+
+&lt;!-- More abbreviation examples --&gt;
+&lt;p&gt;
+  Send me a message via &lt;abbr title="Electronic Mail"&gt;email&lt;/abbr&gt; 
+  or &lt;abbr title="Short Message Service"&gt;SMS&lt;/abbr&gt;.
+&lt;/p&gt;
+
+&lt;!-- &lt;cite&gt; for titles of creative works (books, movies, songs) --&gt;
+&lt;p&gt;
+  My favorite book is &lt;cite&gt;Harry Potter and the Sorcerer's Stone&lt;/cite&gt; 
+  by J.K. Rowling.
+&lt;/p&gt;
+
+&lt;p&gt;
+  The movie &lt;cite&gt;The Lion King&lt;/cite&gt; has an amazing soundtrack!
+&lt;/p&gt;
+
+&lt;!-- Combining blockquote with cite --&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;With great power comes great responsibility.&lt;/p&gt;
+  &lt;footer&gt;— Uncle Ben, &lt;cite&gt;Spider-Man&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p>I love <abbr title="HyperText Markup Language">HTML</abbr>! It's the foundation of the <abbr title="World Wide Web">WWW</abbr>.</p>
+            <p>Send me a message via <abbr title="Electronic Mail">email</abbr> or <abbr title="Short Message Service">SMS</abbr>.</p>
+            <p>My favorite book is <cite>Harry Potter and the Sorcerer's Stone</cite> by J.K. Rowling.</p>
+            <p>The movie <cite>The Lion King</cite> has an amazing soundtrack!</p>
+            <blockquote>
+                <p>With great power comes great responsibility.</p>
+                <footer>— Uncle Ben, <cite>Spider-Man</cite></footer>
+            </blockquote>
+        </div>
+        <p><strong>Hover tip:</strong> Try hovering your mouse over the abbreviations to see the full text!</p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Styled Quote Box</h3>
+        <p>Create beautiful, styled quotations for your webpage:</p>
+        <pre><code>&lt;!-- Fancy styled blockquote with custom CSS --&gt;
+&lt;style&gt;
+  .fancy-quote {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    font-size: 20px;
+    font-style: italic;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  .fancy-quote::before {
+    content: '"';
+    font-size: 80px;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    opacity: 0.3;
+  }
+&lt;/style&gt;
+
+&lt;blockquote class="fancy-quote"&gt;
+  The future belongs to those who believe in the beauty of their dreams.
+  &lt;footer style="text-align: right; margin-top: 15px; font-size: 16px;"&gt;
+    — Eleanor Roosevelt
+  &lt;/footer&gt;
+&lt;/blockquote&gt;
+
+&lt;!-- Tech-style quote box --&gt;
+&lt;div style="background-color: #f0f0f0; border-left: 5px solid #3498db; padding: 20px; margin: 20px 0;"&gt;
+  &lt;p style="font-size: 18px; margin: 0;"&gt;
+    💡 &lt;strong&gt;Did you know?&lt;/strong&gt; 
+    &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt; was created by 
+    Tim Berners-Lee in 1991!
+  &lt;/p&gt;
+  &lt;cite style="font-size: 14px; color: #666;"&gt;- Web Development History&lt;/cite&gt;
+&lt;/div&gt;
+
+&lt;!-- Testimonial-style quote --&gt;
+&lt;div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);"&gt;
+  &lt;p style="font-size: 18px; color: #555; font-style: italic;"&gt;
+    &lt;q&gt;Learning HTML opened up a whole new world of creativity for me!&lt;/q&gt;
+  &lt;/p&gt;
+  &lt;p style="color: #888; margin: 10px 0 0 0;"&gt;
+    ⭐⭐⭐⭐⭐ - Sarah, Age 15
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; position: relative; font-size: 20px; font-style: italic; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <div style="font-size: 80px; position: absolute; top: -10px; left: 10px; opacity: 0.3;">"</div>
+            The future belongs to those who believe in the beauty of their dreams.
+            <footer style="text-align: right; margin-top: 15px; font-size: 16px;">
+                — Eleanor Roosevelt
+            </footer>
+        </div>
+        <div style="background-color: #f0f0f0; border-left: 5px solid #3498db; padding: 20px; margin: 20px 0;">
+            <p style="font-size: 18px; margin: 0;">
+                💡 <strong>Did you know?</strong> <abbr title="HyperText Markup Language">HTML</abbr> was created by Tim Berners-Lee in 1991!
+            </p>
+            <cite style="font-size: 14px; color: #666;">- Web Development History</cite>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            <p style="font-size: 18px; color: #555; font-style: italic;">
+                <q>Learning HTML opened up a whole new world of creativity for me!</q>
+            </p>
+            <p style="color: #888; margin: 10px 0 0 0;">
+                ⭐⭐⭐⭐⭐ - Sarah, Age 15
+            </p>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create an "Inspiring Quotes" page!</strong></p>
+        <ul>
+            <li>Add at least 2 <code>&lt;blockquote&gt;</code> elements with your favorite quotes</li>
+            <li>Use the <code>&lt;q&gt;</code> tag for a short inline quote</li>
+            <li>Include 3 abbreviations using <code>&lt;abbr&gt;</code> with proper title attributes</li>
+            <li>Use <code>&lt;cite&gt;</code> to reference a book, movie, or song</li>
+            <li>Style one blockquote with CSS to make it visually appealing</li>
+            <li>BONUS: Create a testimonial section with styled quotes and star ratings!</li>
+        </ul>
+        <p><em>Remember: Always give credit! Use these tags to properly attribute quotes and sources.</em></p>
+    </div>
+</body>
+</html>

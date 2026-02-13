@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML SVG - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #9b59b6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML SVG</h1>
+    
+    <div class="intro-text">
+        <p>SVG (Scalable Vector Graphics) creates graphics that scale perfectly at any size! Unlike pixel-based images, SVG uses mathematical formulas so graphics stay crisp whether on a phone or billboard.</p>
+        <p><strong>Perfect for:</strong> Icons, logos, diagrams, charts, and illustrations!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic SVG Shapes</h3>
+        <p>Create circles, rectangles, lines, and polygons with SVG:</p>
+        <pre><code>&lt;!-- SVG container --&gt;
+&lt;svg width="600" height="400" style="border: 1px solid #ddd;"&gt;
+  &lt;!-- Rectangle --&gt;
+  &lt;rect x="20" y="20" width="150" height="100" fill="#3498db" /&gt;
+  
+  &lt;!-- Rectangle with stroke --&gt;
+  &lt;rect x="200" y="20" width="150" height="100" 
+        fill="none" stroke="#e74c3c" stroke-width="4" /&gt;
+  
+  &lt;!-- Rounded rectangle --&gt;
+  &lt;rect x="380" y="20" width="150" height="100" 
+        fill="#2ecc71" rx="10" ry="10" /&gt;
+  
+  &lt;!-- Circle --&gt;
+  &lt;circle cx="95" cy="220" r="50" fill="#f39c12" /&gt;
+  
+  &lt;!-- Circle with stroke --&gt;
+  &lt;circle cx="275" cy="220" r="50" 
+          fill="none" stroke="#9b59b6" stroke-width="5" /&gt;
+  
+  &lt;!-- Ellipse --&gt;
+  &lt;ellipse cx="455" cy="220" rx="70" ry="40" fill="#1abc9c" /&gt;
+  
+  &lt;!-- Line --&gt;
+  &lt;line x1="20" y1="300" x2="180" y2="350" 
+        stroke="#e74c3c" stroke-width="3" /&gt;
+  
+  &lt;!-- Polyline (connected lines) --&gt;
+  &lt;polyline points="200,300 230,320 260,300 290,340 320,310" 
+            fill="none" stroke="#3498db" stroke-width="3" /&gt;
+  
+  &lt;!-- Polygon (closed shape) --&gt;
+  &lt;polygon points="400,300 450,320 480,370 420,390 370,360" 
+           fill="#9b59b6" /&gt;
+  
+  &lt;!-- Text --&gt;
+  &lt;text x="250" y="390" font-size="24" fill="#2c3e50"&gt;SVG Graphics!&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <svg width="600" height="200" style="border: 1px solid #ddd; display: block; margin: 10px 0; background: white;">
+            <rect x="20" y="20" width="100" height="60" fill="#3498db" />
+            <rect x="140" y="20" width="100" height="60" fill="none" stroke="#e74c3c" stroke-width="3" />
+            <rect x="260" y="20" width="100" height="60" fill="#2ecc71" rx="10" ry="10" />
+            <circle cx="60" cy="130" r="30" fill="#f39c12" />
+            <circle cx="180" cy="130" r="30" fill="none" stroke="#9b59b6" stroke-width="3" />
+            <ellipse cx="310" cy="130" rx="50" ry="30" fill="#1abc9c" />
+            <polygon points="450,100 480,100 495,130 480,160 450,160 435,130" fill="#e74c3c" />
+        </svg>
+        
+        <p><strong>SVG Basic Shapes:</strong></p>
+        <ul>
+            <li><code>&lt;rect&gt;</code> - Rectangle (x, y, width, height)</li>
+            <li><code>&lt;circle&gt;</code> - Circle (cx, cy, r)</li>
+            <li><code>&lt;ellipse&gt;</code> - Ellipse (cx, cy, rx, ry)</li>
+            <li><code>&lt;line&gt;</code> - Line (x1, y1, x2, y2)</li>
+            <li><code>&lt;polyline&gt;</code> - Connected lines</li>
+            <li><code>&lt;polygon&gt;</code> - Closed shape</li>
+            <li><code>&lt;path&gt;</code> - Complex custom paths</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Gradients, Patterns, and Effects</h3>
+        <p>Advanced SVG styling with gradients and effects:</p>
+        <pre><code>&lt;svg width="600" height="400"&gt;
+  &lt;!-- Define gradients in &lt;defs&gt; section --&gt;
+  &lt;defs&gt;
+    &lt;!-- Linear gradient --&gt;
+    &lt;linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"&gt;
+      &lt;stop offset="0%" style="stop-color:#3498db;stop-opacity:1" /&gt;
+      &lt;stop offset="100%" style="stop-color:#9b59b6;stop-opacity:1" /&gt;
+    &lt;/linearGradient&gt;
+    
+    &lt;!-- Radial gradient --&gt;
+    &lt;radialGradient id="grad2"&gt;
+      &lt;stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" /&gt;
+      &lt;stop offset="100%" style="stop-color:#e74c3c;stop-opacity:1" /&gt;
+    &lt;/radialGradient&gt;
+    
+    &lt;!-- Pattern (repeating graphic) --&gt;
+    &lt;pattern id="pattern1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"&gt;
+      &lt;circle cx="10" cy="10" r="5" fill="#3498db" /&gt;
+    &lt;/pattern&gt;
+    
+    &lt;!-- Drop shadow filter --&gt;
+    &lt;filter id="shadow"&gt;
+      &lt;feDropShadow dx="4" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/&gt;
+    &lt;/filter&gt;
+    
+    &lt;!-- Blur filter --&gt;
+    &lt;filter id="blur"&gt;
+      &lt;feGaussianBlur in="SourceGraphic" stdDeviation="3" /&gt;
+    &lt;/filter&gt;
+  &lt;/defs&gt;
+  
+  &lt;!-- Use linear gradient --&gt;
+  &lt;rect x="20" y="20" width"200" height="100" fill="url(#grad1)" /&gt;
+  
+  &lt;!-- Use radial gradient --&gt;
+  &lt;circle cx="350" cy="70" r="60" fill="url(#grad2)" /&gt;
+  
+  &lt;!-- Use pattern --&gt;
+  &lt;rect x="20" y="150" width="200" height="100" fill="url(#pattern1)" /&gt;
+  
+  &lt;!-- With shadow filter --&gt;
+  &lt;rect x="250" y="150" width="150" height="100" fill="#2ecc71" filter="url(#shadow)" /&gt;
+  
+  &lt;!-- With blur filter --&gt;
+  &lt;circle cx="500" cy="200" r="50" fill="#e74c3c" filter="url(#blur)" /&gt;
+  
+  &lt;!-- Text with gradient --&gt;
+  &lt;text x="200" y="330" font-size="40" fill="url(#grad1)" font-weight="bold"&gt;
+    Gradient Text
+  &lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+        
+        <p><strong>SVG Demo with Effects:</strong></p>
+        <svg width="600" height="150" style="border: 1px solid #ddd; display: block; margin: 10px 0; background: white;">
+            <defs>
+                <linearGradient id="demo-grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9b59b6;stop-opacity:1" />
+                </linearGradient>
+                <radialGradient id="demo-grad2">
+                    <stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#e74c3c;stop-opacity:1" />
+                </radialGradient>
+                <filter id="demo-shadow">
+                    <feDropShadow dx="3" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+                </filter>
+            </defs>
+            <rect x="20" y="20" width="150" height="60" fill="url(#demo-grad1)" />
+            <circle cx="250" cy="50" r="40" fill="url(#demo-grad2)" />
+            <rect x="350" y="20" width="100" height="60" fill="#2ecc71" filter="url(#demo-shadow)" />
+            <text x="100" y="130" font-size="24" fill="url(#demo-grad1)" font-weight="bold">SVG Effects!</text>
+        </svg>
+        
+        <p><strong>SVG Enhancements:</strong></p>
+        <ul>
+            <li>🎨 <strong>Gradients:</strong> Linear and radial color blending</li>
+            <li>🔲 <strong>Patterns:</strong> Repeating background designs</li>
+            <li>🌫️ <strong>Filters:</strong> Shadows, blurs, and effects</li>
+            <li>✨ <strong>Opacity:</strong> Transparency control</li>
+            <li>🔄 <strong>Transforms:</strong> Rotate, scale, translate</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Icons, Logos, and Animations</h3>
+        <p>Create professional icons and animate SVG elements:</p>
+        <pre><code>&lt;!-- Heart icon --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;path d="M50,90 C50,90 10,60 10,35 C10,20 20,10 30,10 C40,10 50,20 50,20 C50,20 60,10 70,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z" 
+        fill="#e74c3c" stroke="#c0392b" stroke-width="2" /&gt;
+&lt;/svg&gt;
+
+&lt;!-- Star icon --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;polygon points="50,10 61,40 95,40 68,60 78,90 50,70 22,90 32,60 5,40 39,40" 
+           fill="#f39c12" stroke="#d68910" stroke-width="2" /&gt;
+&lt;/svg&gt;
+
+&lt;!-- Checkmark icon --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="45" fill="#2ecc71" /&gt;
+  &lt;polyline points="25,50 45,70 75,35" 
+            fill="none" stroke="white" stroke-width="8" stroke-linecap="round" /&gt;
+&lt;/svg&gt;
+
+&lt;!-- Animated loading spinner --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" 
+          fill="none" stroke="#3498db" stroke-width="8" 
+          stroke-dasharray="60 200" 
+          stroke-linecap="round"&gt;
+    &lt;animateTransform
+      attributeName="transform"
+      type="rotate"
+      from="0 50 50"
+      to="360 50 50"
+      dur="1s"
+      repeatCount="indefinite" /&gt;
+  &lt;/circle&gt;
+&lt;/svg&gt;
+
+&lt;!-- Pulsing heart --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;path d="M50,90 C50,90 10,60 10,35 C10,20 20,10 30,10 C40,10 50,20 50,20 C50,20 60,10 70,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z" 
+        fill="#e74c3c"&gt;
+    &lt;animate attributeName="opacity" 
+             values="1;0.5;1" 
+             dur="1s" 
+             repeatCount="indefinite" /&gt;
+  &lt;/path&gt;
+&lt;/svg&gt;
+
+&lt;!-- Growing circle --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="20" fill="#9b59b6"&gt;
+    &lt;animate attributeName="r" 
+             values="20;40;20" 
+             dur="2s" 
+             repeatCount="indefinite" /&gt;
+  &lt;/circle&gt;
+&lt;/svg&gt;
+
+&lt;!-- Interactive hover effect --&gt;
+&lt;svg width="200" height="100"&gt;
+  &lt;style&gt;
+    .hover-rect { transition: all 0.3s; }
+    .hover-rect:hover { fill: #e74c3c; transform: scale(1.1); }
+  &lt;/style&gt;
+  &lt;rect class="hover-rect" x="50" y="25" width="100" height="50" 
+        fill="#3498db" rx="5" /&gt;
+  &lt;text x="100" y="55" text-anchor="middle" fill="white" font-size="16"&gt;
+    Hover Me!
+  &lt;/text&gt;
+&lt;/svg&gt;
+
+&lt;!-- SVG as background image --&gt;
+&lt;div style="width: 200px; height: 200px; background-image: url('data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22&gt;&lt;circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%233498db%22/&gt;&lt;/svg&gt;'); background-size: cover;"&gt;&lt;/div&gt;</code></pre>
+        
+        <p><strong>Live SVG Examples:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 20px; background: white; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <svg width="60" height="60" viewBox="0 0 100 100">
+                <path d="M50,90 C50,90 10,60 10,35 C10,20 20,10 30,10 C40,10 50,20 50,20 C50,20 60,10 70,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z" fill="#e74c3c" stroke="#c0392b" stroke-width="2" />
+            </svg>
+            <svg width="60" height="60" viewBox="0 0 100 100">
+                <polygon points="50,10 61,40 95,40 68,60 78,90 50,70 22,90 32,60 5,40 39,40" fill="#f39c12" stroke="#d68910" stroke-width="2" />
+            </svg>
+            <  svg width="60" height="60" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#2ecc71" />
+                <polyline points="25,50 45,70 75,35" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" />
+            </svg>
+        </div>
+        
+        <p><strong>SVG Advantages:</strong></p>
+        <ul>
+            <li>📏 <strong>Scalable:</strong> Looks perfect at any size</li>
+            <li>💾 <strong>Small file size:</strong> Text-based, compresses well</li>
+            <li>✏️ <strong>Editable:</strong> Can modify with code or design tools</li>
+            <li>♿ <strong>Accessible:</strong> Text content is readable by screen readers</li>
+            <li>🎨 <strong>Styleable:</strong> Use CSS to change colors and styles</li>
+            <li>🔄 <strong>Animatable:</strong> Built-in animation capabilities</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Design with SVG!</strong></p>
+        <ul>
+            <li>Create a simple smiley face using SVG circles and paths</li>
+            <li>Design a traffic light with three colored circles</li>
+            <li>Build a set of social media icons (heart, star, thumbs up)</li>
+            <li>Create a bar chart using SVG rectangles</li>
+            <li>Make an animated loading spinner</li>
+            <li>BONUS: Design a complete logo for a fictional company with gradients, multiple shapes, and animations!</li>
+        </ul>
+        <p><em>Pro tip: SVG is perfect for responsive icons that look sharp on retina displays!</em></p>
+    </div>
+</body>
+</html>

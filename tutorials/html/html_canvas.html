@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Graphics (Canvas) - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Graphics (Canvas)</h1>
+    
+    <div class="intro-text">
+        <p>The HTML5 Canvas element lets you draw graphics, animations, and games directly in the browser using JavaScript! It's like having a digital drawing board on your webpage.</p>
+        <p><strong>Create:</strong> Charts, animations, image effects, games, data visualizations, and more - all with code!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Basic Canvas Drawing</h3>
+        <p>Getting started with canvas shapes and colors:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Canvas Basics&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Canvas Drawing Examples&lt;/h2&gt;
+  
+  &lt;!-- Canvas element (drawing area) --&gt;
+  &lt;canvas id="myCanvas" width="600" height="400" style="border: 2px solid #3498db;"&gt;
+    Your browser doesn't support canvas.
+  &lt;/canvas&gt;
+  
+  &lt;script&gt;
+    // Get the canvas element
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Draw a filled rectangle
+    ctx.fillStyle = '#3498db';  // Blue color
+    ctx.fillRect(50, 50, 150, 100);  // x, y, width, height
+    
+    // Draw a stroke (outline) rectangle
+    ctx.strokeStyle = '#e74c3c';  // Red color
+    ctx.lineWidth = 3;
+    ctx.strokeRect(250, 50, 150, 100);
+    
+    // Draw a filled circle
+    ctx.fillStyle = '#2ecc71';  // Green color
+    ctx.beginPath();
+    ctx.arc(125, 250, 50, 0, 2 * Math.PI);  // x, y, radius, startAngle, endAngle
+    ctx.fill();
+    
+    // Draw a stroke circle
+    ctx.strokeStyle = '#f39c12';  // Orange color
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(325, 250, 50, 0, 2 * Math.PI);
+    ctx.stroke();
+    
+    // Draw a line
+    ctx.strokeStyle = '#9b59b6';  // Purple color
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(450, 50);  // Starting point
+    ctx.lineTo(550, 150);  // Ending point
+    ctx.stroke();
+    
+    // Draw a triangle
+    ctx.fillStyle = '#e74c3c';
+    ctx.beginPath();
+    ctx.moveTo(500, 200);  // Top point
+    ctx.lineTo(450, 300);  // Bottom left
+    ctx.lineTo(550, 300);  // Bottom right
+    ctx.closePath();
+    ctx.fill();
+    
+    // Draw text
+    ctx.font = '30px Arial';
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillText('Canvas!', 220, 350);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <canvas id="demo-canvas-1" width="600" height="150" style="border: 2px solid #3498db; display: block;"></canvas>
+            <script>
+                const c1 = document.getElementById('demo-canvas-1');
+                const ctx1 = c1.getContext('2d');
+                ctx1.fillStyle = '#3498db';
+                ctx1.fillRect(20, 20, 80, 50);
+                ctx1.fillStyle = '#2ecc71';
+                ctx1.beginPath();
+                ctx1.arc(180, 45, 30, 0, 2 * Math.PI);
+                ctx1.fill();
+                ctx1.strokeStyle = '#e74c3c';
+                ctx1.lineWidth = 3;
+                ctx1.beginPath();
+                ctx1.moveTo(250, 20);
+                ctx1.lineTo(250, 70);
+                ctx1.lineTo(300, 70);
+                ctx1.closePath();
+                ctx1.stroke();
+                ctx1.font = '20px Arial';
+                ctx1.fillStyle = '#2c3e50';
+                ctx1.fillText('Canvas Drawing!', 350, 50);
+            </script>
+        </div>
+        
+        <p><strong>Basic Canvas Methods:</strong></p>
+        <ul>
+            <li><code>fillRect(x, y, width, height)</code> - Filled rectangle</li>
+            <li><code>strokeRect(x, y, width, height)</code> - Outlined rectangle</li>
+            <li><code>arc(x, y, radius, start, end)</code> - Circle/arc</li>
+            <li><code>moveTo(x, y)</code> - Move drawing position</li>
+            <li><code>lineTo(x, y)</code> - Draw line to position</li>
+            <li><code>fillText(text, x, y)</code> - Draw filled text</li>
+            <li><code>strokeText(text, x, y)</code> - Draw outlined text</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Advanced Drawing and Effects</h3>
+        <p>Gradients, shadows, and complex shapes:</p>
+        <pre><code>&lt;canvas id="advanced-canvas" width="600" height="400" style="border: 1px solid #ddd;"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const canvas = document.getElementById('advanced-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Linear gradient
+  const linearGrad = ctx.createLinearGradient(0, 0, 200, 0);
+  linearGrad.addColorStop(0, '#3498db');
+  linearGrad.addColorStop(1, '#9b59b6');
+  ctx.fillStyle = linearGrad;
+  ctx.fillRect(20, 20, 200, 100);
+  
+  // Radial gradient
+  const radialGrad = ctx.createRadialGradient(350, 70, 10, 350, 70, 60);
+  radialGrad.addColorStop(0, '#f39c12');
+  radialGrad.addColorStop(1, '#e74c3c');
+  ctx.fillStyle = radialGrad;
+  ctx.fillRect(250, 20, 200, 100);
+  
+  // Shadow effect
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetX = 5;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = '#2ecc71';
+  ctx.fillRect(20, 150, 150, 100);
+  
+  // Reset shadow
+  ctx.shadowColor = 'transparent';
+  
+  // Transparency
+  ctx.fillStyle = 'rgba(52, 152, 219, 0.5)';  // 50% transparent blue
+  ctx.fillRect(100, 180, 150, 100);
+  
+  // Custom path (star)
+  ctx.fillStyle = '#f39c12';
+  ctx.beginPath();
+  for (let i = 0; i &lt; 5; i++) {
+    const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+    const x = 400 + 50 * Math.cos(angle);
+    const y = 200 + 50 * Math.sin(angle);
+    if (i === 0) {
+      ctx.moveTo(x, y);
+    } else {
+      ctx.lineTo(x, y);
+    }
+  }
+  ctx.closePath();
+  ctx.fill();
+  
+  // Curved path (heart shape)
+  ctx.fillStyle = '#e74c3c';
+  ctx.beginPath();
+  ctx.moveTo(550, 180);
+  ctx.bezierCurveTo(550, 170, 540, 160, 530, 160);
+  ctx.bezierCurveTo(510, 160, 510, 180, 510, 180);
+  ctx.bezierCurveTo(510, 180, 510, 160, 490, 160);
+  ctx.bezierCurveTo(480, 160, 470, 170, 470, 180);
+  ctx.bezierCurveTo(470, 195, 490, 210, 510, 225);
+  ctx.bezierCurveTo(530, 210, 550, 195, 550, 180);
+  ctx.fill();
+  
+  // Text with gradient
+  const textGrad = ctx.createLinearGradient(0, 300, 0, 350);
+  textGrad.addColorStop(0, '#667eea');
+  textGrad.addColorStop(1, '#764ba2');
+  ctx.font = 'bold 40px Arial';
+  ctx.fillStyle = textGrad;
+  ctx.fillText('Advanced Canvas!', 150, 350);
+&lt;/script&gt;
+
+&lt;!-- Image manipulation --&gt;
+&lt;canvas id="image-canvas" width="400" height="300"&gt;&lt;/canvas&gt;
+&lt;img id="source-image" src="photo.jpg" style="display: none;"&gt;
+
+&lt;script&gt;
+  const imgCanvas = document.getElementById('image-canvas');
+  const imgCtx = imgCanvas.getContext('2d');
+  const img = document.getElementById('source-image');
+  
+  img.onload = function() {
+    // Draw image on canvas
+    imgCtx.drawImage(img, 0, 0, 400, 300);
+    
+    // Get image data (pixel values)
+    const imageData = imgCtx.getImageData(0, 0, 400, 300);
+    const data = imageData.data;
+    
+    // Apply grayscale filter
+    for (let i = 0; i &lt; data.length; i += 4) {
+      const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+      data[i] = avg;      // Red
+      data[i + 1] = avg;  // Green
+      data[i + 2] = avg;  // Blue
+      // data[i + 3] is alpha (transparency)
+    }
+    
+    // Put modified image data back
+    imgCtx.putImageData(imageData, 0, 0);
+  };
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Advanced Canvas Features:</strong></p>
+        <ul>
+            <li>🎨 <strong>Gradients:</strong> Linear and radial color gradients</li>
+            <li>🌫️ <strong>Shadows:</strong> Drop shadows with blur and offset</li>
+            <li>👁️ <strong>Transparency:</strong> RGBA colors with alpha channel</li>
+            <li>🖼️ <strong>Images:</strong> Draw and manipulate images</li>
+            <li>✏️ <strong>Paths:</strong> Complex custom shapes</li>
+            <li>🔤 <strong>Text:</strong> Styled text with gradients</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Animations and Interactive Canvas</h3>
+        <p>Create moving graphics and respond to user interactions:</p>
+        <pre><code>&lt;!-- Animated bouncing ball --&gt;
+&lt;canvas id="animation-canvas" width="600" height="400" style="border: 2px solid #3498db;"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const animCanvas = document.getElementById('animation-canvas');
+  const animCtx = animCanvas.getContext('2d');
+  
+  // Ball properties
+  let x = 50;
+  let y = 50;
+  let dx = 2;  // Speed in x direction
+  let dy = 3;  // Speed in y direction
+  const radius = 20;
+  
+  function drawBall() {
+    animCtx.beginPath();
+    animCtx.arc(x, y, radius, 0, Math.PI * 2);
+    animCtx.fillStyle = '#3498db';
+    animCtx.fill();
+    animCtx.closePath();
+  }
+  
+  function animate() {
+    // Clear canvas
+    animCtx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+    
+    // Draw ball
+    drawBall();
+    
+    // Update position
+    x += dx;
+    y += dy;
+    
+    // Bounce off walls
+    if (x + radius &gt; animCanvas.width || x - radius &lt; 0) {
+      dx = -dx;  // Reverse direction
+    }
+    if (y + radius &gt; animCanvas.height || y - radius &lt; 0) {
+      dy = -dy;
+    }
+    
+    // Continue animation
+    requestAnimationFrame(animate);
+  }
+  
+  // Start animation
+  animate();
+&lt;/script&gt;
+
+&lt;!-- Interactive drawing --&gt;
+&lt;canvas id="draw-canvas" width="600" height="400" style="border: 2px solid #2ecc71; cursor: crosshair;"&gt;&lt;/canvas&gt;
+&lt;div&gt;
+  &lt;button onclick="clearCanvas()"&gt;Clear&lt;/button&gt;
+  Color: &lt;input type="color" id="color-picker" value="#3498db"&gt;
+  Size: &lt;input type="range" id="size-slider" min="1" max="20" value="5"&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const drawCanvas = document.getElementById('draw-canvas');
+  const drawCtx = drawCanvas.getContext('2d');
+  let isDrawing = false;
+  
+  // Mouse down = start drawing
+  drawCanvas.addEventListener('mousedown', (e) =&gt; {
+    isDrawing = true;
+    const rect = drawCanvas.getBoundingClientRect();
+    drawCtx.beginPath();
+    drawCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+  });
+  
+  // Mouse move = continue drawing
+  drawCanvas.addEventListener('mousemove', (e) =&gt; {
+    if (!isDrawing) return;
+    
+    const rect = drawCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    drawCtx.lineTo(x, y);
+    drawCtx.strokeStyle = document.getElementById('color-picker').value;
+    drawCtx.lineWidth = document.getElementById('size-slider').value;
+    drawCtx.lineCap = 'round';
+    drawCtx.stroke();
+  });
+  
+  // Mouse up or leave = stop drawing
+  drawCanvas.addEventListener('mouseup', () =&gt; {
+    isDrawing = false;
+  });
+  
+  drawCanvas.addEventListener('mouseleave', () =&gt; {
+    isDrawing = false;
+  });
+  
+  function clearCanvas() {
+    drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+  }
+&lt;/script&gt;
+
+&lt;!-- Clock animation --&gt;
+&lt;canvas id="clock-canvas" width="300" height="300" style="border: 1px solid #ddd;"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const clockCanvas = document.getElementById('clock-canvas');
+  const clockCtx = clockCanvas.getContext('2d');
+  const centerX = 150;
+  const centerY = 150;
+  
+  function drawClock() {
+    const now = new Date();
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    
+    // Clear canvas
+    clockCtx.clearRect(0, 0, 300, 300);
+    
+    // Draw clock face
+    clockCtx.beginPath();
+    clockCtx.arc(centerX, centerY, 140, 0, 2 * Math.PI);
+    clockCtx.strokeStyle = '#34495e';
+    clockCtx.lineWidth = 8;
+    clockCtx.stroke();
+    
+    // Draw hour hand
+    const hourAngle = (hours * 30 + minutes * 0.5) * Math.PI / 180 - Math.PI / 2;
+    clockCtx.beginPath();
+    clockCtx.moveTo(centerX, centerY);
+    clockCtx.lineTo(
+      centerX + 50 * Math.cos(hourAngle),
+      centerY + 50 * Math.sin(hourAngle)
+    );
+    clockCtx.strokeStyle = '#2c3e50';
+    clockCtx.lineWidth = 6;
+    clockCtx.stroke();
+    
+    // Draw minute hand
+    const minuteAngle = minutes * 6 * Math.PI / 180 - Math.PI / 2;
+    clockCtx.beginPath();
+    clockCtx.moveTo(centerX, centerY);
+    clockCtx.lineTo(
+      centerX + 80 * Math.cos(minuteAngle),
+      centerY + 80 * Math.sin(minuteAngle)
+    );
+    clockCtx.strokeStyle = '#3498db';
+    clockCtx.lineWidth = 4;
+    clockCtx.stroke();
+    
+    // Draw second hand
+    const secondAngle = seconds * 6 * Math.PI / 180 - Math.PI / 2;
+    clockCtx.beginPath();
+    clockCtx.moveTo(centerX, centerY);
+    clockCtx.lineTo(
+      centerX + 110 * Math.cos(secondAngle),
+      centerY + 110 * Math.sin(secondAngle)
+    );
+    clockCtx.strokeStyle = '#e74c3c';
+    clockCtx.lineWidth = 2;
+    clockCtx.stroke();
+    
+    // Center dot
+    clockCtx.beginPath();
+    clockCtx.arc(centerX, centerY, 5, 0, 2 * Math.PI);
+    clockCtx.fillStyle = '#2c3e50';
+    clockCtx.fill();
+  }
+  
+  // Update clock every second
+  setInterval(drawClock, 1000);
+  drawClock();  // Initial draw
+&lt;/script&gt;</code></pre>
+        
+        <p><strong>Animation & Interaction Tips:</strong></p>
+        <ul>
+            <li>⏱️ Use <code>requestAnimationFrame()</code> for smooth 60fps animations</li>
+            <li>🧹 Call <code>clearRect()</code> before each frame to clear canvas</li>
+            <li>🖱️ Add mouse events for interactive drawing apps</li>
+            <li>📊 Perfect for creating charts, graphs, and data visualizations</li>
+            <li>🎮 Build browser games with collision detection</li>
+            <li>🌟 Create particle effects and visual effects</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create amazing canvas graphics!</strong></p>
+        <ul>
+            <li>Draw a smiley face using circles and arcs</li>
+            <li>Create a colorful bar chart with rectangles</li>
+            <li>Make an animated bouncing ball that changes color when it hits walls</li>
+            <li>Build a simple drawing app where users can draw with their mouse</li>
+            <li>Design a working analog clock that shows the current time</li>
+            <li>BONUS: Create a fireworks animation with colorful particles exploding and falling!</li>
+        </ul>
+        <p><em>Remember: Canvas is perfect for games, charts, image editing, and creative visualizations!</em></p>
+    </div>
+</body>
+</html>

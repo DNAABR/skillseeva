@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Colors - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+        .color-box {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            text-align: center;
+            line-height: 100px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Colors</h1>
+    
+    <div class="intro-text">
+        <p>Colors bring your website to life! HTML supports colors in multiple formats: color names, HEX codes, RGB values, and HSL values. Each method has its own uses and advantages.</p>
+        <p><strong>Where can you use colors?</strong> Text color, background color, borders, shadows - basically anywhere you want to add visual appeal!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Color Names</h3>
+        <p>HTML recognizes 140 standard color names - the easiest way to add color:</p>
+        <pre><code>&lt;!-- Using named colors for text --&gt;
+&lt;p style="color: red;"&gt;This text is red&lt;/p&gt;
+&lt;p style="color: blue;"&gt;This text is blue&lt;/p&gt;
+&lt;p style="color: green;"&gt;This text is green&lt;/p&gt;
+
+&lt;!-- Using named colors for backgrounds --&gt;
+&lt;div style="background-color: yellow; padding: 10px;"&gt;
+  Yellow background!
+&lt;/div&gt;
+
+&lt;div style="background-color: orange; color: white; padding: 10px;"&gt;
+  Orange background with white text!
+&lt;/div&gt;
+
+&lt;!-- Some fun color names --&gt;
+&lt;p style="color: tomato;"&gt;Tomato color&lt;/p&gt;
+&lt;p style="color: dodgerblue;"&gt;DodgerBlue color&lt;/p&gt;
+&lt;p style="color: mediumseagreen;"&gt;MediumSeaGreen color&lt;/p&gt;
+&lt;p style="color: violet;"&gt;Violet color&lt;/p&gt;
+&lt;p style="color: gold;"&gt;Gold color&lt;/p&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p style="color: red;">This text is red</p>
+            <p style="color: blue;">This text is blue</p>
+            <p style="color: green;">This text is green</p>
+            <div style="background-color: yellow; padding: 10px;">Yellow background!</div>
+            <div style="background-color: orange; color: white; padding: 10px;">Orange background with white text!</div>
+            <p style="color: tomato;">Tomato color</p>
+            <p style="color: dodgerblue;">DodgerBlue color</p>
+            <p style="color: mediumseagreen;">MediumSeaGreen color</p>
+            <p style="color: violet;">Violet color</p>
+            <p style="color: gold;">Gold color</p>
+        </div>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: HEX and RGB Colors</h3>
+        <p>HEX (#RRGGBB) and RGB (Red, Green, Blue) give you millions of color options:</p>
+        <pre><code>&lt;!-- HEX colors: # followed by 6 digits (00-FF for each: Red, Green, Blue) --&gt;
+&lt;p style="color: #FF0000;"&gt;Red using HEX (#FF0000)&lt;/p&gt;
+&lt;p style="color: #00FF00;"&gt;Green using HEX (#00FF00)&lt;/p&gt;
+&lt;p style="color: #0000FF;"&gt;Blue using HEX (#0000FF)&lt;/p&gt;
+
+&lt;!-- Popular HEX colors --&gt;
+&lt;div style="background-color: #3498db; color: white; padding: 10px;"&gt;
+  #3498db - Modern blue
+&lt;/div&gt;
+&lt;div style="background-color: #e74c3c; color: white; padding: 10px;"&gt;
+  #e74c3c - Vibrant red
+&lt;/div&gt;
+&lt;div style="background-color: #2ecc71; color: white; padding: 10px;"&gt;
+  #2ecc71 - Fresh green
+&lt;/div&gt;
+
+&lt;!-- RGB colors: rgb(red, green, blue) - each value 0-255 --&gt;
+&lt;p style="color: rgb(255, 0, 0);"&gt;Red using RGB (255, 0, 0)&lt;/p&gt;
+&lt;p style="color: rgb(0, 255, 0);"&gt;Green using RGB (0, 255, 0)&lt;/p&gt;
+&lt;p style="color: rgb(0, 0, 255);"&gt;Blue using RGB (0, 0, 255)&lt;/p&gt;
+
+&lt;!-- RGBA adds transparency (alpha: 0.0 to 1.0) --&gt;
+&lt;div style="background-color: rgba(255, 0, 0, 0.3); padding: 10px;"&gt;
+  Semi-transparent red (30% opacity)
+&lt;/div&gt;
+&lt;div style="background-color: rgba(0, 0, 255, 0.5); padding: 10px;"&gt;
+  Semi-transparent blue (50% opacity)
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <p style="color: #FF0000;">Red using HEX (#FF0000)</p>
+            <p style="color: #00FF00;">Green using HEX (#00FF00)</p>
+            <p style="color: #0000FF;">Blue using HEX (#0000FF)</p>
+            <div style="background-color: #3498db; color: white; padding: 10px; margin: 5px 0;">#3498db - Modern blue</div>
+            <div style="background-color: #e74c3c; color: white; padding: 10px; margin: 5px 0;">#e74c3c - Vibrant red</div>
+            <div style="background-color: #2ecc71; color: white; padding: 10px; margin: 5px 0;">#2ecc71 - Fresh green</div>
+            <p style="color: rgb(255, 0, 0);">Red using RGB (255, 0, 0)</p>
+            <p style="color: rgb(0, 255, 0);">Green using RGB (0, 255, 0)</p>
+            <p style="color: rgb(0, 0, 255);">Blue using RGB (0, 0, 255)</p>
+            <div style="background-color: rgba(255, 0, 0, 0.3); padding: 10px; margin: 5px 0;">Semi-transparent red (30% opacity)</div>
+            <div style="background-color: rgba(0, 0, 255, 0.5); padding: 10px; margin: 5px 0;">Semi-transparent blue (50% opacity)</div>
+        </div>
+        <p><strong>Quick Tip:</strong> HEX shorthand exists! #F00 = #FF0000 (when pairs match)</p>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: HSL Colors and Color Palettes</h3>
+        <p>HSL (Hue, Saturation, Lightness) is intuitive and great for creating color schemes:</p>
+        <pre><code>&lt;!-- HSL: hsl(hue, saturation%, lightness%) --&gt;
+&lt;!-- Hue: 0-360 (0=red, 120=green, 240=blue) --&gt;
+&lt;!-- Saturation: 0-100% (0=gray, 100=full color) --&gt;
+&lt;!-- Lightness: 0-100% (0=black, 50=normal, 100=white) --&gt;
+
+&lt;!-- Rainbow using HSL (changing hue, keeping saturation and lightness same) --&gt;
+&lt;div style="background: hsl(0, 100%, 50%); padding: 10px; color: white;"&gt;
+  Red - hsl(0, 100%, 50%)
+&lt;/div&gt;
+&lt;div style="background: hsl(60, 100%, 50%); padding: 10px;"&gt;
+  Yellow - hsl(60, 100%, 50%)
+&lt;/div&gt;
+&lt;div style="background: hsl(120, 100%, 50%); padding: 10px;"&gt;
+  Green - hsl(120, 100%, 50%)
+&lt;/div&gt;
+&lt;div style="background: hsl(240, 100%, 50%); padding: 10px; color: white;"&gt;
+  Blue - hsl(240, 100%, 50%)
+&lt;/div&gt;
+
+&lt;!-- Creating a monochromatic palette (same hue, different lightness) --&gt;
+&lt;div style="background: hsl(200, 80%, 20%); padding: 15px; color: white;"&gt;
+  Dark blue - hsl(200, 80%, 20%)
+&lt;/div&gt;
+&lt;div style="background: hsl(200, 80%, 40%); padding: 15px; color: white;"&gt;
+  Medium blue - hsl(200, 80%, 40%)
+&lt;/div&gt;
+&lt;div style="background: hsl(200, 80%, 60%); padding: 15px;"&gt;
+  Light blue - hsl(200, 80%, 60%)
+&lt;/div&gt;
+&lt;div style="background: hsl(200, 80%, 80%); padding: 15px;"&gt;
+  Very light blue - hsl(200, 80%, 80%)
+&lt;/div&gt;
+
+&lt;!-- HSLA adds transparency --&gt;
+&lt;div style="background: hsla(300, 100%, 50%, 0.5); padding: 15px;"&gt;
+  Semi-transparent magenta
+&lt;/div&gt;
+
+&lt;!-- Color palette for a website --&gt;
+&lt;div style="display: flex; justify-content: space-around; margin-top: 20px;"&gt;
+  &lt;div style="background: #2c3e50; width: 80px; height: 80px; border-radius: 50%;"&gt;&lt;/div&gt;
+  &lt;div style="background: #3498db; width: 80px; height: 80px; border-radius: 50%;"&gt;&lt;/div&gt;
+  &lt;div style="background: #2ecc71; width: 80px; height: 80px; border-radius: 50%;"&gt;&lt;/div&gt;
+  &lt;div style="background: #f39c12; width: 80px; height: 80px; border-radius: 50%;"&gt;&lt;/div&gt;
+  &lt;div style="background: #e74c3c; width: 80px; height: 80px; border-radius: 50%;"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>Result:</strong></p>
+        <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+            <div style="background: hsl(0, 100%, 50%); padding: 10px; color: white; margin: 5px 0;">Red - hsl(0, 100%, 50%)</div>
+            <div style="background: hsl(60, 100%, 50%); padding: 10px; margin: 5px 0;">Yellow - hsl(60, 100%, 50%)</div>
+            <div style="background: hsl(120, 100%, 50%); padding: 10px; margin: 5px 0;">Green - hsl(120, 100%, 50%)</div>
+            <div style="background: hsl(240, 100%, 50%); padding: 10px; color: white; margin: 5px 0;">Blue - hsl(240, 100%, 50%)</div>
+            <div style="background: hsl(200, 80%, 20%); padding: 15px; color: white; margin: 5px 0;">Dark blue - hsl(200, 80%, 20%)</div>
+            <div style="background: hsl(200, 80%, 40%); padding: 15px; color: white; margin: 5px 0;">Medium blue - hsl(200, 80%, 40%)</div>
+            <div style="background: hsl(200, 80%, 60%); padding: 15px; margin: 5px 0;">Light blue - hsl(200, 80%, 60%)</div>
+            <div style="background: hsl(200, 80%, 80%); padding: 15px; margin: 5px 0;">Very light blue - hsl(200, 80%, 80%)</div>
+            <div style="background: hsla(300, 100%, 50%, 0.5); padding: 15px; margin: 5px 0;">Semi-transparent magenta</div>
+            <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                <div style="background: #2c3e50; width: 80px; height: 80px; border-radius: 50%;"></div>
+                <div style="background: #3498db; width: 80px; height: 80px; border-radius: 50%;"></div>
+                <div style="background: #2ecc71; width: 80px; height: 80px; border-radius: 50%;"></div>
+                <div style="background: #f39c12; width: 80px; height: 80px; border-radius: 50%;"></div>
+                <div style="background: #e74c3c; width: 80px; height: 80px; border-radius: 50%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Create a "My Favorite Colors" showcase!</strong></p>
+        <ul>
+            <li>Design 5 color boxes using different color methods (names, HEX, RGB, RGBA, HSL)</li>
+            <li>Create a gradient effect using multiple divs with slightly different lightness values</li>
+            <li>Use RGBA or HSLA to create overlapping semi-transparent elements</li>
+            <li>Build a color palette (5 colors that look good together) for a website theme</li>
+            <li>BONUS: Create a rainbow using HSL by changing only the hue value!</li>
+        </ul>
+        <p><em>Color Tips: Use HSL for easy color schemes, HEX for precision, and names for quick prototypes!</em></p>
+    </div>
+</body>
+</html>

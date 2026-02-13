@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Semantics - SkillSeeva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #fff;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .example-box h3 {
+            margin-top: 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+        .basic-example h3 {
+            background-color: #3498db;
+        }
+        .practical-example h3 {
+            background-color: #27ae60;
+        }
+        .creative-example h3 {
+            background-color: #e74c3c;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .challenge-section {
+            background-color: #fff9e6;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+            border-radius: 5px;
+        }
+        .challenge-section h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Semantics</h1>
+    
+    <div class="intro-text">
+        <p>Semantic HTML means using tags that describe their meaning and purpose! Instead of generic &lt;div&gt; tags everywhere, use meaningful tags like &lt;article&gt;, &lt;nav&gt;, &lt;header&gt;, etc.</p>
+        <p><strong>Why semantics matter:</strong> Better SEO, accessibility for screen readers, cleaner code, and easier maintenance!</p>
+    </div>
+
+    <div class="example-box basic-example">
+        <h3>Example 1: Semantic vs Non-Semantic HTML</h3>
+        <p>Compare non-semantic and semantic approaches:</p>
+        <pre><code>&lt;!-- ❌ NON-SEMANTIC (Bad) - Just divs with no meaning --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="logo"&gt;My Website&lt;/div&gt;
+  &lt;div class="menu"&gt;
+    &lt;div&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="main-content"&gt;
+  &lt;div class="post"&gt;
+    &lt;div class="title"&gt;Blog Post Title&lt;/div&gt;
+    &lt;div class="content"&gt;Post content here...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="sidebar"&gt;
+  &lt;div class="widget"&gt;Recent Posts&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="footer"&gt;
+  &lt;div&gt;Copyright 2024&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ✅ SEMANTIC (Good) - Meaningful tags --&gt;
+&lt;header&gt;
+  &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Blog Post Title&lt;/h2&gt;
+    &lt;p&gt;Post content here...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;aside&gt;
+  &lt;section&gt;
+    &lt;h3&gt;Recent Posts&lt;/h3&gt;
+  &lt;/section&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright 2024&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        
+        <p><strong>Key Semantic Elements:</strong></p>
+        <ul>
+            <li><code>&lt;header&gt;</code> - Introduction or navigation for page/section</li>
+            <li><code>&lt;nav&gt;</code> - Navigation links</li>
+            <li><code>&lt;main&gt;</code> - Main content (one per page)</li>
+            <li><code>&lt;article&gt;</code> - Independent, self-contained content</li>
+            <li><code>&lt;section&gt;</code> - Thematic grouping of content</li>
+            <li><code>&lt;aside&gt;</code> - Sidebar or related content</li>
+            <li><code>&lt;footer&gt;</code> - Footer for page/section</li>
+        </ul>
+    </div>
+
+    <div class="example-box practical-example">
+        <h3>Example 2: Content-Level Semantic Elements</h3>
+        <p>Meaningful tags for different types of content:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Semantic Blog Post&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Article with complete semantic structure --&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;h1&gt;Learning Web Development&lt;/h1&gt;
+      
+      &lt;!-- Metadata about the article --&gt;
+      &lt;p&gt;
+        Published on &lt;time datetime="2024-01-15"&gt;January 15, 2024&lt;/time&gt;
+        by &lt;address&gt;&lt;a href="mailto:author@example.com"&gt;John Doe&lt;/a&gt;&lt;/address&gt;
+      &lt;/p&gt;
+    &lt;/header&gt;
+    
+    &lt;!-- Main article content --&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Introduction&lt;/h2&gt;
+      &lt;p&gt;Web development is an exciting field...&lt;/p&gt;
+      
+      &lt;!-- Figure with caption --&gt;
+      &lt;figure&gt;
+        &lt;img src="coding.jpg" alt="Person coding"&gt;
+        &lt;figcaption&gt;A developer writing code&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h2&gt;Key Concepts&lt;/h2&gt;
+      &lt;p&gt;Here are the important concepts:&lt;/p&gt;
+      
+      &lt;!-- Highlighted important text --&gt;
+      &lt;p&gt;&lt;mark&gt;This is very important to remember!&lt;/mark&gt;&lt;/p&gt;
+      
+      &lt;!-- Quoted content --&gt;
+      &lt;blockquote cite="https://example.com/quote"&gt;
+        &lt;p&gt;The best way to learn is by doing.&lt;/p&gt;
+        &lt;footer&gt;— &lt;cite&gt;Famous Developer&lt;/cite&gt;&lt;/footer&gt;
+      &lt;/blockquote&gt;
+      
+      &lt;!-- Code sample --&gt;
+      &lt;p&gt;Use the &lt;code&gt;console.log()&lt;/code&gt; function to debug.&lt;/p&gt;
+      
+      &lt;!-- Keyboard input --&gt;
+      &lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+      
+      &lt;!-- Program output --&gt;
+      &lt;p&gt;The result is: &lt;samp&gt;Hello World&lt;/samp&gt;&lt;/p&gt;
+      
+      &lt;!-- Variable/placeholder --&gt;
+      &lt;p&gt;Enter your &lt;var&gt;username&lt;/var&gt; to continue.&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;!-- Related content --&gt;
+    &lt;aside&gt;
+      &lt;h3&gt;Related Topics&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;HTML Basics&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;CSS Styling&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+    
+    &lt;footer&gt;
+      &lt;p&gt;Tags: &lt;a href="#html"&gt;HTML&lt;/a&gt;, &lt;a href="#web"&gt;Web Dev&lt;/a&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+  
+  &lt;!-- Details and Summary (expandable content) --&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Click to see more information&lt;/summary&gt;
+    &lt;p&gt;This content is hidden until you click the summary.&lt;/p&gt;
+  &lt;/details&gt;
+  
+  &lt;!-- Dialog element --&gt;
+  &lt;dialog open&gt;
+    &lt;p&gt;This is a dialog box!&lt;/p&gt;
+    &lt;button&gt;Close&lt;/button&gt;
+  &lt;/dialog&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Content Semantic Elements:</strong></p>
+        <ul>
+            <li><code>&lt;time&gt;</code> - Dates and times</li>
+            <li><code>&lt;address&gt;</code> - Contact information</li>
+            <li><code>&lt;figure&gt; & &lt;figcaption&gt;</code> - Images with captions</li>
+            <li><code>&lt;mark&gt;</code> - Highlighted/important text</li>
+            <li><code>&lt;code&gt;</code> - Code snippets</li>
+            <li><code>&lt;kbd&gt;</code> - Keyboard input</li>
+            <li><code>&lt;samp&gt;</code> - Sample output</li>
+            <li><code>&lt;var&gt;</code> - Variables</li>
+            <li><code>&lt;details&gt; & &lt;summary&gt;</code> - Expandable content</li>
+        </ul>
+    </div>
+
+    <div class="example-box creative-example">
+        <h3>Example 3: Complete Semantic Website Structure</h3>
+        <p>Real-world example with full semantic markup:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Tech Blog - Semantic HTML Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Skip link for accessibility --&gt;
+  &lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+  
+  &lt;!-- Site header --&gt;
+  &lt;header role="banner"&gt;
+    &lt;h1&gt;Tech Blog&lt;/h1&gt;
+    &lt;p&gt;Exploring the world of technology&lt;/p&gt;
+    
+    &lt;!-- Main navigation --&gt;
+    &lt;nav role="navigation" aria-label="Main navigation"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/articles"&gt;Articles&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/tutorials"&gt;Tutorials&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  
+  &lt;!-- Breadcrumb navigation --&gt;
+  &lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/articles"&gt;Articles&lt;/a&gt;&lt;/li&gt;
+      &lt;li aria-current="page"&gt;Semantic HTML&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+  
+  &lt;!-- Main content area --&gt;
+  &lt;main id="main-content" role="main"&gt;
+    &lt;!-- Primary article --&gt;
+    &lt;article itemscope itemtype="http://schema.org/BlogPosting"&gt;
+      &lt;header&gt;
+        &lt;h2 itemprop="headline"&gt;Understanding Semantic HTML&lt;/h2&gt;
+        
+        &lt;!-- Article metadata --&gt;
+        &lt;p&gt;
+          By &lt;span itemprop="author"&gt;Sarah Johnson&lt;/span&gt; on 
+          &lt;time itemprop="datePublished" datetime="2024-01-15"&gt;
+            January 15, 2024
+          &lt;/time&gt;
+        &lt;/p&gt;
+      &lt;/header&gt;
+      
+      &lt;!-- Article sections --&gt;
+      &lt;section&gt;
+        &lt;h3&gt;What is Semantic HTML?&lt;/h3&gt;
+        &lt;p itemprop="articleBody"&gt;
+          Semantic HTML uses tags that convey meaning about the content...
+        &lt;/p&gt;
+      &lt;/section&gt;
+      
+      &lt;section&gt;
+        &lt;h3&gt;Benefits&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;strong&gt;SEO:&lt;/strong&gt; Search engines understand your content better&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;Accessibility:&lt;/strong&gt; Screen readers navigate more easily&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;Maintainability:&lt;/strong&gt; Cleaner, more readable code&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      
+      &lt;!-- Code example --&gt;
+      &lt;section&gt;
+        &lt;h3&gt;Example Code&lt;/h3&gt;
+        &lt;pre&gt;&lt;code&gt;
+&amp;lt;article&amp;gt;
+  &amp;lt;h1&amp;gt;Article Title&amp;lt;/h1&amp;gt;
+  &amp;lt;p&amp;gt;Content here&amp;lt;/p&amp;gt;
+&amp;lt;/article&amp;gt;
+        &lt;/code&gt;&lt;/pre&gt;
+      &lt;/section&gt;
+      
+      &lt;footer&gt;
+        &lt;p&gt;
+          Filed under: 
+          &lt;a href="/category/html" rel="tag"&gt;HTML&lt;/a&gt;,
+          &lt;a href="/category/web-dev" rel="tag"&gt;Web Development&lt;/a&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+          &lt;a href="#comments"&gt;5 Comments&lt;/a&gt; | 
+          &lt;a href="#share"&gt;Share&lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/footer&gt;
+    &lt;/article&gt;
+    
+    &lt;!-- Comments section --&gt;
+    &lt;section id="comments"&gt;
+      &lt;h3&gt;Comments&lt;/h3&gt;
+      
+      &lt;article&gt;
+        &lt;header&gt;
+          &lt;p&gt;
+            &lt;strong&gt;Mike Chen&lt;/strong&gt; - 
+            &lt;time datetime="2024-01-16T10:30"&gt;Jan 16, 10:30 AM&lt;/time&gt;
+          &lt;/p&gt;
+        &lt;/header&gt;
+        &lt;p&gt;Great article! Very helpful.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  
+  &lt;!-- Sidebar --&gt;
+  &lt;aside role="complementary" aria-label="Sidebar"&gt;
+    &lt;section&gt;
+      &lt;h3&gt;About the Author&lt;/h3&gt;
+      &lt;address&gt;
+        Sarah Johnson&lt;br&gt;
+        &lt;a href="mailto:sarah@example.com"&gt;sarah@example.com&lt;/a&gt;&lt;br&gt;
+        &lt;a href="https://twitter.com/sarahj"&gt;@sarahj&lt;/a&gt;
+      &lt;/address&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+      &lt;h3&gt;Popular Posts&lt;/h3&gt;
+      &lt;nav aria-label="Popular posts"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="/post1"&gt;CSS Grid Guide&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="/post2"&gt;JavaScript Basics&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/section&gt;
+  &lt;/aside&gt;
+  
+  &lt;!-- Site footer --&gt;
+  &lt;footer role="contentinfo"&gt;
+    &lt;section&gt;
+      &lt;h3&gt;About Tech Blog&lt;/h3&gt;
+      &lt;p&gt;We share knowledge about web development.&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;nav aria-label="Footer navigation"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/terms"&gt;Terms of Service&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/sitemap"&gt;Sitemap&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    
+    &lt;p&gt;
+      &lt;small&gt;
+        &amp;copy; &lt;time datetime="2024"&gt;2024&lt;/time&gt; Tech Blog. 
+        All rights reserved.
+      &lt;/small&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        
+        <p><strong>Semantic HTML Benefits:</strong></p>
+        <ul>
+            <li>🔍 <strong>SEO:</strong> Google understands your content structure</li>
+            <li>♿ <strong>Accessibility:</strong> Screen readers navigate properly</li>
+            <li>📱 <strong>Devices:</strong> Better support across different platforms</li>
+            <li>🧹 <strong>Clean Code:</strong> More readable and maintainable</li>
+            <li>🎯 <strong>Purpose:</strong> Tags clearly indicate their function</li>
+            <li>🤝 <strong>Standards:</strong> Following web best practices</li>
+        </ul>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🎯 Student Challenge</h3>
+        <p><strong>Practice semantic HTML!</strong></p>
+        <ul>
+            <li>Convert a div-based layout to use semantic tags (header, nav, main, footer)</li>
+            <li>Create a blog post using article, section, time, and address tags</li>
+            <li>Build a page structure with proper heading hierarchy (h1-h6)</li>
+            <li>Use figure and figcaption for images with captions</li>
+            <li>Create a sidebar with aside and related content</li>
+            <li>BONUS: Build a complete news article page with ALL semantic elements: header, nav, main, article, sections, aside, footer, time, address, and proper ARIA labels!</li>
+        </ul>
+        <p><em>Remember: Semantic HTML is about choosing the RIGHT tag for the job, not just divs!</em></p>
+    </div>
+</body>
+</html>

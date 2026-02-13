@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Editors - Skillseeva</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 5px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .example-header {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: white;
+            border-bottom: 1px solid #ddd;
+        }
+        .example-header.basic { background-color: #3498db; }
+        .example-header.practical { background-color: #27ae60; }
+        .example-header.creative { background-color: #9b59b6; }
+        
+        .example-content {
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        .tool-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .tool-card h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        .challenge-section {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #ffb74d;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HTML Editors</h1>
+
+    <div class="intro-text">
+        <p><strong>What is an HTML Editor?</strong></p>
+        <p>An HTML editor is a program where you write your HTML code. Think of it like Microsoft Word, but for code!</p>
+        <p>You can use simple text editors (like Notepad) or professional code editors (like VS Code).</p>
+    </div>
+
+    <h2>Why Do You Need an Editor?</h2>
+    <p>HTML files are just plain text files. You need a tool to:</p>
+    <ul>
+        <li>Write your code</li>
+        <li>Save it with the <code>.html</code> extension</li>
+        <li>Open it in a web browser to see your website</li>
+    </ul>
+
+    <!-- Example 1: Using Notepad (Basic) -->
+    <div class="example-box">
+        <div class="example-header basic">Example 1: Using Notepad (Windows)</div>
+        <div class="example-content">
+            <p><strong>Step-by-step guide to create your first HTML file:</strong></p>
+            <ol>
+                <li>Open <strong>Notepad</strong> (search for it in Windows start menu)</li>
+                <li>Type the following code:</li>
+            </ol>
+            <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px;"><code>&lt;!DOCTYPE html&gt;  &lt;!-- This tells browser we're using HTML5 --&gt;
+&lt;html&gt;            &lt;!-- Root element --&gt;
+  &lt;head&gt;          &lt;!-- Info about the page --&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;  &lt;!-- Tab title --&gt;
+  &lt;/head&gt;
+  &lt;body&gt;          &lt;!-- What users see --&gt;
+    &lt;h1&gt;Hello from Notepad!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <ol start="3">
+                <li>Click <strong>File → Save As</strong></li>
+                <li>Name it: <code>mypage.html</code> (must end in .html!)</li>
+                <li>Save it to your Desktop</li>
+                <li>Double-click the file on Desktop - it opens in your browser!</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Example 2: Popular Editors -->
+    <div class="example-box">
+        <div class="example-header practical">Example 2: Professional Code Editors</div>
+        <div class="example-content">
+            <p>Professional developers use specialized editors that make coding easier with features like:</p>
+            <ul>
+                <li><strong>Syntax highlighting</strong> - colors for different parts of code</li>
+                <li><strong>Auto-completion</strong> - suggests code as you type</li>
+                <li><strong>Error detection</strong> - shows mistakes before you run code</li>
+            </ul>
+
+            <div class="tool-card">
+                <h3>🌟 VS Code (Most Popular - FREE)</h3>
+                <p>Download: code.visualstudio.com</p>
+                <p>Best for: Beginners and professionals</p>
+                <p>Why it's great: Easy to use, tons of helpful extensions</p>
+            </div>
+
+            <div class="tool-card">
+                <h3>📝 Sublime Text (FREE)</h3>
+                <p>Download: sublimetext.com</p>
+                <p>Best for: Fast and lightweight editing</p>
+                <p>Why it's great: Starts super fast, simple interface</p>
+            </div>
+
+            <div class="tool-card">
+                <h3>☁️ Online Editors (No Download Needed)</h3>
+                <p><strong>CodePen</strong> (codepen.io) - Great for quick experiments</p>
+                <p><strong>JSFiddle</strong> (jsfiddle.net) - Test HTML, CSS, JS together</p>
+                <p>Why they're great: No installation, works on any computer</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example 3: What Makes a Good Editor -->
+    <div class="example-box">
+        <div class="example-header creative">Example 3: What to Look for in an Editor</div>
+        <div class="example-content">
+            <p>When choosing an editor, beginners should look for:</p>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #34495e; color: white;">
+                    <th style="padding: 10px; text-align: left;">Feature</th>
+                    <th style="padding: 10px; text-align: left;">Why It Helps</th>
+                </tr>
+                <tr style="background: #ecf0f1;">
+                    <td style="padding: 10px;"><strong>Color Coding</strong></td>
+                    <td style="padding: 10px;">Makes tags stand out from text</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Auto-close Tags</strong></td>
+                    <td style="padding: 10px;">Types closing tag automatically</td>
+                </tr>
+                <tr style="background: #ecf0f1;">
+                    <td style="padding: 10px;"><strong>Preview Mode</strong></td>
+                    <td style="padding: 10px;">See results without leaving editor</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Free</strong></td>
+                    <td style="padding: 10px;">Learn without spending money</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <h3>🚀 Student Challenge</h3>
+        <p><strong>Your mission:</strong></p>
+        <ol>
+            <li>Choose ONE editor from Example 2 and install it (or use Notepad if you want to start simple)</li>
+            <li>Create a new file called <code>about_me.html</code></li>
+            <li>Write a simple page with:
+                <ul>
+                    <li>A title in the <code>&lt;title&gt;</code> tag</li>
+                    <li>Your name in an <code>&lt;h1&gt;</code></li>
+                    <li>Three things you like in <code>&lt;p&gt;</code> tags</li>
+                </ul>
+            </li>
+            <li>Save it and open it in your browser</li>
+        </ol>
+        <p><em>Tip: If using Notepad, remember to save with ".html" at the end!</em></p>
+    </div>
+
+</body>
+</html>
